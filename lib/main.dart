@@ -76,7 +76,7 @@ class _NavigationExampleState extends State<NavigationExample> {
         /// Notifications page
         Categorie(theme),
         /// Cerca page
-        Cerca(theme),
+        Cerca(),
         // Categorie page
         Statistiche(theme),
       ][currentPageIndex],
