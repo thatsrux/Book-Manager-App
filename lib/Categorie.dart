@@ -35,6 +35,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
             Text('Fantasy (4)',
             style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),
             Container(
+              color: Colors.yellow,
               margin: const EdgeInsets.symmetric(vertical: 10),
               height: 200,
               child: ListView(
@@ -90,7 +91,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                       Container(
                         padding: const EdgeInsets.all(90.0),
                         width: 160,
-                        color: Colors.yellow,
+                        color: Colors.orange,
                       ),
                       Text('Titolo4',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
@@ -102,6 +103,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
             Text('Comedy (2)',
                 style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),
             Container(
+              color: Colors.yellow,
               margin: const EdgeInsets.symmetric(vertical: 10),
               height: 200,
               child: ListView(
