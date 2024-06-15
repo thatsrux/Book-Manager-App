@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'package:mobile/Statistiche.dart';
 import 'package:mobile/home.dart';
-
-import 'Categorie.dart';
-import 'Cerca.dart';
-
-/// Flutter code sample for [NavigationBar].
+import 'package:mobile/Categorie.dart';
+import 'package:mobile/Cerca.dart';
 
 void main() => runApp(const NavigationBarApp());
 
@@ -70,7 +68,6 @@ class _NavigationExampleState extends State<NavigationExample> {
             ),
             label: 'Statistiche',
           ),
-
         ],
       ),
       body: <Widget>[
@@ -78,7 +75,6 @@ class _NavigationExampleState extends State<NavigationExample> {
         Home(theme),
         /// Notifications page
         Categorie(theme),
-
         /// Cerca page
         Cerca(theme),
         // Categorie page
