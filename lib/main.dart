@@ -136,6 +136,7 @@ class _NavigationExampleState extends State<NavigationExample> {
             );
           },
         ),
+        func(theme),
       ][currentPageIndex],
     );
   }
