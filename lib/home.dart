@@ -6,16 +6,38 @@ class Home extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shadowColor: Colors.transparent,
-      margin: const EdgeInsets.all(8.0),
-      child: SizedBox.expand(
-        child: Center(
-          child: Text(
-            'Napoli',
-            style: theme.textTheme.titleLarge,
-          ),
-        ),
+    return const ScaffoldHome();
+  }
+}
+
+
+class ScaffoldHome extends StatefulWidget {
+  const ScaffoldHome({super.key});
+
+  @override
+  State<ScaffoldHome> createState() => _ScaffoldHomeState();
+}
+
+class _ScaffoldHomeState extends State<ScaffoldHome> {
+  int _count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        leading: const Icon(Icons.book),
+        title: const Text('Sample Code'),
+        actions: [Icon(Icons.account_circle)]
+      ),
+      body: [
+         Text('Bentornato Giasen! '),
+         Text('Bentornato Giasen! ');
+      ],
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => setState(() => _count++),
+        tooltip: 'Increment Counter',
+        child: const Icon(Icons.add),
       ),
     );
   }
