@@ -71,7 +71,7 @@ class _NavigationExampleState extends State<NavigationExample> {
       ),
       body: <Widget>[
         /// Home page
-        func(theme),
+        Home(theme),
         /// Notifications page
         const Padding(
           padding: EdgeInsets.all(8.0),
@@ -136,7 +136,7 @@ class _NavigationExampleState extends State<NavigationExample> {
             );
           },
         ),
-        func(theme),
+        Home(theme),
       ][currentPageIndex],
     );
   }
