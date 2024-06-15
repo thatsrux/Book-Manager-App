@@ -39,8 +39,8 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           shrinkWrap: true,
           primary: false,
           padding: const EdgeInsets.all(20),
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
+          crossAxisSpacing: 25,
+          mainAxisSpacing: 15,
           crossAxisCount: 2,
           children: <Widget>[
             Container(
