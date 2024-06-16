@@ -52,21 +52,15 @@ class _NavigationExampleState extends State<NavigationExample> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Badge(child: Icon(Icons.list)),
+            icon: Icon(Icons.list),
             label: 'Categorie',
           ),
           NavigationDestination(
-            icon: Badge(
-              label: Text('2'),
-              child: Icon(Icons.search),
-            ),
+            icon: Icon(Icons.search),
             label: 'Cerca',
           ),
           NavigationDestination(
-            icon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.query_stats_rounded),
-            ),
+            icon: Icon(Icons.query_stats_rounded),
             label: 'Statistiche',
           ),
         ],

@@ -16,7 +16,10 @@ class _PinnedSearchBarAppState extends State<Cerca> {
           leading: const Icon(Icons.book),
           title: const Text('Cerca', style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
-          actions: const [Icon(Icons.account_circle)]
+          actions: [Container(
+            margin: EdgeInsets.only(right: 18),
+            child: const Icon(Icons.account_circle),
+          )]
       ),
         body: SafeArea(
           child: CustomScrollView(

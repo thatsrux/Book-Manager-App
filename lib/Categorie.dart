@@ -27,7 +27,10 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
           title: const Text('Categorie',
               style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
-          actions: const [Icon(Icons.account_circle)]),
+          actions: [Container(
+            margin: EdgeInsets.only(right: 18),
+            child: const Icon(Icons.account_circle),
+          )]),
       body: ListView(children: [
         Container(
             padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
@@ -196,7 +199,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
         Container(
             padding: const EdgeInsets.only(left: 20),
             child: Text(
-              "Fantasy (4)",
+              "Adventure (6)",
               style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
             )),
         Container(

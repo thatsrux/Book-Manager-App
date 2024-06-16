@@ -29,7 +29,10 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         leading: const Icon(Icons.book),
         title: const Text('My Library', style: TextStyle(fontWeight: FontWeight.bold),),
         centerTitle: true,
-        actions: const [Icon(Icons.account_circle)]
+        actions: [Container(
+          margin: EdgeInsets.only(right: 18),
+          child: const Icon(Icons.account_circle),
+        )]
       ),
       body: ListView(
         children: [
