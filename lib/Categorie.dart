@@ -32,6 +32,8 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
       ),
       body: ListView(
           children:[
+            Container(padding: const EdgeInsets.only(left:30,top:30,bottom:30),
+                child: Text("Ecco a te le nostre\n   Categorie principali!",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
             const Text('Fantasy (4)',
             style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),
             Container(
@@ -41,11 +43,13 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: <Widget>[
+
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     textBaseline: TextBaseline.ideographic,
                     children: <Widget>[
+                      Padding(padding: EdgeInsets.only(left:30)),
                       Container(
                         padding: const EdgeInsets.all(90.0),
                         width: 160,
@@ -54,8 +58,8 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                     const Text('Titolo1',
                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
-                  const SizedBox(width:20),
-                  Column(
+                  Padding(padding: EdgeInsets.only(left:30,right:30),
+                  child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     textBaseline: TextBaseline.ideographic,
@@ -67,7 +71,8 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                       ),
                       const Text('Titolo2',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
-                  ),
+                  ),),
+
                   const SizedBox(width:20),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,

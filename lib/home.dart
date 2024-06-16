@@ -33,16 +33,14 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
       ),
       body: ListView(
         children: [
-          const Text('Bentornato Giasen! ',
-          style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
-          const Text('Cosa leggeremo oggi? ',
-            style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
-          const Text('Aggiunti di recente',
-            style: TextStyle(fontSize: 30,fontWeight: FontWeight.bold),),
+          Container(padding: const EdgeInsets.only(left:30,top:30),
+              child: Text("Bentornato Giasen!\n   Cosa leggeremo oggi?",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+          Container(padding: const EdgeInsets.only(left:20,top:50),
+              child: Text("Aggiunti di recente",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
         GridView.count(
           shrinkWrap: true,
           primary: false,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.only(left:20,right:20,top:10,bottom: 10),
           crossAxisSpacing: 25,
           mainAxisSpacing: 15,
           crossAxisCount: 2,
@@ -83,7 +81,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
 
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(() => _count++),
-        tooltip: 'Increment Counter',
+        tooltip: 'Aggiungi un nuovo libro',
         child: const Icon(Icons.add),
       ),
     );

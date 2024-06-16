@@ -49,13 +49,13 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(padding: const EdgeInsets.only(left:20,top:50),
+                Container(padding: const EdgeInsets.only(left:20,top:50),
                 child: Text("Qui puoi dare un'occhiata a tutte le tue statistiche!",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
-                Padding(padding: const EdgeInsets.only(left:10,top:50),
+                Container(padding: const EdgeInsets.only(left:10,top:50),
                     child: Text("Total books read: 4",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
-                Padding(padding: const EdgeInsets.only(left:10,top:50),
+                Container(padding: const EdgeInsets.only(left:10,top:50),
                     child: Text("Average reading time: 14H",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
-                Padding(padding: const EdgeInsets.only(left:30,top:50),
+                Container(padding: const EdgeInsets.only(left:30,top:50),
                     child: Text("Andamento della lettura nel tempo:",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
 
                 ],
