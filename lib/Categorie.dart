@@ -26,11 +26,11 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
       appBar: AppBar(
           backgroundColor: Colors.white,
           leading: const Icon(Icons.book),
-          title: const Text('Categorie'),
+          title: const Text('Categorie', style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
           actions: const [Icon(Icons.account_circle)]
       ),
-      body: Column(
+      body: ListView(
           children:[
             const Text('Fantasy (4)',
             style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),

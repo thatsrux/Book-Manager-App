@@ -38,13 +38,12 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
         appBar: AppBar(
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
-        title: const Text('Statistiche'),
+        title: const Text('Statistiche', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         actions: const [Icon(Icons.account_circle)]
     ),
-      body: SingleChildScrollView(
-      child:
-      Column(
+      body:
+      ListView(
         children: <Widget>[
           const Text('Total books read: 4'),
           const SizedBox(height: 100),
@@ -89,28 +88,28 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                 groupsSpace: 10,
                 barGroups: [
                   BarChartGroupData(x: 1, barsSpace: 100, barRods: [
-                    BarChartRodData(fromY: 0, toY: 14, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 14, width: 15, color: Colors.blue),
                   ]),
                   BarChartGroupData(x: 2,barsSpace: 100, barRods: [
-                    BarChartRodData(fromY: 0, toY: 10, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 10, width: 15, color: Colors.green),
                   ]),
                   BarChartGroupData(x: 3, barRods: [
-                    BarChartRodData(fromY: 0, toY: 8, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 8, width: 15, color: Colors.yellow),
                   ]),
                   BarChartGroupData(x: 4, barRods: [
-                    BarChartRodData(fromY: 0, toY: 4, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 4, width: 15, color: Colors.orange),
                   ]),
                   BarChartGroupData(x: 5, barRods: [
-                    BarChartRodData(fromY: 0, toY: 3, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 3, width: 15, color: Colors.purple),
                   ]),
                   BarChartGroupData(x: 6, barRods: [
-                    BarChartRodData(fromY: 0, toY: 6, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 6, width: 15, color: Colors.pink),
                   ]),
                   BarChartGroupData(x: 7, barRods: [
                     BarChartRodData(fromY: 0, toY: 9, width: 15, color: Colors.amber),
                   ]),
                   BarChartGroupData(x: 8, barRods: [
-                    BarChartRodData(fromY: 0, toY: 11, width: 15, color: Colors.amber),
+                    BarChartRodData(fromY: 0, toY: 11, width: 15, color: Colors.cyanAccent),
                   ]),
                 ],
             )
@@ -118,14 +117,13 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
           ),
         ],
       ),
-      )
-    );
+      );
     }
 }
 
 Widget getTitles(double value, TitleMeta meta){
   const style = TextStyle(
-    color: Colors.red,
+    color: Colors.black,
     fontWeight: FontWeight.bold,
     fontSize: 8,
   );

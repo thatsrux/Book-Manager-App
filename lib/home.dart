@@ -27,12 +27,11 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
-        title: const Text('My Library'),
+        title: const Text('My Library', style: TextStyle(fontWeight: FontWeight.bold),),
         centerTitle: true,
         actions: const [Icon(Icons.account_circle)]
       ),
-      body: SingleChildScrollView(
-        child: Column(
+      body: ListView(
         children: [
           const Text('Bentornato Giasen! ',
           style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
@@ -81,7 +80,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           ],
         )
       ]),
-    ),
+
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(() => _count++),
         tooltip: 'Increment Counter',
