@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 class Statistiche extends StatelessWidget{
   final theme;
@@ -6,17 +7,49 @@ class Statistiche extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      shadowColor: Colors.transparent,
-      margin: const EdgeInsets.all(8.0),
-      child: SizedBox.expand(
-        child: Center(
-          child: Text(
-            'Stats',
-            style: theme.textTheme.titleLarge,
-          ),
-        ),
-      ),
-    );
+    return const ScaffoldStatistiche();
   }
 }
+
+
+class ScaffoldStatistiche extends StatefulWidget {
+  const ScaffoldStatistiche({super.key});
+
+  @override
+  State<ScaffoldStatistiche> createState() => _ScaffoldStatisticheState();
+}
+
+class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
+
+
+  List<FlSpot> chartData = [
+    FlSpot(0, 1),
+    FlSpot(1,3),
+    FlSpot(2,10),
+    FlSpot(3,7),
+    FlSpot(10, 4)
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+        backgroundColor: Colors.white,
+        leading: const Icon(Icons.book),
+    title: const Text('Statistiche'),
+    actions: const [Icon(Icons.account_circle)]
+    ),
+      body: Container(
+        padding: const EdgeInsets.all(10),
+        width: double.infinity,
+        height: 300,
+        child: LineChart(
+          LineChartData(borderData: FlBorderData(show: false),lineBarsData: [
+            LineChartBarData(spots: chartData)
+          ])
+        ),
+      )
+    );
+    }
+}
+

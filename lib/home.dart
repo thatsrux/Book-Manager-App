@@ -27,14 +27,17 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
-        title: const Text('Sample Code'),
+        title: const Text('My Library'),
         actions: const [Icon(Icons.account_circle)]
       ),
       body: Column(
         children: [
-          const Text('Bentornato Giasen! '),
-          const Text('Cosa leggeremo oggi? '),
-          const Text('Aggiunti di recente'),
+          const Text('Bentornato Giasen! ',
+          style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
+          const Text('Cosa leggeremo oggi? ',
+            style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
+          const Text('Aggiunti di recente',
+            style: TextStyle(fontSize: 30,fontWeight: FontWeight.bold),),
         GridView.count(
           shrinkWrap: true,
           primary: false,

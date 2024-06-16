@@ -11,6 +11,12 @@ class _PinnedSearchBarAppState extends State<Cerca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+          backgroundColor: Colors.white,
+          leading: const Icon(Icons.book),
+          title: const Text('Cerca'),
+          actions: const [Icon(Icons.account_circle)]
+      ),
         body: SafeArea(
           child: CustomScrollView(
             slivers: <Widget>[
