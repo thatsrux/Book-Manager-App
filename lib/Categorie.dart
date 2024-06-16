@@ -28,11 +28,11 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
           backgroundColor: Colors.white,
           leading: const Icon(Icons.book),
           title: const Text('Categorie'),
-          actions: [Icon(Icons.account_circle)]
+          actions: const [Icon(Icons.account_circle)]
       ),
       body: Column(
           children:[
-            Text('Fantasy (4)',
+            const Text('Fantasy (4)',
             style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),
             Container(
               color: Colors.yellow,
@@ -51,10 +51,10 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.red,
                       ),
-                    Text('Titolo1',
+                    const Text('Titolo1',
                     style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
-                  SizedBox(width:20),
+                  const SizedBox(width:20),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -65,10 +65,10 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.blue,
                       ),
-                      Text('Titolo2',
+                      const Text('Titolo2',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
-                  SizedBox(width:20),
+                  const SizedBox(width:20),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -79,10 +79,10 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.green,
                       ),
-                      Text('Titolo3',
+                      const Text('Titolo3',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
-                  SizedBox(width:20),
+                  const SizedBox(width:20),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -93,14 +93,14 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.orange,
                       ),
-                      Text('Titolo4',
+                      const Text('Titolo4',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
                 ],
               ),
             ),
 
-            Text('Comedy (2)',
+            const Text('Comedy (2)',
                 style: TextStyle(fontSize: 25,fontWeight: FontWeight.bold)),
             Container(
               color: Colors.yellow,
@@ -119,10 +119,10 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.red,
                       ),
-                      Text('Titolo1',
+                      const Text('Titolo1',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
-                  SizedBox(width:20),
+                  const SizedBox(width:20),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -133,7 +133,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         width: 160,
                         color: Colors.blue,
                       ),
-                      Text('Titolo2',
+                      const Text('Titolo2',
                           style: TextStyle(fontSize: 12,fontWeight: FontWeight.bold)),],
                   ),
                 ],

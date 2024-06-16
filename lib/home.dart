@@ -28,7 +28,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
         title: const Text('Sample Code'),
-        actions: [Icon(Icons.account_circle)]
+        actions: const [Icon(Icons.account_circle)]
       ),
       body: Column(
         children: [
