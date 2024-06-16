@@ -23,11 +23,11 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
 
 
   List<FlSpot> chartData = [
-    FlSpot(0, 1),
-    FlSpot(1,3),
-    FlSpot(2,10),
-    FlSpot(3,7),
-    FlSpot(10, 4)
+    const FlSpot(0, 1),
+    const FlSpot(1,3),
+    const FlSpot(2,10),
+    const FlSpot(3,7),
+    const FlSpot(10, 4)
   ];
 
 
@@ -46,10 +46,10 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       child:
       Column(
         children: <Widget>[
-          Text('Total books read: 4'),
-          SizedBox(height: 100),
-          Text('Average reading time: 14H'),
-          SizedBox(height: 100),
+          const Text('Total books read: 4'),
+          const SizedBox(height: 100),
+          const Text('Average reading time: 14H'),
+          const SizedBox(height: 100),
           Container(padding: const EdgeInsets.all(10),
             width: double.infinity,
             height: 300,
@@ -63,18 +63,18 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             width: double.infinity,
             height: 300,
             child: BarChart(BarChartData(
-              titlesData: FlTitlesData(
+              titlesData: const FlTitlesData(
                 show: true,
-                rightTitles: const AxisTitles(
+                rightTitles: AxisTitles(
                   sideTitles: SideTitles(showTitles: false),
                 ),
-                topTitles: const AxisTitles(
+                topTitles: AxisTitles(
                   sideTitles: SideTitles(showTitles: false),
                 ),
-                leftTitles: const AxisTitles(
+                leftTitles: AxisTitles(
                   sideTitles: SideTitles(showTitles: true,reservedSize: 30),
                 ),
-                bottomTitles: const AxisTitles(
+                bottomTitles: AxisTitles(
                   sideTitles: SideTitles(showTitles: true, getTitlesWidget: getTitles,reservedSize: 38,),
                 ),
               ),
