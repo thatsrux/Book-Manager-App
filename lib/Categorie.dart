@@ -35,11 +35,15 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
               "Ecco a te le nostre\n   Categorie principali!",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
-        const Text('Fantasy (4)',
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+        Container(
+            padding: const EdgeInsets.only(left: 20),
+            child: Text(
+              "Fantasy (4)",
+              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
+            )),
         Container(
           color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(vertical: 1),
           height: 200,
           child: ListView(
             scrollDirection: Axis.horizontal,
@@ -131,11 +135,15 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
             ],
           ),
         ),
-        const Text('Comedy (2)',
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+        Container(
+            padding: const EdgeInsets.only(left: 20),
+            child: Text(
+              "Comedy (2)",
+              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
+            )),
         Container(
           color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(vertical: 1),
           height: 200,
           child: ListView(
             scrollDirection: Axis.horizontal,
@@ -185,11 +193,15 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
             ],
           ),
         ),
-        const Text('Adventure (6)',
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold)),
+        Container(
+            padding: const EdgeInsets.only(left: 20),
+            child: Text(
+              "Fantasy (4)",
+              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
+            )),
         Container(
           color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(vertical: 1),
           height: 200,
           child: ListView(
             scrollDirection: Axis.horizontal,
