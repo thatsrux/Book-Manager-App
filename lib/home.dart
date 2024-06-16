@@ -30,7 +30,8 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         title: const Text('My Library'),
         actions: const [Icon(Icons.account_circle)]
       ),
-      body: Column(
+      body: SingleChildScrollView(
+        child: Column(
         children: [
           const Text('Bentornato Giasen! ',
           style: TextStyle(fontSize: 25,fontWeight: FontWeight.normal),),
@@ -79,6 +80,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           ],
         )
       ]),
+    ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(() => _count++),
         tooltip: 'Increment Counter',

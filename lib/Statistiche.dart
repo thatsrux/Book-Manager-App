@@ -39,15 +39,33 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     title: const Text('Statistiche'),
     actions: const [Icon(Icons.account_circle)]
     ),
-      body: Container(
-        padding: const EdgeInsets.all(10),
-        width: double.infinity,
-        height: 300,
-        child: LineChart(
-          LineChartData(borderData: FlBorderData(show: false),lineBarsData: [
-            LineChartBarData(spots: chartData)
-          ])
-        ),
+      body: SingleChildScrollView(
+      child:
+      Column(
+        children: <Widget>[
+          Text('Total books read: 4'),
+          SizedBox(height: 100),
+          Text('Average reading time: 14H'),
+          SizedBox(height: 100),
+          Container(padding: const EdgeInsets.all(10),
+            width: double.infinity,
+            height: 300,
+            child: LineChart(
+                LineChartData(borderData: FlBorderData(show: false),lineBarsData: [
+                  LineChartBarData(color: Colors.red,spots: chartData)
+                ])
+            ),
+          ),
+          Container(padding: const EdgeInsets.all(10),
+            width: double.infinity,
+            height: 300,
+            child: LineChart(
+                LineChartData(borderData: FlBorderData(show: false),lineBarsData: [
+                  LineChartBarData(color: Colors.red,spots: chartData)
+                ])
+            ),),
+        ],
+      ),
       )
     );
     }
