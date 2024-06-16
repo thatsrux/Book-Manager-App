@@ -19,7 +19,6 @@ class ScaffoldCategorie extends StatefulWidget {
 }
 
 class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
-  int _count = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -140,13 +139,6 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
               ),
             ),
           ]),
-
-
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => setState(() => _count++),
-        tooltip: 'Increment Counter',
-        child: const Icon(Icons.add),
-      ),
     );
   }
 }
