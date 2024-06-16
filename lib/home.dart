@@ -28,6 +28,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
         title: const Text('My Library'),
+        centerTitle: true,
         actions: const [Icon(Icons.account_circle)]
       ),
       body: SingleChildScrollView(

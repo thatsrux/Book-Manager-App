@@ -15,6 +15,7 @@ class _PinnedSearchBarAppState extends State<Cerca> {
           backgroundColor: Colors.white,
           leading: const Icon(Icons.book),
           title: const Text('Cerca'),
+          centerTitle: true,
           actions: const [Icon(Icons.account_circle)]
       ),
         body: SafeArea(

@@ -38,8 +38,9 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
         appBar: AppBar(
         backgroundColor: Colors.white,
         leading: const Icon(Icons.book),
-    title: const Text('Statistiche'),
-    actions: const [Icon(Icons.account_circle)]
+        title: const Text('Statistiche'),
+        centerTitle: true,
+        actions: const [Icon(Icons.account_circle)]
     ),
       body: SingleChildScrollView(
       child:

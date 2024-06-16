@@ -27,6 +27,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
           backgroundColor: Colors.white,
           leading: const Icon(Icons.book),
           title: const Text('Categorie'),
+          centerTitle: true,
           actions: const [Icon(Icons.account_circle)]
       ),
       body: Column(
