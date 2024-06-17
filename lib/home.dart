@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-class Home extends StatelessWidget{
+import 'libro.dart';
+import 'database_helper.dart';
+
+class Home extends StatelessWidget {
   final theme;
   const Home(this.theme, {super.key});
 
@@ -10,7 +13,6 @@ class Home extends StatelessWidget{
   }
 }
 
-
 class ScaffoldHome extends StatefulWidget {
   const ScaffoldHome({super.key});
 
@@ -19,23 +21,68 @@ class ScaffoldHome extends StatefulWidget {
 }
 
 class _ScaffoldHomeState extends State<ScaffoldHome> {
-  int _count = 0;
+  List<Libro> _libri = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchLibri();
+  }
+
+  Future<void> _fetchLibri() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri'));
+
+    setState(() {
+      _libri = List.generate(maps.length, (i) {
+        final nome = maps[i]['nome'];
+        final autore = maps[i]['autore'];
+        final pagine = maps[i]['pagine'];
+        final pagine_lette = maps[i]['pagine_lette'];
+        return Libro(
+            nome: nome as String,
+            autore: autore as String,
+            pagine: pagine as int,
+            pagine_lette: pagine_lette as int);
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        leading: const Icon(Icons.book),
-        title: const Text('Sample Code'),
-        actions: [Icon(Icons.account_circle)]
-      ),
-      body: Column(
-        children: [
-          const Text('Bentornato Giasen! '),
-          const Text('Cosa leggeremo oggi? '),
-          const Text('Aggiunti di recente'),
-        GridView.count(
+          backgroundColor: Colors.white,
+          leading: const Icon(Icons.book),
+          title: const Text('Sample Code'),
+          actions: [Icon(Icons.account_circle)]),
+      body: Column(children: [
+        const Text('Bentornato Giasen! '),
+        const Text('Cosa leggeremo oggi? '),
+        const Text('Aggiunti di recente'),
+        Expanded(
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisSpacing: 25,
+              mainAxisSpacing: 15,
+              crossAxisCount: 2,
+            ),
+            itemCount: _libri.length > 10 ? 10 : _libri.length,
+            shrinkWrap: true,
+            primary: false,
+            padding: const EdgeInsets.all(20),
+            itemBuilder: (context, index) {
+              final libro = _libri[index];
+              return Container(
+                padding: const EdgeInsets.all(8),
+                color: Colors.teal[100],
+                child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
+              );
+            },
+          ),
+        ),
+        /* GridView.count(
           shrinkWrap: true,
           primary: false,
           padding: const EdgeInsets.all(20),
@@ -75,12 +122,15 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
             ),
           ],
         )
+        */
       ]),
+      /*
       floatingActionButton: FloatingActionButton(
         onPressed: () => setState(() => _count++),
         tooltip: 'Increment Counter',
         child: const Icon(Icons.add),
       ),
+      */
     );
   }
 }
