@@ -13,6 +13,7 @@ class NavigationBarApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Book Manager',
       theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFFAC14)),
@@ -51,21 +52,15 @@ class _NavigationExampleState extends State<NavigationExample> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Badge(child: Icon(Icons.notifications_sharp)),
+            icon: Icon(Icons.list),
             label: 'Categorie',
           ),
           NavigationDestination(
-            icon: Badge(
-              label: Text('2'),
-              child: Icon(Icons.messenger_sharp),
-            ),
+            icon: Icon(Icons.search),
             label: 'Cerca',
           ),
           NavigationDestination(
-            icon: Badge(
-              label: Text('3'),
-              child: Icon(Icons.messenger_sharp),
-            ),
+            icon: Icon(Icons.query_stats_rounded),
             label: 'Statistiche',
           ),
         ],
@@ -73,11 +68,11 @@ class _NavigationExampleState extends State<NavigationExample> {
       body: <Widget>[
         /// Home page
         Home(theme),
-        /// Notifications page
+        /// Categorie page
         Categorie(theme),
         /// Cerca page
-        Cerca(),
-        // Categorie page
+        const Cerca(),
+        // Statistiche page
         Statistiche(theme),
       ][currentPageIndex],
     );
