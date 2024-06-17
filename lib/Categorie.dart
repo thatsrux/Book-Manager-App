@@ -28,19 +28,19 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
               style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
           actions: [Container(
-            margin: EdgeInsets.only(right: 18),
+            margin: const EdgeInsets.only(right: 18),
             child: const Icon(Icons.account_circle),
           )]),
       body: ListView(children: [
         Container(
             padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
-            child: Text(
+            child: const Text(
               "Ecco a te le nostre\n   Categorie principali!",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
         Container(
             padding: const EdgeInsets.only(left: 20),
-            child: Text(
+            child: const Text(
               "Fantasy (4)",
               style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
             )),
@@ -140,7 +140,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
         ),
         Container(
             padding: const EdgeInsets.only(left: 20),
-            child: Text(
+            child: const Text(
               "Comedy (2)",
               style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
             )),
@@ -198,7 +198,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
         ),
         Container(
             padding: const EdgeInsets.only(left: 20),
-            child: Text(
+            child: const Text(
               "Adventure (6)",
               style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
             )),

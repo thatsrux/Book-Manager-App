@@ -41,7 +41,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
         title: const Text('Statistiche', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
             actions: [Container(
-              margin: EdgeInsets.only(right: 18),
+              margin: const EdgeInsets.only(right: 18),
               child: const Icon(Icons.account_circle),
             )]
     ),
@@ -53,13 +53,13 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(padding: const EdgeInsets.only(left:30,top:30),
-                child: Text("Qui puoi dare un'occhiata a tutte le tue statistiche!",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+                child: const Text("Qui puoi dare un'occhiata a tutte le tue statistiche!",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
                 Container(padding: const EdgeInsets.only(left:10,top:50),
-                    child: Text("Total books read: 4",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
+                    child: const Text("Total books read: 4",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
                 Container(padding: const EdgeInsets.only(left:10,top:50),
-                    child: Text("Average reading time: 14H",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
+                    child: const Text("Average reading time: 14H",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
                 Container(padding: const EdgeInsets.only(left:30,top:50),
-                    child: Text("Andamento della lettura nel tempo:",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
+                    child: const Text("Andamento della lettura nel tempo:",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
 
                 ],
             )
@@ -73,7 +73,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                 ])
             ),
           ),
-          Padding(padding: const EdgeInsets.only(left:70,top:50),
+          const Padding(padding: EdgeInsets.only(left:70,top:50),
               child: Text("Libri letti per ogni categoria:",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 18),)),
           Container(padding: const EdgeInsets.all(10),
             width: double.infinity,

@@ -30,16 +30,16 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         title: const Text('My Library', style: TextStyle(fontWeight: FontWeight.bold),),
         centerTitle: true,
         actions: [Container(
-          margin: EdgeInsets.only(right: 18),
+          margin: const EdgeInsets.only(right: 18),
           child: const Icon(Icons.account_circle),
         )]
       ),
       body: ListView(
         children: [
           Container(padding: const EdgeInsets.only(left:30,top:30),
-              child: Text("Bentornato Giasen!\n   Cosa leggeremo oggi?",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+              child: const Text("Bentornato Giasen!\n   Cosa leggeremo oggi?",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
           Container(padding: const EdgeInsets.only(left:20,top:50),
-              child: Text("Aggiunti di recente",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+              child: const Text("Aggiunti di recente",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
         GridView.count(
           shrinkWrap: true,
           primary: false,

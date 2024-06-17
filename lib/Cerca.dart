@@ -17,7 +17,7 @@ class _PinnedSearchBarAppState extends State<Cerca> {
           title: const Text('Cerca', style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
           actions: [Container(
-            margin: EdgeInsets.only(right: 18),
+            margin: const EdgeInsets.only(right: 18),
             child: const Icon(Icons.account_circle),
           )]
       ),
