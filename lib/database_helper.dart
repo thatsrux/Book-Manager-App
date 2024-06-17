@@ -12,11 +12,10 @@ class DatabaseHelper {
 
   Future<Database> _initDatabase() async {
     return openDatabase(
-      join(await getDatabasesPath(), 'libri_database.db'),
+      join(await getDatabasesPath(), 'mylibrary_database.db'),
       onCreate: (db, version) {
         return db.execute(
-          'CREATE TABLE libri(nome TEXT PRIMARY KEY, autore TEXT, pagine INTEGER, pagine_lette INTEGER)'
-          'CREATE TABLE utente(nome TEXT PRIMARY KEY',
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nome TEXT, autore TEXT, pagine INTEGER, pagine_lette INTEGER)',
         );
       },
       version: 1,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/aggiunta.dart';
 
 import 'libro.dart';
 import 'database_helper.dart';
@@ -32,7 +33,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
-        await db.database.then((db) => db.query('libri'));
+        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
 
     setState(() {
       _libri = List.generate(maps.length, (i) {
@@ -124,13 +125,19 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         )
         */
       ]),
-      /*
       floatingActionButton: FloatingActionButton(
-        onPressed: () => setState(() => _count++),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const Aggiunta()),
+          ).then((_) {
+            _fetchLibri();
+          });
+          ;
+        },
         tooltip: 'Increment Counter',
         child: const Icon(Icons.add),
       ),
-      */
     );
   }
 }
