@@ -54,16 +54,23 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
-          title: const Text('Sample Code'),
-          actions: [Icon(Icons.account_circle)]),
-      body: Column(children: [
-        const Text('Bentornato Giasen! '),
-        const Text('Cosa leggeremo oggi? '),
-        const Text('Aggiunti di recente'),
-        Expanded(
-          child: GridView.builder(
+        backgroundColor: Colors.white,
+        leading: const Icon(Icons.book),
+        title: const Text('My Library', style: TextStyle(fontWeight: FontWeight.bold),),
+        centerTitle: true,
+        actions: [Container(
+          margin: const EdgeInsets.only(right: 18),
+          child: const Icon(Icons.account_circle),
+        )]
+      ),
+      body: ListView(
+        children: [
+          Container(padding: const EdgeInsets.only(left:30,top:30),
+              child: const Text("Bentornato Giasen!\n   Cosa leggeremo oggi?",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+          Container(padding: const EdgeInsets.only(left:20,top:50),
+              child: const Text("Aggiunti di recente",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
+
+          GridView.builder(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisSpacing: 25,
               mainAxisSpacing: 15,
@@ -82,49 +89,8 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               );
             },
           ),
-        ),
-        /* GridView.count(
-          shrinkWrap: true,
-          primary: false,
-          padding: const EdgeInsets.all(20),
-          crossAxisSpacing: 25,
-          mainAxisSpacing: 15,
-          crossAxisCount: 2,
-          children: <Widget>[
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[100],
-              child: const Text("He'd have you all unravel at the"),
-            ),
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[200],
-              child: const Text('Heed not the rabble'),
-            ),
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[300],
-              child: const Text('Sound of screams but the'),
-            ),
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[400],
-              child: const Text('Who scream'),
-            ),
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[500],
-              child: const Text('Revolution is coming...'),
-            ),
-            Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[600],
-              child: const Text('Revolution, they...'),
-            ),
-          ],
-        )
-        */
       ]),
+
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(
@@ -135,7 +101,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           });
           ;
         },
-        tooltip: 'Increment Counter',
+        tooltip: 'Aggiungi un nuovo libro',
         child: const Icon(Icons.add),
       ),
     );

@@ -11,6 +11,16 @@ class _PinnedSearchBarAppState extends State<Cerca> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+          backgroundColor: Colors.white,
+          leading: const Icon(Icons.book),
+          title: const Text('Cerca', style: TextStyle(fontWeight: FontWeight.bold)),
+          centerTitle: true,
+          actions: [Container(
+            margin: const EdgeInsets.only(right: 18),
+            child: const Icon(Icons.account_circle),
+          )]
+      ),
         body: SafeArea(
           child: CustomScrollView(
             slivers: <Widget>[
@@ -20,8 +30,7 @@ class _PinnedSearchBarAppState extends State<Cerca> {
                 scrolledUnderElevation: 0.0,
                 titleSpacing: 0.0,
                 backgroundColor: Colors.transparent,
-                floating:
-                true, // We can also uncomment this line and set `pinned` to true to see a pinned search bar.
+                floating :true, // We can also uncomment this line and set `pinned` to true to see a pinned search bar.
                 title: SearchAnchor.bar(
                   suggestionsBuilder:
                       (BuildContext context, SearchController controller) {
