@@ -15,7 +15,7 @@ class DatabaseHelper {
       join(await getDatabasesPath(), 'mylibrary_database.db'),
       onCreate: (db, version) {
         return db.execute(
-          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nome TEXT, autore TEXT, pagine INTEGER, pagine_lette INTEGER)',
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nome TEXT, autore TEXT, pagine INTEGER, pagine_lette INTEGER);',
         );
       },
       version: 1,
@@ -30,7 +30,6 @@ class DatabaseHelper {
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
   }
-
 
   // Definizione della funzione per recuperare tutti gli utenti
   Future<List<Libro>> libri() async {

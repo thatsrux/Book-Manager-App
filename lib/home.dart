@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/aggiunta.dart';
+import 'package:mobile/ImpostazioniUtente.dart';
 
 import 'libro.dart';
 import 'database_helper.dart';
@@ -54,43 +55,61 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        leading: const Icon(Icons.book),
-        title: const Text('My Library', style: TextStyle(fontWeight: FontWeight.bold),),
-        centerTitle: true,
-        actions: [Container(
-          margin: const EdgeInsets.only(right: 18),
-          child: const Icon(Icons.account_circle),
-        )]
-      ),
-      body: ListView(
-        children: [
-          Container(padding: const EdgeInsets.only(left:30,top:30),
-              child: const Text("Bentornato Giasen!\n   Cosa leggeremo oggi?",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
-          Container(padding: const EdgeInsets.only(left:20,top:50),
-              child: const Text("Aggiunti di recente",style: TextStyle(fontWeight: FontWeight.bold,fontSize: 25),)),
-
-          GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisSpacing: 25,
-              mainAxisSpacing: 15,
-              crossAxisCount: 2,
-            ),
-            itemCount: _libri.length > 10 ? 10 : _libri.length,
-            shrinkWrap: true,
-            primary: false,
-            padding: const EdgeInsets.all(20),
-            itemBuilder: (context, index) {
-              final libro = _libri[index];
-              return Container(
-                padding: const EdgeInsets.all(8),
-                color: Colors.teal[100],
-                child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
-              );
-            },
+          backgroundColor: Colors.white,
+          leading: const Icon(Icons.book),
+          title: const Text(
+            'My Library',
+            style: TextStyle(fontWeight: FontWeight.bold),
           ),
+          centerTitle: true,
+          actions: [
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ImpostazioniUtente()),
+                );
+              },
+              child: Container(
+                margin: const EdgeInsets.only(right: 18),
+                child: const Icon(Icons.account_circle),
+              ),
+            )
+          ]),
+      body: ListView(children: [
+        Container(
+            padding: const EdgeInsets.only(left: 30, top: 30),
+            child: const Text(
+              "Bentornato Giasen!\n   Cosa leggeremo oggi?",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            )),
+        Container(
+            padding: const EdgeInsets.only(left: 20, top: 50),
+            child: const Text(
+              "Aggiunti di recente",
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            )),
+        GridView.builder(
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisSpacing: 25,
+            mainAxisSpacing: 15,
+            crossAxisCount: 2,
+          ),
+          itemCount: _libri.length > 10 ? 10 : _libri.length,
+          shrinkWrap: true,
+          primary: false,
+          padding: const EdgeInsets.all(20),
+          itemBuilder: (context, index) {
+            final libro = _libri[index];
+            return Container(
+              padding: const EdgeInsets.all(8),
+              color: Colors.teal[100],
+              child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
+            );
+          },
+        ),
       ]),
-
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           Navigator.push(
