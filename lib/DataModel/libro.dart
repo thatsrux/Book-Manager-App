@@ -23,7 +23,17 @@ class Libro {
   // Converte un Libro in una Map; le chiavi sono le colonne
   // della tabella `libri` nel database
   Map<String, Object?> toMap() {
-    return {'id': id, 'titolo': titolo, 'autore': autore, 'copertina': copertina, 'pagine': pagine, 'pagineLette': pagineLette, 'genere': genere, 'recensione': recensione, 'paroleChiave': paroleChiave};
+    return {
+      'id': id,
+      'titolo': titolo,
+      'autore': autore,
+      'copertina': copertina,
+      'pagine': pagine,
+      'pagineLette': pagineLette,
+      'genere': genere,
+      'recensione': recensione,
+      'paroleChiave': paroleChiave
+    };
   }
 
   @override

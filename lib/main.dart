@@ -68,8 +68,10 @@ class _NavigationExampleState extends State<NavigationExample> {
       body: <Widget>[
         /// Home page
         Home(theme),
+
         /// Categorie page
         Categorie(theme),
+
         /// Cerca page
         const Cerca(),
         // Statistiche page

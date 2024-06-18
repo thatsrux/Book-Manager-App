@@ -52,12 +52,12 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
             id: id as int,
             titolo: titolo as String,
             autore: autore as String,
-            copertina: copertina != "" ? copertina as String : "",
+            copertina: copertina != null ? copertina as String : "",
             pagine: pagine as int,
             pagineLette: pagineLette as int,
-            genere: genere != "" ? genere as String : "",
-            paroleChiave: paroleChiave != "" ? paroleChiave as String : "",
-            recensione: recensione != "" ? recensione as String : "");
+            genere: genere != null ? genere as String : "",
+            paroleChiave: paroleChiave != null ? paroleChiave as String : "",
+            recensione: recensione != null ? recensione as String : "");
       });
     });
   }
@@ -119,7 +119,9 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                   context,
                   MaterialPageRoute(
                       builder: (context) => InfoLibro(libro: libro)),
-                );
+                ).then((_) {
+                  _fetchLibri();
+                });
               },
               child: Container(
                 padding: const EdgeInsets.all(8),
