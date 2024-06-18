@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/aggiunta.dart';
 import 'package:mobile/ImpostazioniUtente.dart';
+import 'package:mobile/InfoLibro.dart';
 
 import 'libro.dart';
 import 'database_helper.dart';
@@ -102,10 +103,19 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           padding: const EdgeInsets.all(20),
           itemBuilder: (context, index) {
             final libro = _libri[index];
-            return Container(
-              padding: const EdgeInsets.all(8),
-              color: Colors.teal[100],
-              child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
+            return GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => InfoLibro(libro: libro)),
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                color: Colors.teal[100],
+                child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
+              ),
             );
           },
         ),
