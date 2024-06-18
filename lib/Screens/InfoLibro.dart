@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
+import '../Services/database_helper.dart';
 
 class InfoLibro extends StatefulWidget {
   const InfoLibro({super.key, required this.libro});
@@ -11,7 +12,34 @@ class InfoLibro extends StatefulWidget {
 }
 
 class _InfoLibroState extends State<InfoLibro> {
+  final TextEditingController _pagineLetteController = TextEditingController();
   final TextEditingController _recensioneController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _pagineLetteController.text = widget.libro.pagineLette.toString();
+    _recensioneController.text = widget.libro.recensione.toString();
+  }
+
+  Future<void> _updateLibro() async {
+    final pagineLette = int.parse(_pagineLetteController.text);
+    final recensione = _recensioneController.text;
+
+    final libro = Libro(
+      id: widget.libro.id,
+      titolo: widget.libro.titolo,
+      autore: widget.libro.autore,
+      copertina: widget.libro.copertina,
+      pagine: widget.libro.pagine,
+      pagineLette: pagineLette,
+      genere: widget.libro.genere,
+      paroleChiave: widget.libro.paroleChiave,
+      recensione: recensione,
+    );
+    await DatabaseHelper.instance.updateLibro(libro);
+    Navigator.pop(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,23 +51,35 @@ class _InfoLibroState extends State<InfoLibro> {
         children: [
           Text(
             "Titolo: ${widget.libro.titolo}",
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(
             "Autore: ${widget.libro.autore}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(
             "Pagine: ${widget.libro.pagine}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           TextField(
-            controller: TextEditingController(text: "${widget.libro.pagineLette}"),
+            controller: _pagineLetteController,
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
+          ),
+          Text(
+            widget.libro.genere != "" ? "Genere: ${widget.libro.genere}" : "Nessun genere specificato",
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+          ),
+          Text(
+            widget.libro.paroleChiave != "" ? "Parole Chiave: ${widget.libro.paroleChiave}" : "Nessuna parola chiave specificata",
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           TextField(
             controller: _recensioneController,
             decoration: const InputDecoration(labelText: 'Recensione'),
+          ),
+          ElevatedButton(
+            onPressed: _updateLibro,
+            child: const Text('Conferma modifiche'),
           ),
         ],
       ),

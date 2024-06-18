@@ -67,7 +67,7 @@ class _AggiuntaState extends State<Aggiunta> {
           ),
           ElevatedButton(
             onPressed: _addLibro,
-            child: const Text('Aggiungi un Libro'),
+            child: const Text('Conferma'),
           ),
         ],
       ),
