@@ -2,6 +2,7 @@ import 'libro.dart';
 
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import 'dart:typed_data';
 
 class DatabaseHelper {
   DatabaseHelper._privateConstructor();
@@ -14,8 +15,8 @@ class DatabaseHelper {
     return openDatabase(
       join(await getDatabasesPath(), 'mylibrary_database.db'),
       onCreate: (db, version) {
-        return db.execute(
-          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, nome TEXT, autore TEXT, pagine INTEGER, pagine_lette INTEGER);',
+        db.execute(
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT);',
         );
       },
       version: 1,
@@ -43,12 +44,17 @@ class DatabaseHelper {
     // in Utente per farlo (es, Utente.fromMap(mappa))
     return [
       for (final {
-            'nome': nome as String,
+            'id': id as int,
+            'titolo': titolo as String,
             'autore': autore as String,
+            'copertina': copertina as String,
             'pagine': pagine as int,
-            'pagine_lette': pagine_lette as int,
+            'pagineLette': pagineLette as int,
+            'genere': genere as String,
+            'recensione': recensione as String,
+            'paroleChiave': paroleChiave as String
           } in libriMaps)
-        Libro(nome: nome, autore: autore, pagine: pagine, pagine_lette: pagine_lette),
+        Libro(id: id, titolo: titolo, autore: autore, copertina: copertina, pagine: pagine, pagineLette: pagineLette, genere: genere, recensione: recensione, paroleChiave: paroleChiave),
     ];
   }
   // Tutti gli altri metodi

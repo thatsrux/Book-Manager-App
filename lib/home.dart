@@ -39,15 +39,25 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
 
     setState(() {
       _libri = List.generate(maps.length, (i) {
-        final nome = maps[i]['nome'];
+        final id = maps[i]['id'];
+        final titolo = maps[i]['titolo'];
         final autore = maps[i]['autore'];
+        final copertina = maps[i]['copertina'];
         final pagine = maps[i]['pagine'];
-        final pagine_lette = maps[i]['pagine_lette'];
+        final pagineLette = maps[i]['pagineLette'];
+        final genere = maps[i]['genere'];
+        final paroleChiave = maps[i]['paroleChiave'];
+        final recensione = maps[i]['recensione'];
         return Libro(
-            nome: nome as String,
+            id: id as int,
+            titolo: titolo as String,
             autore: autore as String,
+            copertina: copertina == "" ? copertina as String : "",
             pagine: pagine as int,
-            pagine_lette: pagine_lette as int);
+            pagineLette: pagineLette as int,
+            genere: genere == "" ? genere as String : "",
+            paroleChiave: paroleChiave == "" ? paroleChiave as String : "",
+            recensione: recensione == "" ? recensione as String : "");
       });
     });
   }
@@ -114,7 +124,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 color: Colors.teal[100],
-                child: Text('${libro.nome}, ${libro.autore}, ${libro.pagine}'),
+                child: Text('${libro.titolo}, ${libro.autore}'),
               ),
             );
           },

@@ -23,7 +23,7 @@ class _InfoLibroState extends State<InfoLibro> {
       body: Column(
         children: [
           Text(
-            "Titolo: ${widget.libro.nome}",
+            "Titolo: ${widget.libro.titolo}",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
           ),
           Text(
@@ -35,7 +35,7 @@ class _InfoLibroState extends State<InfoLibro> {
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
           ),
           TextField(
-            controller: TextEditingController(text: "${widget.libro.pagine_lette}"),
+            controller: TextEditingController(text: "${widget.libro.pagineLette}"),
             decoration: InputDecoration(labelText: 'Pagine Lette'),
           ),
           TextField(

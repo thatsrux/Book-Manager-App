@@ -1,23 +1,33 @@
 class Libro {
-  final String nome;
+  final int? id;
+  final String titolo;
   final String autore;
+  final String? copertina;
   final int pagine;
-  final int pagine_lette;
+  final int? pagineLette;
+  final String? genere;
+  final String? recensione;
+  final String? paroleChiave;
 
   const Libro(
-      {required this.nome,
+      {this.id,
+      required this.titolo,
       required this.autore,
+      this.copertina,
       required this.pagine,
-      required this.pagine_lette});
+      this.pagineLette,
+      this.genere,
+      this.recensione,
+      this.paroleChiave});
 
-  // Converte un Utente in una Map; le chiavi sono le colonne
-  // della tabella `utenti` nel database
+  // Converte un Libro in una Map; le chiavi sono le colonne
+  // della tabella `libri` nel database
   Map<String, Object?> toMap() {
-    return {'nome': nome, 'autore': autore, 'pagine': pagine, 'pagine_lette': pagine_lette};
+    return {'id': id, 'titolo': titolo, 'autore': autore, 'copertina': copertina, 'pagine': pagine, 'pagineLette': pagineLette, 'genere': genere, 'recensione': recensione, 'paroleChiave': paroleChiave};
   }
 
   @override
   String toString() {
-    return '{nome: $nome, autore: $nome, pagine: $pagine, pagine_lette: $pagine_lette}';
+    return 'Libro{id: $id, titolo: $titolo, autore: $autore, copertina: $copertina, pagine: $pagine, pagineLette: $pagineLette, genere: $genere, recensione: $recensione, paroleChiave: $paroleChiave}';
   }
 }
