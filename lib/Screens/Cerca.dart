@@ -34,7 +34,7 @@ class _SearchBarAppState extends State<Cerca> {
               builder: (BuildContext context, SearchController controller) {
             return SearchBar(
               controller: controller,
-              padding: const MaterialStatePropertyAll<EdgeInsets>(
+              padding: const WidgetStatePropertyAll<EdgeInsets>(
                   EdgeInsets.symmetric(horizontal: 16.0)),
               onTap: () {
                 controller.openView();
