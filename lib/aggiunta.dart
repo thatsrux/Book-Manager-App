@@ -19,10 +19,10 @@ class _AggiuntaState extends State<Aggiunta> {
     final nome = _nomeController.text;
     final autore = _autoreController.text;
     final pagine = int.parse(_pagineController.text);
-    final pagine_lette = int.parse(_pagine_letteController.text);
+    final pagineLette = int.parse(_pagine_letteController.text);
 
     final libro =
-        Libro(nome: nome, autore: autore, pagine: pagine, pagine_lette: pagine_lette);
+        Libro(nome: nome, autore: autore, pagine: pagine, pagine_lette: pagineLette);
     await DatabaseHelper.instance.insertLibro(libro);
     Navigator.pop(context);
   }
@@ -31,30 +31,30 @@ class _AggiuntaState extends State<Aggiunta> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Libri'),
+        title: const Text('Libri'),
       ),
       body: Column(
         children: [
           TextField(
             controller: _nomeController,
-            decoration: InputDecoration(labelText: 'Nome'),
+            decoration: const InputDecoration(labelText: 'Nome'),
           ),
           TextField(
             controller: _autoreController,
-            decoration: InputDecoration(labelText: 'Autore'),
+            decoration: const InputDecoration(labelText: 'Autore'),
           ),
           TextField(
             controller: _pagineController,
-            decoration: InputDecoration(labelText: 'Pagine'),
+            decoration: const InputDecoration(labelText: 'Pagine'),
             keyboardType: TextInputType.number,
           ),
           TextField(
             controller: _pagine_letteController,
-            decoration: InputDecoration(labelText: 'Pagine Lette'),
+            decoration: const InputDecoration(labelText: 'Pagine Lette'),
           ),
           ElevatedButton(
             onPressed: _addLibro,
-            child: Text('Aggiungi un Libro'),
+            child: const Text('Aggiungi un Libro'),
           ),
         ],
       ),

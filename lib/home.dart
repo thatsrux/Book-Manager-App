@@ -42,12 +42,12 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         final nome = maps[i]['nome'];
         final autore = maps[i]['autore'];
         final pagine = maps[i]['pagine'];
-        final pagine_lette = maps[i]['pagine_lette'];
+        final pagineLette = maps[i]['pagine_lette'];
         return Libro(
             nome: nome as String,
             autore: autore as String,
             pagine: pagine as int,
-            pagine_lette: pagine_lette as int);
+            pagine_lette: pagineLette as int);
       });
     });
   }
@@ -128,7 +128,6 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           ).then((_) {
             _fetchLibri();
           });
-          ;
         },
         tooltip: 'Aggiungi un nuovo libro',
         child: const Icon(Icons.add),
