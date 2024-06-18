@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/Screens/aggiunta.dart';
-import 'package:mobile/Screens/ImpostazioniUtente.dart';
-import 'package:mobile/Screens/InfoLibro.dart';
+import 'package:mobile/Screens/impostazioniUtente.dart';
+import 'package:mobile/Screens/infoLibro.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
