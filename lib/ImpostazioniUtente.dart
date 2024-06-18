@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'database_helper.dart';
 
 class ImpostazioniUtente extends StatefulWidget {
   const ImpostazioniUtente({super.key});
@@ -21,17 +20,17 @@ class _ProfiloState extends State<ImpostazioniUtente> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Impostazioni Utente'),
+        title: const Text('Impostazioni Utente'),
       ),
       body: Column(
         children: [
           TextField(
             controller: _nomeUtenteController,
-            decoration: InputDecoration(labelText: 'Nome'),
+            decoration: const InputDecoration(labelText: 'Nome'),
           ),
           ElevatedButton(
             onPressed: _addProfilo,
-            child: Text('Conferma'),
+            child: const Text('Conferma'),
           ),
         ],
       ),

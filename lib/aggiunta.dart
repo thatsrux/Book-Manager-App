@@ -35,7 +35,7 @@ class _AggiuntaState extends State<Aggiunta> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Libri'),
+        title: const Text('Libri'),
       ),
       body: Column(
         children: [
@@ -45,11 +45,11 @@ class _AggiuntaState extends State<Aggiunta> {
           ),
           TextField(
             controller: _autoreController,
-            decoration: InputDecoration(labelText: 'Autore'),
+            decoration: const InputDecoration(labelText: 'Autore'),
           ),
           TextField(
             controller: _pagineController,
-            decoration: InputDecoration(labelText: 'Pagine'),
+            decoration: const InputDecoration(labelText: 'Pagine'),
             keyboardType: TextInputType.number,
           ),
           TextField(
@@ -67,7 +67,7 @@ class _AggiuntaState extends State<Aggiunta> {
           ),
           ElevatedButton(
             onPressed: _addLibro,
-            child: Text('Aggiungi un Libro'),
+            child: const Text('Aggiungi un Libro'),
           ),
         ],
       ),

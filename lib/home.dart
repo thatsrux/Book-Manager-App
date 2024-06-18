@@ -138,7 +138,6 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           ).then((_) {
             _fetchLibri();
           });
-          ;
         },
         tooltip: 'Aggiungi un nuovo libro',
         child: const Icon(Icons.add),
