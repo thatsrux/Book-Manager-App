@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/aggiunta.dart';
-import 'package:mobile/ImpostazioniUtente.dart';
-import 'package:mobile/InfoLibro.dart';
+import 'package:mobile/Screens/aggiunta.dart';
+import 'package:mobile/Screens/ImpostazioniUtente.dart';
+import 'package:mobile/Screens/InfoLibro.dart';
 
-import 'libro.dart';
-import 'database_helper.dart';
+import '../DataModel/libro.dart';
+import '../Services/database_helper.dart';
 
 class Home extends StatelessWidget {
   final theme;

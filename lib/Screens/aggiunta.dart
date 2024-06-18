@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'libro.dart';
-import 'database_helper.dart';
+import '../DataModel/libro.dart';
+import '../Services/database_helper.dart';
 
 class Aggiunta extends StatefulWidget {
   const Aggiunta({super.key});

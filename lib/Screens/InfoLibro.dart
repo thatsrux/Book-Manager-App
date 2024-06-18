@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'libro.dart';
+import '../DataModel/libro.dart';
 
 class InfoLibro extends StatefulWidget {
   const InfoLibro({super.key, required this.libro});
