@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'libro.dart';
+import '../DataModel/libro.dart';
 
 class InfoLibro extends StatefulWidget {
   const InfoLibro({super.key, required this.libro});
@@ -22,8 +22,8 @@ class _InfoLibroState extends State<InfoLibro> {
       body: Column(
         children: [
           Text(
-            "Titolo: ${widget.libro.nome}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+            "Titolo: ${widget.libro.titolo}",
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
           ),
           Text(
             "Autore: ${widget.libro.autore}",
@@ -34,7 +34,7 @@ class _InfoLibroState extends State<InfoLibro> {
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
           ),
           TextField(
-            controller: TextEditingController(text: "${widget.libro.pagine_lette}"),
+            controller: TextEditingController(text: "${widget.libro.pagineLette}"),
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
           ),
           TextField(

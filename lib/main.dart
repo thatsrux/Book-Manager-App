@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Statistiche.dart';
+import 'package:mobile/Screens/statistiche.dart';
 
-import 'package:mobile/home.dart';
-import 'package:mobile/Categorie.dart';
-import 'package:mobile/Cerca.dart';
+import 'package:mobile/Screens/home.dart';
+import 'package:mobile/Screens/categorie.dart';
+import 'package:mobile/Screens/cerca.dart';
 
 void main() => runApp(const NavigationBarApp());
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'libro.dart';
-import 'database_helper.dart';
+import '../DataModel/libro.dart';
+import '../Services/database_helper.dart';
 
 class Aggiunta extends StatefulWidget {
   const Aggiunta({super.key});
@@ -10,19 +10,23 @@ class Aggiunta extends StatefulWidget {
 }
 
 class _AggiuntaState extends State<Aggiunta> {
-  final TextEditingController _nomeController = TextEditingController();
+  final TextEditingController _titoloController = TextEditingController();
   final TextEditingController _autoreController = TextEditingController();
   final TextEditingController _pagineController = TextEditingController();
-  final TextEditingController _pagine_letteController = TextEditingController();
+  final TextEditingController _pagineLetteController = TextEditingController();
+  final TextEditingController _genereController = TextEditingController();
+  final TextEditingController _paroleChiaveController = TextEditingController();
 
   Future<void> _addLibro() async {
-    final nome = _nomeController.text;
+    final titolo = _titoloController.text;
     final autore = _autoreController.text;
     final pagine = int.parse(_pagineController.text);
-    final pagineLette = int.parse(_pagine_letteController.text);
+    final pagineLette = int.parse(_pagineLetteController.text);
+    final genere = _genereController.text;
+    final paroleChiave = _paroleChiaveController.text;
 
     final libro =
-        Libro(nome: nome, autore: autore, pagine: pagine, pagine_lette: pagineLette);
+        Libro(titolo: titolo, autore: autore, pagine: pagine, pagineLette: pagineLette, genere: genere, paroleChiave: paroleChiave);
     await DatabaseHelper.instance.insertLibro(libro);
     Navigator.pop(context);
   }
@@ -36,8 +40,8 @@ class _AggiuntaState extends State<Aggiunta> {
       body: Column(
         children: [
           TextField(
-            controller: _nomeController,
-            decoration: const InputDecoration(labelText: 'Nome'),
+            controller: _titoloController,
+            decoration: InputDecoration(labelText: 'Titolo'),
           ),
           TextField(
             controller: _autoreController,
@@ -49,8 +53,17 @@ class _AggiuntaState extends State<Aggiunta> {
             keyboardType: TextInputType.number,
           ),
           TextField(
-            controller: _pagine_letteController,
-            decoration: const InputDecoration(labelText: 'Pagine Lette'),
+            controller: _pagineLetteController,
+            decoration: InputDecoration(labelText: 'Pagine Lette'),
+            keyboardType: TextInputType.number,
+          ),
+          TextField(
+            controller: _genereController,
+            decoration: InputDecoration(labelText: 'Genere'),
+          ),
+          TextField(
+            controller: _paroleChiaveController,
+            decoration: InputDecoration(labelText: 'Parole Chiave'),
           ),
           ElevatedButton(
             onPressed: _addLibro,
