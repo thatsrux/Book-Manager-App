@@ -5,6 +5,7 @@ import '../Services/database_helper.dart';
 class Aggiunta extends StatefulWidget {
   const Aggiunta({super.key, this.libroToEdit});
 
+  // Libro da modificare: può essere passato come parametro opzionale.
   final Libro? libroToEdit;
 
   @override
@@ -22,6 +23,8 @@ class _AggiuntaState extends State<Aggiunta> {
   @override
   void initState() {
     super.initState();
+
+    // se il libro da modificare è passato come parametro inizializza i campi di testo con i valori del libro.
     widget.libroToEdit != null ? {
       _titoloController.text = widget.libroToEdit!.titolo,
       _autoreController.text = widget.libroToEdit!.autore,
@@ -33,6 +36,7 @@ class _AggiuntaState extends State<Aggiunta> {
   }
 
   Future<void> _addLibro() async {
+    // se il libro da modificare è passato come parametro, allora rimanda alla funzione per aggiornare il libro.
     if (widget.libroToEdit != null) {
      _updateLibro();
      Navigator.pop(context);
@@ -53,6 +57,7 @@ class _AggiuntaState extends State<Aggiunta> {
   }
 
   Future<void> _updateLibro() async {
+    // se il libro da modificare è passato come parametro, allora aggiorna il libro.
     final id = widget.libroToEdit!.id;
     final titolo = _titoloController.text;
     final autore = _autoreController.text;

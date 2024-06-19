@@ -19,10 +19,13 @@ class _InfoLibroState extends State<InfoLibro> {
   @override
   void initState() {
     super.initState();
+
+    // inizializza i campi di testo con i valori del libro.
     _pagineLetteController.text = widget.libro.pagineLette.toString();
     _recensioneController.text = widget.libro.recensione.toString();
   }
 
+  // funzione per aggiornare le pagine lette e la recensione del libro
   Future<void> _updateLibro() async {
     final pagineLette = int.parse(_pagineLetteController.text);
     final recensione = _recensioneController.text;
@@ -96,7 +99,7 @@ class _InfoLibroState extends State<InfoLibro> {
             tooltip: 'Elimina libro',
             child: const Icon(Icons.delete),
           ),
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
           FloatingActionButton(
             onPressed: () {
               Navigator.push(
