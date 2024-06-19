@@ -97,6 +97,7 @@ class _InfoLibroState extends State<InfoLibro> {
           FloatingActionButton(
             onPressed: () => DatabaseHelper.instance.deleteLibro(widget.libro.id).then((value) => Navigator.pop(context)),
             tooltip: 'Elimina libro',
+            heroTag: "btnDelete",
             child: const Icon(Icons.delete),
           ),
           const SizedBox(height: 15),
@@ -109,6 +110,7 @@ class _InfoLibroState extends State<InfoLibro> {
               );
             },
             tooltip: 'Modifica informazioni libro',
+            heroTag: "btnEdit",
             child: const Icon(Icons.edit),
           ),
         ],

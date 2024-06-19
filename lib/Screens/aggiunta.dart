@@ -110,6 +110,10 @@ class _AggiuntaState extends State<Aggiunta> {
             onPressed: _addLibro,
             child: const Text('Conferma'),
           ),
+          ElevatedButton(
+            onPressed: DatabaseHelper.instance.resetDB,
+            child: const Text('Reset Database'),
+          ),
         ],
       ),
     );

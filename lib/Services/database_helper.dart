@@ -43,6 +43,18 @@ class DatabaseHelper {
     );
   }
 
+  Future<void> resetDB() async {
+    // Riferimento al database
+    final db = await database;
+    
+    await db.execute(
+      'DROP TABLE IF EXISTS libri;',
+    );
+    await db.execute(
+      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT);',
+    );
+  }
+
   // Definizione della funzione per recuperare tutti i libri
   Future<List<Libro>> libri() async {
     final db = await database;
