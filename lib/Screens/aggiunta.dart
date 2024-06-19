@@ -3,7 +3,9 @@ import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
 class Aggiunta extends StatefulWidget {
-  const Aggiunta({super.key});
+  const Aggiunta({super.key, this.libroToEdit});
+
+  final Libro? libroToEdit;
 
   @override
   State<Aggiunta> createState() => _AggiuntaState();
@@ -17,7 +19,26 @@ class _AggiuntaState extends State<Aggiunta> {
   final TextEditingController _genereController = TextEditingController();
   final TextEditingController _paroleChiaveController = TextEditingController();
 
+  @override
+  void initState() {
+    super.initState();
+    widget.libroToEdit != null ? {
+      _titoloController.text = widget.libroToEdit!.titolo,
+      _autoreController.text = widget.libroToEdit!.autore,
+      _pagineController.text = widget.libroToEdit!.pagine.toString(),
+      _pagineLetteController.text = widget.libroToEdit!.pagineLette.toString(),
+      _genereController.text = (widget.libroToEdit!.genere)!,
+      _paroleChiaveController.text = (widget.libroToEdit!.paroleChiave)!,
+    } : null;
+  }
+
   Future<void> _addLibro() async {
+    if (widget.libroToEdit != null) {
+     _updateLibro();
+     Navigator.pop(context);
+     return;
+    }
+
     final titolo = _titoloController.text;
     final autore = _autoreController.text;
     final pagine = int.parse(_pagineController.text);
@@ -31,6 +52,21 @@ class _AggiuntaState extends State<Aggiunta> {
     Navigator.pop(context);
   }
 
+  Future<void> _updateLibro() async {
+    final id = widget.libroToEdit!.id;
+    final titolo = _titoloController.text;
+    final autore = _autoreController.text;
+    final pagine = int.parse(_pagineController.text);
+    final pagineLette = int.parse(_pagineLetteController.text);
+    final genere = _genereController.text;
+    final paroleChiave = _paroleChiaveController.text;
+
+    final libro =
+        Libro(id: id, titolo: titolo, autore: autore, pagine: pagine, pagineLette: pagineLette, genere: genere, paroleChiave: paroleChiave);
+    await DatabaseHelper.instance.updateLibro(libro);
+    Navigator.pop(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,7 +77,7 @@ class _AggiuntaState extends State<Aggiunta> {
         children: [
           TextField(
             controller: _titoloController,
-            decoration: InputDecoration(labelText: 'Titolo'),
+            decoration: const InputDecoration(labelText: 'Titolo'),
           ),
           TextField(
             controller: _autoreController,
@@ -54,16 +90,16 @@ class _AggiuntaState extends State<Aggiunta> {
           ),
           TextField(
             controller: _pagineLetteController,
-            decoration: InputDecoration(labelText: 'Pagine Lette'),
+            decoration: const InputDecoration(labelText: 'Pagine Lette'),
             keyboardType: TextInputType.number,
           ),
           TextField(
             controller: _genereController,
-            decoration: InputDecoration(labelText: 'Genere'),
+            decoration: const InputDecoration(labelText: 'Genere'),
           ),
           TextField(
             controller: _paroleChiaveController,
-            decoration: InputDecoration(labelText: 'Parole Chiave'),
+            decoration: const InputDecoration(labelText: 'Parole Chiave'),
           ),
           ElevatedButton(
             onPressed: _addLibro,

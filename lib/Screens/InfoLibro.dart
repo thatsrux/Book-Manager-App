@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
+import '../Screens/aggiunta.dart';
 
 class InfoLibro extends StatefulWidget {
   const InfoLibro({super.key, required this.libro});
@@ -51,7 +52,7 @@ class _InfoLibroState extends State<InfoLibro> {
         children: [
           Text(
             "Titolo: ${widget.libro.titolo}",
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(
             "Autore: ${widget.libro.autore}",
@@ -66,11 +67,15 @@ class _InfoLibroState extends State<InfoLibro> {
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
           ),
           Text(
-            widget.libro.genere != "" ? "Genere: ${widget.libro.genere}" : "Nessun genere specificato",
+            widget.libro.genere != ""
+                ? "Genere: ${widget.libro.genere}"
+                : "Nessun genere specificato",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(
-            widget.libro.paroleChiave != "" ? "Parole Chiave: ${widget.libro.paroleChiave}" : "Nessuna parola chiave specificata",
+            widget.libro.paroleChiave != ""
+                ? "Parole Chiave: ${widget.libro.paroleChiave}"
+                : "Nessuna parola chiave specificata",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           TextField(
@@ -80,6 +85,28 @@ class _InfoLibroState extends State<InfoLibro> {
           ElevatedButton(
             onPressed: _updateLibro,
             child: const Text('Conferma modifiche'),
+          ),
+        ],
+      ),
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            onPressed: () => DatabaseHelper.instance.deleteLibro(widget.libro.id).then((value) => Navigator.pop(context)),
+            tooltip: 'Elimina libro',
+            child: const Icon(Icons.delete),
+          ),
+          SizedBox(height: 15),
+          FloatingActionButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => Aggiunta(libroToEdit: widget.libro)),
+              );
+            },
+            tooltip: 'Modifica informazioni libro',
+            child: const Icon(Icons.edit),
           ),
         ],
       ),
