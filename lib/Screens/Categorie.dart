@@ -33,9 +33,14 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
         await db.database.then((db) => db.query('libri', columns: ['genere']));
 
     setState(() {
-      _categorie = List.generate(maps.length, (i) {
-        return maps[i]['genere'];
-      });
+      for (var map in maps) {
+        final categories = map['genere'].split(',');
+        categories.forEach((category) {
+          if (!_categorie.contains(category.trim())) {
+            _categorie.add(category.trim());
+          }
+        });
+      }
     });
   }
 
@@ -62,57 +67,56 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
               )),
-          Container(
-            height: 900.0,
-            child: ListView.builder(
-              itemCount: _categorie.length,
-              itemBuilder: (BuildContext context, int index) {
-                return Column(
-                  children: [
-                    Container(
-                        color: Colors.yellow,
-                        padding: const EdgeInsets.only(left: 20)),
-                    Text(
-                      _categorie[index],
-                      style: const TextStyle(
-                          fontWeight: FontWeight.normal, fontSize: 25),
-                    ),
-                    Container(
+          ListView.builder(
+            shrinkWrap: true,
+            primary: false,
+            itemCount: _categorie.length,
+            itemBuilder: (BuildContext context, int index) {
+              return Column(
+                children: [
+                  Container(
                       color: Colors.yellow,
-                      margin: const EdgeInsets.symmetric(vertical: 1),
-                      height: 200,
-                      child: ListView(
-                        scrollDirection: Axis.horizontal,
-                        children: <Widget>[
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            textBaseline: TextBaseline.ideographic,
-                            children: <Widget>[
-                              Container(
-                                padding: const EdgeInsets.only(left: 30),
-                                child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: <Widget>[
-                                      Container(
-                                          padding: const EdgeInsets.all(90.0),
-                                          width: 160,
-                                          color: Colors.red),
-                                      const Text('Titolo1',
-                                          style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.bold)),
-                                    ]),
-                              )
-                            ],
-                          ),
-                        ],
-                      ),
+                      padding: const EdgeInsets.only(left: 20)),
+                  Text(
+                    _categorie[index],
+                    style: const TextStyle(
+                        fontWeight: FontWeight.normal, fontSize: 25),
+                  ),
+                  Container(
+                    color: Colors.yellow,
+                    margin: const EdgeInsets.symmetric(vertical: 1),
+                    height: 200,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: <Widget>[
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          textBaseline: TextBaseline.ideographic,
+                          children: <Widget>[
+                            Container(
+                              padding: const EdgeInsets.only(left: 30),
+                              child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: <Widget>[
+                                    Container(
+                                        padding: const EdgeInsets.all(90.0),
+                                        width: 160,
+                                        color: Colors.red),
+                                    const Text('Titolo1',
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold)),
+                                  ]),
+                            )
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
-                );
-              },
-            ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),
