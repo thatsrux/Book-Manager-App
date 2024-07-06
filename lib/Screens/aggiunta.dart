@@ -32,7 +32,7 @@ class _AggiuntaState extends State<Aggiunta> {
     // se il libro da modificare è passato come parametro inizializza i campi di testo con i valori del libro.
     widget.libroToEdit != null
         ? {
-            _selectedImage = widget.libroToEdit!.copertina != null
+            _selectedImage = widget.libroToEdit!.copertina.toString() != ""
                 ? File(widget.libroToEdit!.copertina!)
                 : null,
             _titoloController.text = widget.libroToEdit!.titolo,
