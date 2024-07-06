@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:mobile/Screens/aggiunta.dart';
 import 'package:mobile/Screens/impostazioniUtente.dart';
@@ -103,14 +105,15 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
             )),
         GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisSpacing: 25,
-            mainAxisSpacing: 15,
+            mainAxisSpacing: 10,
             crossAxisCount: 2,
+            childAspectRatio: 0.8,
           ),
           itemCount: _libri.length > 10 ? 10 : _libri.length,
           shrinkWrap: true,
           primary: false,
-          padding: const EdgeInsets.all(20),
+          padding:
+              const EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 20),
           itemBuilder: (context, index) {
             final libro = _libri[index];
             return GestureDetector(
@@ -123,10 +126,22 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                   _fetchLibri();
                 });
               },
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                color: Colors.teal[100],
-                child: Text('${libro.titolo}, ${libro.autore}'),
+              child: Column(
+                children: [
+                  Card(
+                    elevation: 0,
+                    child: Image.file(
+                      File(libro.copertina!),
+                      width: 150,
+                      height: 190,
+                      fit: BoxFit.fill,
+                    ),
+                  ),
+                  Text(libro.titolo,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.bold, fontSize: 15)),
+                  Text(libro.autore, style: const TextStyle(fontSize: 15)),
+                ],
               ),
             );
           },

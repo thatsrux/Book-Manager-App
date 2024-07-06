@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:mobile/Screens/AggiuntaCategorie.dart';
 import 'package:mobile/Screens/InfoLibro.dart';
@@ -27,14 +29,15 @@ class _CategorieState extends State<Categorie> {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', columns: ['genere']));
-  
+
     setState(() {
       _categorie.clear(); // Clear the list before fetching the categories again
       for (var map in maps) {
         final categories = map['genere'].split(',');
         categories.forEach((category) {
           final trimmedCategory = category.trim();
-          if (trimmedCategory.isNotEmpty && !_categorie.contains(trimmedCategory)) {
+          if (trimmedCategory.isNotEmpty &&
+              !_categorie.contains(trimmedCategory)) {
             _categorie.add(trimmedCategory);
           }
         });
@@ -103,7 +106,6 @@ class _CategorieState extends State<Categorie> {
               return Column(
                 children: [
                   Container(
-                      color: Colors.yellow,
                       padding: const EdgeInsets.only(left: 20)),
                   Text(
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
@@ -111,16 +113,16 @@ class _CategorieState extends State<Categorie> {
                         fontWeight: FontWeight.normal, fontSize: 25),
                   ),
                   Container(
-                    color: Colors.yellow,
+                    color: Color.fromARGB(255, 240, 212, 147),
                     margin: const EdgeInsets.symmetric(vertical: 1),
-                    height: 200,
+                    height: 260,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: _libri
                           .where((libro) =>
                               libro.genere!.contains(_categorie[index]))
                           .length,
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(10),
                       itemBuilder: (context, indexLibro) {
                         final libro = _libri
                             .where((libro) =>
@@ -128,23 +130,37 @@ class _CategorieState extends State<Categorie> {
                             .elementAt(indexLibro);
 
                         return GestureDetector(
-                            onTap: () {
+                          onTap: () {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                  InfoLibro(libro: libro)),
+                                  builder: (context) =>
+                                      InfoLibro(libro: libro)),
                             ).then((_) {
-                                _fetchCategorie();
-                                _fetchLibri();
+                              _fetchLibri();
                             });
                           },
                           child: Container(
-                            width: 160,
-                            padding: const EdgeInsets.all(8),
                             margin: const EdgeInsets.only(right: 20.0),
-                            color: Colors.teal[100],
-                            child: Text('${libro.titolo}, ${libro.autore}'),
+                            child: Column(
+                              children: [
+                                Card(
+                                  elevation: 0,
+                                  child: Image.file(
+                                    File(libro.copertina!),
+                                    width: 150,
+                                    height: 190,
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                Text(libro.titolo,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15)),
+                                Text(libro.autore,
+                                    style: const TextStyle(fontSize: 15)),
+                              ],
+                            ),
                           ),
                         );
                       },
