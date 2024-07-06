@@ -26,14 +26,6 @@ class CercaScreen extends StatelessWidget {
   }
 }
 
-class Product {
-  final String name;
-  final double price;
-  final String category;
-
-  Product({required this.name, required this.price, required this.category});
-}
-
 class ListFilter extends StatefulWidget {
   @override
   _ListFilterState createState() => _ListFilterState();
@@ -108,7 +100,7 @@ class _ListFilterState extends State<ListFilter> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Ricerca'),
+        title: const Text('Ricerca'),
       ),
       body: SingleChildScrollView(
         child: Center(
@@ -125,11 +117,11 @@ class _ListFilterState extends State<ListFilter> {
                   onChanged: filterProductsByPrice,
                 ),
               ),
-              Text(
+              const Text(
                 'Filtered Products',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               for (var product in filteredProducts)
                 _buildProductCard(product, context),
             ],
@@ -143,25 +135,25 @@ class _ListFilterState extends State<ListFilter> {
   Widget _buildProductCard(Libro product, BuildContext context) {
     return Card(
       elevation: 5,
-      margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       child: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
               product.titolo,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Text(
               'Titolo: ${product.autore}',
-              style: TextStyle(fontSize: 16, color: Colors.green),
+              style: const TextStyle(fontSize: 16, color: Colors.green),
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Text(
               'Parole chiave: ${product.paroleChiave}',
-              style: TextStyle(fontSize: 16, color: Colors.blue),
+              style: const TextStyle(fontSize: 16, color: Colors.blue),
             ),
           ],
         ),
