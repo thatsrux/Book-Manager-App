@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/Services/database_helper.dart';
+import '../DataModel/libro.dart';
 
 class Categorie extends StatelessWidget {
   final theme;
@@ -19,12 +20,14 @@ class ScaffoldCategorie extends StatefulWidget {
 }
 
 class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
-  List<String> _categorie = [];
+  final List<String> _categorie = [];
+  List<Libro> _libri = [];
 
   @override
   void initState() {
     super.initState();
     _fetchCategorie();
+    _fetchLibri();
   }
 
   Future<void> _fetchCategorie() async {
@@ -41,6 +44,36 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
           }
         });
       }
+    });
+  }
+
+  Future<void> _fetchLibri() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+
+    setState(() {
+      _libri = List.generate(maps.length, (i) {
+        final id = maps[i]['id'];
+        final titolo = maps[i]['titolo'];
+        final autore = maps[i]['autore'];
+        final copertina = maps[i]['copertina'];
+        final pagine = maps[i]['pagine'];
+        final pagineLette = maps[i]['pagineLette'];
+        final genere = maps[i]['genere'];
+        final paroleChiave = maps[i]['paroleChiave'];
+        final recensione = maps[i]['recensione'];
+        return Libro(
+            id: id as int,
+            titolo: titolo as String,
+            autore: autore as String,
+            copertina: copertina != null ? copertina as String : "",
+            pagine: pagine as int,
+            pagineLette: pagineLette as int,
+            genere: genere != null ? genere as String : "",
+            paroleChiave: paroleChiave != null ? paroleChiave as String : "",
+            recensione: recensione != null ? recensione as String : "");
+      });
     });
   }
 
@@ -78,7 +111,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                       color: Colors.yellow,
                       padding: const EdgeInsets.only(left: 20)),
                   Text(
-                    _categorie[index],
+                    "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
                     style: const TextStyle(
                         fontWeight: FontWeight.normal, fontSize: 25),
                   ),
@@ -86,32 +119,20 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                     color: Colors.yellow,
                     margin: const EdgeInsets.symmetric(vertical: 1),
                     height: 200,
-                    child: ListView(
+                    child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      children: <Widget>[
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          textBaseline: TextBaseline.ideographic,
-                          children: <Widget>[
-                            Container(
-                              padding: const EdgeInsets.only(left: 30),
-                              child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: <Widget>[
-                                    Container(
-                                        padding: const EdgeInsets.all(90.0),
-                                        width: 160,
-                                        color: Colors.red),
-                                    const Text('Titolo1',
-                                        style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold)),
-                                  ]),
-                            )
-                          ],
-                        ),
-                      ],
+                      itemCount: _libri.where((libro) => libro.genere!.contains(_categorie[index])).length,
+                      padding: const EdgeInsets.all(20),
+                      itemBuilder: (context, indexLibro) {
+                        final libro = _libri.where((libro) => libro.genere!.contains(_categorie[index])).elementAt(indexLibro);
+                        return Container(
+                            width: 160,
+                            padding: const EdgeInsets.all(8),
+                             margin: const EdgeInsets.only(right: 20.0),
+                            color: Colors.teal[100],
+                            child: Text('${libro.titolo}, ${libro.autore}'),
+                          );
+                      },
                     ),
                   ),
                 ],
