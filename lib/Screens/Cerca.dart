@@ -26,14 +26,6 @@ class CercaScreen extends StatelessWidget {
   }
 }
 
-class Product {
-  final String name;
-  final double price;
-  final String category;
-
-  Product({required this.name, required this.price, required this.category});
-}
-
 class ListFilter extends StatefulWidget {
   @override
   _ListFilterState createState() => _ListFilterState();
@@ -41,6 +33,48 @@ class ListFilter extends StatefulWidget {
 
 class _ListFilterState extends State<ListFilter> {
   List<Libro> _libri = [];
+  List<String> _autori = [];
+  List<String> _categorie = [];
+
+  Future<void> _fetchAutori() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', columns: ['autore']));
+
+    setState(() {
+      _autori.clear(); // Clear the list before fetching the categories again
+      for (var map in maps) {
+        final autori = map['autore'].split(',');
+        autori.forEach((category) {
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty &&
+              !_autori.contains(trimmedCategory)) {
+            _autori.add(trimmedCategory);
+          }
+        });
+      }
+    });
+  }
+
+  Future<void> _fetchCategorie() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', columns: ['genere']));
+
+    setState(() {
+      _categorie.clear(); // Clear the list before fetching the categories again
+      for (var map in maps) {
+        final categories = map['genere'].split(',');
+        categories.forEach((category) {
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty &&
+              !_categorie.contains(trimmedCategory)) {
+            _categorie.add(trimmedCategory);
+          }
+        });
+      }
+    });
+  }
 
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
@@ -74,6 +108,8 @@ class _ListFilterState extends State<ListFilter> {
 
   String filterPrice = "";
   List<Libro> filteredProducts = [];
+  List<String> authorfilters = [];
+  List<String> generefilters = [];
 
   @override
   void initState() {
@@ -85,20 +121,29 @@ class _ListFilterState extends State<ListFilter> {
 
   void initLibri() async {
     await _fetchLibri();
-    filterProductsByPrice("");
+    await _fetchAutori();
+    await _fetchCategorie();
+    filterProductsByArgs("", [], []);
   }
 
   // Function to filter products by price
-  void filterProductsByPrice(String price) {
+  void filterProductsByArgs(
+      String price, List<String> authorfilters, List<String> generefilters) {
     setState(() {
       filterPrice = price;
       // Use the 'where' method to
       // filter products by price
-      if (filterPrice.isEmpty) {
+      if (filterPrice.isEmpty &&
+          authorfilters.isEmpty &&
+          generefilters.isEmpty) {
         filteredProducts = _libri;
       } else {
+        print(generefilters.first);
         filteredProducts = _libri
-            .where((product) => product.paroleChiave!.contains(filterPrice))
+            .where((product) =>
+                product.paroleChiave!.contains(filterPrice) &&
+                    (authorfilters.any((filter) => product.autore == filter) ||
+                generefilters.any((filter) => product.genere == filter)))
             .toList();
       }
     });
@@ -106,30 +151,109 @@ class _ListFilterState extends State<ListFilter> {
 
   @override
   Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Ricerca'),
+        title: const Text('Ricerca'),
       ),
       body: SingleChildScrollView(
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // Text input field for price filtering
+              // Text input field for book filtering
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
-                  decoration: InputDecoration(labelText: 'Filter by Price'),
+                  decoration:
+                      const InputDecoration(labelText: 'Filter by Price'),
                   // Call the filtering function
                   // on text change
-                  onChanged: filterProductsByPrice,
+                  onChanged: (String newText) {
+                    filterProductsByArgs(newText, authorfilters, generefilters);
+                  },
                 ),
               ),
-              Text(
+// Filtro per Autore
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text('Filtra per autore', style: textTheme.labelLarge),
+                    const SizedBox(height: 5.0),
+                    Wrap(
+                      spacing: 5.0,
+                      children: _autori.map((String exercise) {
+                        return FilterChip(
+                          label: Text(exercise),
+                          selected: authorfilters.contains(exercise),
+                          onSelected: (bool selected) {
+                            setState(() {
+                              if (selected) {
+                                authorfilters.add(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              } else {
+                                authorfilters.remove(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 10.0),
+                    Text(
+                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      style: textTheme.labelLarge,
+                    ),
+                  ],
+                ),
+              ),
+// Filtra per Genere
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text('Filtra per genere', style: textTheme.labelLarge),
+                    const SizedBox(height: 5.0),
+                    Wrap(
+                      spacing: 5.0,
+                      children: _categorie.map((String exercise) {
+                        return FilterChip(
+                          label: Text(exercise),
+                          selected: generefilters.contains(exercise),
+                          onSelected: (bool selected) {
+                            setState(() {
+                              if (selected) {
+                                generefilters.add(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              } else {
+                                generefilters.remove(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 10.0),
+                    Text(
+                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      style: textTheme.labelLarge,
+                    ),
+                  ],
+                ),
+              ),
+
+              const Text(
                 'Filtered Products',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               for (var product in filteredProducts)
                 _buildProductCard(product, context),
             ],
@@ -143,25 +267,25 @@ class _ListFilterState extends State<ListFilter> {
   Widget _buildProductCard(Libro product, BuildContext context) {
     return Card(
       elevation: 5,
-      margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       child: Padding(
-        padding: EdgeInsets.all(20),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
               product.titolo,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Text(
               'Titolo: ${product.autore}',
-              style: TextStyle(fontSize: 16, color: Colors.green),
+              style: const TextStyle(fontSize: 16, color: Colors.green),
             ),
-            SizedBox(height: 5),
+            const SizedBox(height: 5),
             Text(
               'Parole chiave: ${product.paroleChiave}',
-              style: TextStyle(fontSize: 16, color: Colors.blue),
+              style: const TextStyle(fontSize: 16, color: Colors.blue),
             ),
           ],
         ),
