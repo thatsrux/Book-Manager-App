@@ -90,9 +90,9 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           ]),
       body: ListView(children: [
         Container(
-            padding: const EdgeInsets.only(left: 30, top: 30),
+            padding: const EdgeInsets.only(left: 20, top: 20),
             child: const Text(
-              "Bentornato Giasen!\n   Cosa leggeremo oggi?",
+              "Bentornato Giasen!\nCosa leggeremo oggi?",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
         Container(
