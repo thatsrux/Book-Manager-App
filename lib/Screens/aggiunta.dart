@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
+import 'package:image_picker/image_picker.dart';
 
 class Aggiunta extends StatefulWidget {
   const Aggiunta({super.key, this.libroToEdit});
@@ -20,38 +23,64 @@ class _AggiuntaState extends State<Aggiunta> {
   final TextEditingController _genereController = TextEditingController();
   final TextEditingController _paroleChiaveController = TextEditingController();
 
+  File? _selectedImage;
+
   @override
   void initState() {
     super.initState();
 
     // se il libro da modificare è passato come parametro inizializza i campi di testo con i valori del libro.
-    widget.libroToEdit != null ? {
-      _titoloController.text = widget.libroToEdit!.titolo,
-      _autoreController.text = widget.libroToEdit!.autore,
-      _pagineController.text = widget.libroToEdit!.pagine.toString(),
-      _pagineLetteController.text = widget.libroToEdit!.pagineLette.toString(),
-      _genereController.text = (widget.libroToEdit!.genere)!,
-      _paroleChiaveController.text = (widget.libroToEdit!.paroleChiave)!,
-    } : null;
+    widget.libroToEdit != null
+        ? {
+            _selectedImage = widget.libroToEdit!.copertina != null
+                ? File(widget.libroToEdit!.copertina!)
+                : null,
+            _titoloController.text = widget.libroToEdit!.titolo,
+            _autoreController.text = widget.libroToEdit!.autore,
+            _pagineController.text = widget.libroToEdit!.pagine.toString(),
+            _pagineLetteController.text =
+                widget.libroToEdit!.pagineLette.toString(),
+            _genereController.text = (widget.libroToEdit!.genere)!,
+            _paroleChiaveController.text = (widget.libroToEdit!.paroleChiave)!,
+          }
+        : null;
+  }
+
+  Future _pickImage() async {
+    final returnedImage =
+        await ImagePicker().pickImage(source: ImageSource.gallery);
+
+    if (returnedImage == null) return;
+
+    setState(() {
+      _selectedImage = File(returnedImage!.path);
+    });
   }
 
   Future<void> _addLibro() async {
     // se il libro da modificare è passato come parametro, allora rimanda alla funzione per aggiornare il libro.
     if (widget.libroToEdit != null) {
-     _updateLibro();
-     Navigator.pop(context);
-     return;
+      _updateLibro();
+      Navigator.pop(context);
+      return;
     }
 
     final titolo = _titoloController.text;
     final autore = _autoreController.text;
+    final copertina = _selectedImage?.path;
     final pagine = int.parse(_pagineController.text);
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
     final paroleChiave = _paroleChiaveController.text;
 
-    final libro =
-        Libro(titolo: titolo, autore: autore, pagine: pagine, pagineLette: pagineLette, genere: genere, paroleChiave: paroleChiave);
+    final libro = Libro(
+        titolo: titolo,
+        autore: autore,
+        copertina: copertina,
+        pagine: pagine,
+        pagineLette: pagineLette,
+        genere: genere,
+        paroleChiave: paroleChiave);
     await DatabaseHelper.instance.insertLibro(libro);
     Navigator.pop(context);
   }
@@ -61,13 +90,21 @@ class _AggiuntaState extends State<Aggiunta> {
     final id = widget.libroToEdit!.id;
     final titolo = _titoloController.text;
     final autore = _autoreController.text;
+    final copertina = _selectedImage?.path;
     final pagine = int.parse(_pagineController.text);
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
     final paroleChiave = _paroleChiaveController.text;
 
-    final libro =
-        Libro(id: id, titolo: titolo, autore: autore, pagine: pagine, pagineLette: pagineLette, genere: genere, paroleChiave: paroleChiave);
+    final libro = Libro(
+        id: id,
+        titolo: titolo,
+        autore: autore,
+        copertina: copertina,
+        pagine: pagine,
+        pagineLette: pagineLette,
+        genere: genere,
+        paroleChiave: paroleChiave);
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
@@ -78,8 +115,18 @@ class _AggiuntaState extends State<Aggiunta> {
       appBar: AppBar(
         title: const Text('Aggiungi o modifica libro'),
       ),
-      body: Column(
+      body: ListView(
         children: [
+          _selectedImage != null
+              ? Image.file(_selectedImage!)
+              : const Text('Nessuna immagine selezionata'),
+          ElevatedButton(
+            onPressed: () => _pickImage(),
+            child: 
+            _selectedImage != null
+                ? const Text('Modifica Immagine')
+                : const Text('Aggiungi Immagine'),
+          ),
           TextField(
             controller: _titoloController,
             decoration: const InputDecoration(labelText: 'Titolo'),
@@ -117,5 +164,5 @@ class _AggiuntaState extends State<Aggiunta> {
         ],
       ),
     );
-}
+  }
 }
