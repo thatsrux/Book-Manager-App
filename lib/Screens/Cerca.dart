@@ -33,6 +33,27 @@ class ListFilter extends StatefulWidget {
 
 class _ListFilterState extends State<ListFilter> {
   List<Libro> _libri = [];
+  List<String> _autori = [];
+
+  Future<void> _fetchAutori() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', columns: ['autore']));
+
+    setState(() {
+      _autori.clear(); // Clear the list before fetching the categories again
+      for (var map in maps) {
+        final autori = map['autore'].split(',');
+        autori.forEach((category) {
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty &&
+              !_autori.contains(trimmedCategory)) {
+            _autori.add(trimmedCategory);
+          }
+        });
+      }
+    });
+  }
 
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
@@ -66,6 +87,7 @@ class _ListFilterState extends State<ListFilter> {
 
   String filterPrice = "";
   List<Libro> filteredProducts = [];
+  List<String> authorfilters = [];
 
   @override
   void initState() {
@@ -77,27 +99,34 @@ class _ListFilterState extends State<ListFilter> {
 
   void initLibri() async {
     await _fetchLibri();
-    filterProductsByPrice("");
+    await _fetchAutori();
+    filterProductsByPrice("", []);
   }
 
   // Function to filter products by price
-  void filterProductsByPrice(String price) {
+  void filterProductsByPrice(String price, List<String> authorfilters) {
     setState(() {
       filterPrice = price;
       // Use the 'where' method to
       // filter products by price
-      if (filterPrice.isEmpty) {
+      print(authorfilters.length);
+      if (filterPrice.isEmpty && authorfilters.isEmpty) {
+        print("vuota");
         filteredProducts = _libri;
       } else {
+        print("Piena");
         filteredProducts = _libri
-            .where((product) => product.paroleChiave!.contains(filterPrice))
+            .where((product) => product.paroleChiave!.contains(filterPrice) && authorfilters.any((filter) => product.autore == filter))
             .toList();
       }
-    });
+
+  });
+
   }
 
   @override
   Widget build(BuildContext context) {
+    final TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Ricerca'),
@@ -107,16 +136,54 @@ class _ListFilterState extends State<ListFilter> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // Text input field for price filtering
+              // Text input field for book filtering
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
-                  decoration: InputDecoration(labelText: 'Filter by Price'),
+                  decoration: const InputDecoration(labelText: 'Filter by Price'),
                   // Call the filtering function
                   // on text change
-                  onChanged: filterProductsByPrice,
+                  onChanged: (String newText){
+                    filterProductsByPrice(newText, authorfilters);
+                  },
                 ),
               ),
+
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text('Filtra per autore', style: textTheme.labelLarge),
+                    const SizedBox(height: 5.0),
+                    Wrap(
+                      spacing: 5.0,
+                      children: _autori.map((String exercise) {
+                        return FilterChip(
+                          label: Text(exercise),
+                          selected: authorfilters.contains(exercise),
+                          onSelected: (bool selected) {
+                            setState(() {
+                              if (selected) {
+                                authorfilters.add(exercise);
+                                filterProductsByPrice(filterPrice, authorfilters);
+                              } else {
+                                authorfilters.remove(exercise);
+                                filterProductsByPrice(filterPrice, authorfilters);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 10.0),
+                    Text(
+                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      style: textTheme.labelLarge,
+                    ),
+                  ],
+                ),
+              ),
+
               const Text(
                 'Filtered Products',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
