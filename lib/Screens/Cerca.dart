@@ -1,63 +1,167 @@
 import 'package:flutter/material.dart';
 
-class Cerca extends StatefulWidget {
+import '../DataModel/libro.dart';
+import '../Services/database_helper.dart';
+
+class Cerca extends StatelessWidget{
   const Cerca({super.key});
 
   @override
-  State<Cerca> createState() => _SearchBarAppState();
+  Widget build(BuildContext context) {
+    return CercaScreen();
+  }
 }
 
-class _SearchBarAppState extends State<Cerca> {
+class CercaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final ThemeData themeData =
-        ThemeData(useMaterial3: true, brightness: Brightness.light);
-
     return MaterialApp(
-      theme: themeData,
-      home: Scaffold(
-        appBar: AppBar(
-            backgroundColor: Colors.white,
-            leading: const Icon(Icons.book),
-            title: const Text('Cerca',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            centerTitle: true,
-            actions: [
-              Container(
-                margin: const EdgeInsets.only(right: 18),
-                child: const Icon(Icons.account_circle),
-              )
-            ]),
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SearchAnchor(
-              builder: (BuildContext context, SearchController controller) {
-            return SearchBar(
-              controller: controller,
-              padding: const WidgetStatePropertyAll<EdgeInsets>(
-                  EdgeInsets.symmetric(horizontal: 16.0)),
-              onTap: () {
-                controller.openView();
-              },
-              onChanged: (_) {
-                controller.openView();
-              },
-              leading: const Icon(Icons.search),
-            );
-          }, suggestionsBuilder:
-                  (BuildContext context, SearchController controller) {
-            return List<ListTile>.generate(5, (int index) {
-              final String item = 'item $index';
-              return ListTile(
-                title: Text(item),
-                onTap: () {
-                  setState(() {
-                    controller.closeView(item);
-                  });
-                },
-              );
-            });
-          }),
+      home: ListFilter(),
+      theme: ThemeData(
+        // Set the app's primary theme color
+        primarySwatch: Colors.green,
+      ),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class Product {
+  final String name;
+  final double price;
+  final String category;
+
+  Product({required this.name, required this.price, required this.category});
+}
+
+
+class ListFilter extends StatefulWidget {
+  @override
+  _ListFilterState createState() => _ListFilterState();
+}
+
+class _ListFilterState extends State<ListFilter> {
+  List<Libro> _libri = [];
+
+  Future<void> _fetchLibri() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+    await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+
+    setState(() {
+      _libri = List.generate(maps.length, (i) {
+        final id = maps[i]['id'];
+        final titolo = maps[i]['titolo'];
+        final autore = maps[i]['autore'];
+        final copertina = maps[i]['copertina'];
+        final pagine = maps[i]['pagine'];
+        final pagineLette = maps[i]['pagineLette'];
+        final genere = maps[i]['genere'];
+        final paroleChiave = maps[i]['paroleChiave'];
+        final recensione = maps[i]['recensione'];
+        return Libro(
+            id: id as int,
+            titolo: titolo as String,
+            autore: autore as String,
+            copertina: copertina != null ? copertina as String : "",
+            pagine: pagine as int,
+            pagineLette: pagineLette as int,
+            genere: genere != null ? genere as String : "",
+            paroleChiave: paroleChiave != null ? paroleChiave as String : "",
+            recensione: recensione != null ? recensione as String : "");
+      });
+    });
+  }
+
+  String filterPrice = "";
+  List<Libro> filteredProducts = [];
+
+  @override
+  void initState() {
+    // Initialize the filtered
+    // list with all products
+    _fetchLibri();
+    filteredProducts = _libri;
+    super.initState();
+  }
+
+  // Function to filter products by price
+  void filterProductsByPrice(String price) {
+    setState(() {
+      filterPrice = price;
+      // Use the 'where' method to
+      // filter products by price
+      if (filterPrice.isEmpty){
+        filteredProducts = _libri;
+      }else{
+        filteredProducts = _libri
+            .where((product) =>
+            product.autore.contains(filterPrice))
+            .toList();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Product Filter App'),
+      ),
+      body: SingleChildScrollView(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              // Text input field for price filtering
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TextField(
+                  decoration: InputDecoration(labelText: 'Filter by Price'),
+                  // Call the filtering function
+                  // on text change
+                  onChanged: filterProductsByPrice,
+                ),
+              ),
+              Text(
+                'Filtered Products',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 10),
+              for (var product in filteredProducts)
+                _buildProductCard(product, context),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Function to build a product card
+  Widget _buildProductCard(Libro product, BuildContext context) {
+    return Card(
+      elevation: 5,
+      margin: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+      child: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              product.titolo,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 5),
+            Text(
+              'Price: Rs.${product.autore}',
+              style: TextStyle(fontSize: 16, color: Colors.green),
+            ),
+            SizedBox(height: 5),
+            Text(
+              'Category: ${product.genere}',
+              style: TextStyle(fontSize: 16, color: Colors.blue),
+            ),
+          ],
         ),
       ),
     );
