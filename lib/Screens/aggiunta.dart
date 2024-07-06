@@ -118,12 +118,18 @@ class _AggiuntaState extends State<Aggiunta> {
       body: ListView(
         children: [
           _selectedImage != null
-              ? Image.file(_selectedImage!)
+              ? Center(
+                  child: Image.file(
+                    _selectedImage!,
+                    width: 150,
+                    height: 190,
+                    fit: BoxFit.fill,
+                  ),
+                )
               : const Text('Nessuna immagine selezionata'),
           ElevatedButton(
             onPressed: () => _pickImage(),
-            child: 
-            _selectedImage != null
+            child: _selectedImage != null
                 ? const Text('Modifica Immagine')
                 : const Text('Aggiungi Immagine'),
           ),

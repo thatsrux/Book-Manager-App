@@ -104,9 +104,12 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
         GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             mainAxisSpacing: 10,
-            crossAxisCount: 2,
+            crossAxisCount:
+                MediaQuery.of(context).orientation == Orientation.landscape
+                    ? 4
+                    : 2,
             childAspectRatio: 0.8,
           ),
           itemCount: _libri.length > 10 ? 10 : _libri.length,
@@ -128,8 +131,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               },
               child: Column(
                 children: [
-                  Card(
-                    elevation: 0,
+                  Center(
                     child: Image.file(
                       File(libro.copertina!),
                       width: 150,

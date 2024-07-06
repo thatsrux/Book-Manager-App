@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
@@ -51,8 +53,16 @@ class _InfoLibroState extends State<InfoLibro> {
       appBar: AppBar(
         title: const Text('Informazioni Libro'),
       ),
-      body: Column(
+      body: ListView(
         children: [
+          Center(
+            child: Image.file(
+              File(widget.libro.copertina!),
+              width: 150,
+              height: 190,
+              fit: BoxFit.fill,
+            ),
+          ),
           Text(
             "Titolo: ${widget.libro.titolo}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
@@ -95,7 +105,9 @@ class _InfoLibroState extends State<InfoLibro> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(
-            onPressed: () => DatabaseHelper.instance.deleteLibro(widget.libro.id).then((value) => Navigator.pop(context)),
+            onPressed: () => DatabaseHelper.instance
+                .deleteLibro(widget.libro.id)
+                .then((value) => Navigator.pop(context)),
             tooltip: 'Elimina libro',
             heroTag: "btnDelete",
             child: const Icon(Icons.delete),

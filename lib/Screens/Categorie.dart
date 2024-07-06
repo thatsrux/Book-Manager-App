@@ -144,8 +144,7 @@ class _CategorieState extends State<Categorie> {
                             margin: const EdgeInsets.only(right: 20.0),
                             child: Column(
                               children: [
-                                Card(
-                                  elevation: 0,
+                                Center(
                                   child: Image.file(
                                     File(libro.copertina!),
                                     width: 150,
