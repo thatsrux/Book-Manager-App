@@ -34,6 +34,7 @@ class ListFilter extends StatefulWidget {
 class _ListFilterState extends State<ListFilter> {
   List<Libro> _libri = [];
   List<String> _autori = [];
+  List<String> _categorie = [];
 
   Future<void> _fetchAutori() async {
     final db = DatabaseHelper.instance;
@@ -49,6 +50,26 @@ class _ListFilterState extends State<ListFilter> {
           if (trimmedCategory.isNotEmpty &&
               !_autori.contains(trimmedCategory)) {
             _autori.add(trimmedCategory);
+          }
+        });
+      }
+    });
+  }
+
+  Future<void> _fetchCategorie() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', columns: ['genere']));
+
+    setState(() {
+      _categorie.clear(); // Clear the list before fetching the categories again
+      for (var map in maps) {
+        final categories = map['genere'].split(',');
+        categories.forEach((category) {
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty &&
+              !_categorie.contains(trimmedCategory)) {
+            _categorie.add(trimmedCategory);
           }
         });
       }
@@ -88,6 +109,7 @@ class _ListFilterState extends State<ListFilter> {
   String filterPrice = "";
   List<Libro> filteredProducts = [];
   List<String> authorfilters = [];
+  List<String> generefilters = [];
 
   @override
   void initState() {
@@ -100,28 +122,31 @@ class _ListFilterState extends State<ListFilter> {
   void initLibri() async {
     await _fetchLibri();
     await _fetchAutori();
-    filterProductsByPrice("", []);
+    await _fetchCategorie();
+    filterProductsByArgs("", [], []);
   }
 
   // Function to filter products by price
-  void filterProductsByPrice(String price, List<String> authorfilters) {
+  void filterProductsByArgs(
+      String price, List<String> authorfilters, List<String> generefilters) {
     setState(() {
       filterPrice = price;
       // Use the 'where' method to
       // filter products by price
-      print(authorfilters.length);
-      if (filterPrice.isEmpty && authorfilters.isEmpty) {
-        print("vuota");
+      if (filterPrice.isEmpty &&
+          authorfilters.isEmpty &&
+          generefilters.isEmpty) {
         filteredProducts = _libri;
       } else {
-        print("Piena");
+        print(generefilters.first);
         filteredProducts = _libri
-            .where((product) => product.paroleChiave!.contains(filterPrice) && authorfilters.any((filter) => product.autore == filter))
+            .where((product) =>
+                product.paroleChiave!.contains(filterPrice) &&
+                    (authorfilters.any((filter) => product.autore == filter) ||
+                generefilters.any((filter) => product.genere == filter)))
             .toList();
       }
-
-  });
-
+    });
   }
 
   @override
@@ -140,15 +165,16 @@ class _ListFilterState extends State<ListFilter> {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
-                  decoration: const InputDecoration(labelText: 'Filter by Price'),
+                  decoration:
+                      const InputDecoration(labelText: 'Filter by Price'),
                   // Call the filtering function
                   // on text change
-                  onChanged: (String newText){
-                    filterProductsByPrice(newText, authorfilters);
+                  onChanged: (String newText) {
+                    filterProductsByArgs(newText, authorfilters, generefilters);
                   },
                 ),
               ),
-
+// Filtro per Autore
               Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -165,10 +191,49 @@ class _ListFilterState extends State<ListFilter> {
                             setState(() {
                               if (selected) {
                                 authorfilters.add(exercise);
-                                filterProductsByPrice(filterPrice, authorfilters);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
                               } else {
                                 authorfilters.remove(exercise);
-                                filterProductsByPrice(filterPrice, authorfilters);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              }
+                            });
+                          },
+                        );
+                      }).toList(),
+                    ),
+                    const SizedBox(height: 10.0),
+                    Text(
+                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      style: textTheme.labelLarge,
+                    ),
+                  ],
+                ),
+              ),
+// Filtra per Genere
+              Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    Text('Filtra per genere', style: textTheme.labelLarge),
+                    const SizedBox(height: 5.0),
+                    Wrap(
+                      spacing: 5.0,
+                      children: _categorie.map((String exercise) {
+                        return FilterChip(
+                          label: Text(exercise),
+                          selected: generefilters.contains(exercise),
+                          onSelected: (bool selected) {
+                            setState(() {
+                              if (selected) {
+                                generefilters.add(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
+                              } else {
+                                generefilters.remove(exercise);
+                                filterProductsByArgs(
+                                    filterPrice, authorfilters, generefilters);
                               }
                             });
                           },
