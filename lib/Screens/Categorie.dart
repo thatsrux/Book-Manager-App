@@ -1,25 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Screens/InfoLibro.dart';
 import 'package:mobile/Services/database_helper.dart';
 import '../DataModel/libro.dart';
 
-class Categorie extends StatelessWidget {
+class Categorie extends StatefulWidget {
   final theme;
   const Categorie(this.theme, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ScaffoldCategorie();
-  }
+  State<Categorie> createState() => _CategorieState();
 }
 
-class ScaffoldCategorie extends StatefulWidget {
-  const ScaffoldCategorie({super.key});
-
-  @override
-  State<ScaffoldCategorie> createState() => _ScaffoldCategorieState();
-}
-
-class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
+class _CategorieState extends State<Categorie> {
   final List<String> _categorie = [];
   List<Libro> _libri = [];
 
@@ -34,13 +26,15 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', columns: ['genere']));
-
+  
     setState(() {
+      _categorie.clear(); // Clear the list before fetching the categories again
       for (var map in maps) {
         final categories = map['genere'].split(',');
         categories.forEach((category) {
-          if (!_categorie.contains(category.trim())) {
-            _categorie.add(category.trim());
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty && !_categorie.contains(trimmedCategory)) {
+            _categorie.add(trimmedCategory);
           }
         });
       }
@@ -121,17 +115,37 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                     height: 200,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: _libri.where((libro) => libro.genere!.contains(_categorie[index])).length,
+                      itemCount: _libri
+                          .where((libro) =>
+                              libro.genere!.contains(_categorie[index]))
+                          .length,
                       padding: const EdgeInsets.all(20),
                       itemBuilder: (context, indexLibro) {
-                        final libro = _libri.where((libro) => libro.genere!.contains(_categorie[index])).elementAt(indexLibro);
-                        return Container(
+                        final libro = _libri
+                            .where((libro) =>
+                                libro.genere!.contains(_categorie[index]))
+                            .elementAt(indexLibro);
+
+                        return GestureDetector(
+                            onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                  InfoLibro(libro: libro)),
+                            ).then((_) {
+                                _fetchCategorie();
+                                _fetchLibri();
+                            });
+                          },
+                          child: Container(
                             width: 160,
                             padding: const EdgeInsets.all(8),
-                             margin: const EdgeInsets.only(right: 20.0),
+                            margin: const EdgeInsets.only(right: 20.0),
                             color: Colors.teal[100],
                             child: Text('${libro.titolo}, ${libro.autore}'),
-                          );
+                          ),
+                        );
                       },
                     ),
                   ),
