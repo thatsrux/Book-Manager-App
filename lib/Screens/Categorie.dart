@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Services/database_helper.dart';
 
 class Categorie extends StatelessWidget {
   final theme;
@@ -18,6 +19,26 @@ class ScaffoldCategorie extends StatefulWidget {
 }
 
 class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
+  List<String> _categorie = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchCategorie();
+  }
+
+  Future<void> _fetchCategorie() async {
+    final db = DatabaseHelper.instance;
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', columns: ['genere']));
+
+    setState(() {
+      _categorie = List.generate(maps.length, (i) {
+        return maps[i]['genere'];
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,318 +48,74 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
           title: const Text('Categorie',
               style: TextStyle(fontWeight: FontWeight.bold)),
           centerTitle: true,
-          actions: [Container(
-            margin: const EdgeInsets.only(right: 18),
-            child: const Icon(Icons.account_circle),
-          )]),
-      body: ListView(children: [
-        Container(
-            padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
-            child: const Text(
-              "Ecco a te le nostre\n   Categorie principali!",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-            )),
-        Container(
-            padding: const EdgeInsets.only(left: 20),
-            child: const Text(
-              "Fantasy (4)",
-              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
-            )),
-        Container(
-          color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 1),
-          height: 200,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
+          actions: [
+            Container(
+              margin: const EdgeInsets.only(right: 18),
+              child: const Icon(Icons.account_circle),
+            )
+          ]),
+      body: ListView(
+        children: <Widget>[
+          Container(
+              padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
+              child: const Text(
+                "Le tue categorie",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+              )),
+          Container(
+            height: 900.0,
+            child: ListView.builder(
+              itemCount: _categorie.length,
+              itemBuilder: (BuildContext context, int index) {
+                return Column(
+                  children: [
+                    Container(
+                        color: Colors.yellow,
+                        padding: const EdgeInsets.only(left: 20)),
+                    Text(
+                      _categorie[index],
+                      style: const TextStyle(
+                          fontWeight: FontWeight.normal, fontSize: 25),
+                    ),
+                    Container(
+                      color: Colors.yellow,
+                      margin: const EdgeInsets.symmetric(vertical: 1),
+                      height: 200,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
                         children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.red),
-                          const Text('Titolo1',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.blue),
-                          const Text('Titolo2',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.green),
-                          const Text('Titolo3',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30, right:30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.pink),
-                          const Text('Titolo4',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-            ],
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            textBaseline: TextBaseline.ideographic,
+                            children: <Widget>[
+                              Container(
+                                padding: const EdgeInsets.only(left: 30),
+                                child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: <Widget>[
+                                      Container(
+                                          padding: const EdgeInsets.all(90.0),
+                                          width: 160,
+                                          color: Colors.red),
+                                      const Text('Titolo1',
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold)),
+                                    ]),
+                              )
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
-        ),
-        Container(
-            padding: const EdgeInsets.only(left: 20),
-            child: const Text(
-              "Comedy (2)",
-              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
-            )),
-        Container(
-          color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 1),
-          height: 200,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.red),
-                          const Text('Titolo1',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.blue),
-                          const Text('Titolo2',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-            ],
-          ),
-        ),
-        Container(
-            padding: const EdgeInsets.only(left: 20),
-            child: const Text(
-              "Adventure (6)",
-              style: TextStyle(fontWeight: FontWeight.normal, fontSize: 25),
-            )),
-        Container(
-          color: Colors.yellow,
-          margin: const EdgeInsets.symmetric(vertical: 1),
-          height: 200,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            children: <Widget>[
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.red),
-                          const Text('Titolo1',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.blue),
-                          const Text('Titolo2',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.green),
-                          const Text('Titolo3',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.pink),
-                          const Text('Titolo4',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.orange),
-                          const Text('Titolo5',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                textBaseline: TextBaseline.ideographic,
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 30),
-                    child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: <Widget>[
-                          Container(
-                              padding: const EdgeInsets.all(90.0),
-                              width: 160,
-                              color: Colors.cyan),
-                          const Text('Titolo6',
-                              style: TextStyle(
-                                  fontSize: 12, fontWeight: FontWeight.bold)),
-                        ]),
-                  )
-                ],
-              ),
-            ],
-          ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
