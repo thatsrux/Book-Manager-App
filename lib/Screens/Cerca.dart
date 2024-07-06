@@ -91,17 +91,14 @@ class _ListFilterState extends State<ListFilter> {
   // Function to filter products by price
   void filterProductsByPrice(String price) {
     setState(() {
-      print("prezzo è " + price);
-      if (price.isEmpty) print("napoli");
       filterPrice = price;
       // Use the 'where' method to
       // filter products by price
       if (filterPrice.isEmpty) {
         filteredProducts = _libri;
-        print(filteredProducts[0].titolo);
       } else {
         filteredProducts = _libri
-            .where((product) => product.autore.contains(filterPrice))
+            .where((product) => product.paroleChiave!.contains(filterPrice))
             .toList();
       }
     });
@@ -111,7 +108,7 @@ class _ListFilterState extends State<ListFilter> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Product Filter App'),
+        title: Text('Ricerca'),
       ),
       body: SingleChildScrollView(
         child: Center(
@@ -158,12 +155,12 @@ class _ListFilterState extends State<ListFilter> {
             ),
             SizedBox(height: 5),
             Text(
-              'Price: Rs.${product.autore}',
+              'Titolo: ${product.autore}',
               style: TextStyle(fontSize: 16, color: Colors.green),
             ),
             SizedBox(height: 5),
             Text(
-              'Category: ${product.genere}',
+              'Parole chiave: ${product.paroleChiave}',
               style: TextStyle(fontSize: 16, color: Colors.blue),
             ),
           ],
