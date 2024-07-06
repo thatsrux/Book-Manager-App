@@ -1,25 +1,20 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:mobile/Screens/AggiuntaCategorie.dart';
+import 'package:mobile/Screens/InfoLibro.dart';
 import 'package:mobile/Services/database_helper.dart';
 import '../DataModel/libro.dart';
 
-class Categorie extends StatelessWidget {
+class Categorie extends StatefulWidget {
   final theme;
   const Categorie(this.theme, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ScaffoldCategorie();
-  }
+  State<Categorie> createState() => _CategorieState();
 }
 
-class ScaffoldCategorie extends StatefulWidget {
-  const ScaffoldCategorie({super.key});
-
-  @override
-  State<ScaffoldCategorie> createState() => _ScaffoldCategorieState();
-}
-
-class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
+class _CategorieState extends State<Categorie> {
   final List<String> _categorie = [];
   List<Libro> _libri = [];
 
@@ -36,11 +31,14 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
         await db.database.then((db) => db.query('libri', columns: ['genere']));
 
     setState(() {
+      _categorie.clear(); // Clear the list before fetching the categories again
       for (var map in maps) {
         final categories = map['genere'].split(',');
         categories.forEach((category) {
-          if (!_categorie.contains(category.trim())) {
-            _categorie.add(category.trim());
+          final trimmedCategory = category.trim();
+          if (trimmedCategory.isNotEmpty &&
+              !_categorie.contains(trimmedCategory)) {
+            _categorie.add(trimmedCategory);
           }
         });
       }
@@ -95,7 +93,7 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
       body: ListView(
         children: <Widget>[
           Container(
-              padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
+              padding: const EdgeInsets.only(left: 20, top: 20, bottom: 20),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -108,7 +106,6 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
               return Column(
                 children: [
                   Container(
-                      color: Colors.yellow,
                       padding: const EdgeInsets.only(left: 20)),
                   Text(
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
@@ -116,22 +113,56 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
                         fontWeight: FontWeight.normal, fontSize: 25),
                   ),
                   Container(
-                    color: Colors.yellow,
+                    color: Color.fromARGB(255, 240, 212, 147),
                     margin: const EdgeInsets.symmetric(vertical: 1),
-                    height: 200,
+                    height: 260,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: _libri.where((libro) => libro.genere!.contains(_categorie[index])).length,
-                      padding: const EdgeInsets.all(20),
+                      itemCount: _libri
+                          .where((libro) =>
+                              libro.genere!.contains(_categorie[index]))
+                          .length,
+                      padding: const EdgeInsets.all(10),
                       itemBuilder: (context, indexLibro) {
-                        final libro = _libri.where((libro) => libro.genere!.contains(_categorie[index])).elementAt(indexLibro);
-                        return Container(
-                            width: 160,
-                            padding: const EdgeInsets.all(8),
-                             margin: const EdgeInsets.only(right: 20.0),
-                            color: Colors.teal[100],
-                            child: Text('${libro.titolo}, ${libro.autore}'),
-                          );
+                        final libro = _libri
+                            .where((libro) =>
+                                libro.genere!.contains(_categorie[index]))
+                            .elementAt(indexLibro);
+
+                        return GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      InfoLibro(libro: libro)),
+                            ).then((_) {
+                              _fetchLibri();
+                            });
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.only(right: 20.0),
+                            child: Column(
+                              children: [
+                                Card(
+                                  elevation: 0,
+                                  child: Image.file(
+                                    File(libro.copertina!),
+                                    width: 150,
+                                    height: 190,
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                                Text(libro.titolo,
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15)),
+                                Text(libro.autore,
+                                    style: const TextStyle(fontSize: 15)),
+                              ],
+                            ),
+                          ),
+                        );
                       },
                     ),
                   ),
@@ -140,6 +171,19 @@ class _ScaffoldCategorieState extends State<ScaffoldCategorie> {
             },
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const AggiuntaCategorie()),
+          ).then((_) {
+            _fetchCategorie();
+            _fetchLibri();
+          });
+        },
+        tooltip: 'Aggiungi un nuovo libro',
+        child: const Icon(Icons.add),
       ),
     );
   }
