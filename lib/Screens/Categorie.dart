@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Screens/AggiuntaCategorie.dart';
 import 'package:mobile/Screens/InfoLibro.dart';
 import 'package:mobile/Services/database_helper.dart';
 import '../DataModel/libro.dart';
@@ -89,7 +90,7 @@ class _CategorieState extends State<Categorie> {
       body: ListView(
         children: <Widget>[
           Container(
-              padding: const EdgeInsets.only(left: 30, top: 30, bottom: 30),
+              padding: const EdgeInsets.only(left: 20, top: 20, bottom: 20),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -154,6 +155,19 @@ class _CategorieState extends State<Categorie> {
             },
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const AggiuntaCategorie()),
+          ).then((_) {
+            _fetchCategorie();
+            _fetchLibri();
+          });
+        },
+        tooltip: 'Aggiungi un nuovo libro',
+        child: const Icon(Icons.add),
       ),
     );
   }

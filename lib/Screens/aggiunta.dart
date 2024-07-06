@@ -76,7 +76,7 @@ class _AggiuntaState extends State<Aggiunta> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Libri'),
+        title: const Text('Aggiungi o modifica libro'),
       ),
       body: Column(
         children: [
