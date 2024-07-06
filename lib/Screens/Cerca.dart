@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
-class Cerca extends StatelessWidget{
+class Cerca extends StatelessWidget {
   const Cerca({super.key});
 
   @override
@@ -34,7 +34,6 @@ class Product {
   Product({required this.name, required this.price, required this.category});
 }
 
-
 class ListFilter extends StatefulWidget {
   @override
   _ListFilterState createState() => _ListFilterState();
@@ -46,7 +45,7 @@ class _ListFilterState extends State<ListFilter> {
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
-    await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
 
     setState(() {
       _libri = List.generate(maps.length, (i) {
@@ -80,23 +79,29 @@ class _ListFilterState extends State<ListFilter> {
   void initState() {
     // Initialize the filtered
     // list with all products
-    _fetchLibri();
-    filteredProducts = _libri;
     super.initState();
+    initLibri();
+  }
+
+  void initLibri() async {
+    await _fetchLibri();
+    filterProductsByPrice("");
   }
 
   // Function to filter products by price
   void filterProductsByPrice(String price) {
     setState(() {
+      print("prezzo è " + price);
+      if (price.isEmpty) print("napoli");
       filterPrice = price;
       // Use the 'where' method to
       // filter products by price
-      if (filterPrice.isEmpty){
+      if (filterPrice.isEmpty) {
         filteredProducts = _libri;
-      }else{
+        print(filteredProducts[0].titolo);
+      } else {
         filteredProducts = _libri
-            .where((product) =>
-            product.autore.contains(filterPrice))
+            .where((product) => product.autore.contains(filterPrice))
             .toList();
       }
     });
