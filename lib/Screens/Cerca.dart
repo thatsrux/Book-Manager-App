@@ -106,7 +106,7 @@ class _ListFilterState extends State<ListFilter> {
     });
   }
 
-  String filterPrice = "";
+  String filterParolaChiave = "";
   List<Libro> filteredProducts = [];
   List<String> authorfilters = [];
   List<String> generefilters = [];
@@ -130,17 +130,17 @@ class _ListFilterState extends State<ListFilter> {
   void filterProductsByArgs(
       String price, List<String> authorfilters, List<String> generefilters) {
     setState(() {
-      filterPrice = price;
+      filterParolaChiave = price;
       // Use the 'where' method to
       // filter products by price
-      if (filterPrice.isEmpty &&
+      if (filterParolaChiave.isEmpty &&
           authorfilters.isEmpty &&
           generefilters.isEmpty) {
         filteredProducts = _libri;
       } else {
         filteredProducts = _libri
             .where((product) =>
-                product.paroleChiave!.contains(filterPrice) ||
+                product.paroleChiave!.toString().toLowerCase().contains(filterParolaChiave.toLowerCase()) ||
                 authorfilters.any((filter) => product.autore == filter) ||
                     generefilters.any((filter) => product.genere == filter))
             .toList();
@@ -191,11 +191,11 @@ class _ListFilterState extends State<ListFilter> {
                               if (selected) {
                                 authorfilters.add(exercise);
                                 filterProductsByArgs(
-                                    filterPrice, authorfilters, generefilters);
+                                    filterParolaChiave, authorfilters, generefilters);
                               } else {
                                 authorfilters.remove(exercise);
                                 filterProductsByArgs(
-                                    filterPrice, authorfilters, generefilters);
+                                    filterParolaChiave, authorfilters, generefilters);
                               }
                             });
                           },
@@ -228,11 +228,11 @@ class _ListFilterState extends State<ListFilter> {
                               if (selected) {
                                 generefilters.add(exercise);
                                 filterProductsByArgs(
-                                    filterPrice, authorfilters, generefilters);
+                                    filterParolaChiave, authorfilters, generefilters);
                               } else {
                                 generefilters.remove(exercise);
                                 filterProductsByArgs(
-                                    filterPrice, authorfilters, generefilters);
+                                    filterParolaChiave, authorfilters, generefilters);
                               }
                             });
                           },
