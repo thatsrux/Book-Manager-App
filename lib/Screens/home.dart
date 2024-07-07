@@ -94,11 +94,11 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
         Container(
             padding: const EdgeInsets.only(left: 20, top: 20),
             child: const Text(
-              "Bentornato Giasen!\nCosa leggeremo oggi?",
+              "Bentornato!\nCosa leggeremo oggi?",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
         Container(
-            padding: const EdgeInsets.only(left: 20, top: 50),
+            padding: const EdgeInsets.only(left: 20, top: 20),
             child: const Text(
               "Aggiunti di recente",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -132,17 +132,28 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               child: Column(
                 children: [
                   Center(
-                    child: Image.file(
-                      File(libro.copertina!),
-                      width: 150,
-                      height: 190,
-                      fit: BoxFit.fill,
-                    ),
+                    child: libro.copertina == ""
+                        ? Image.asset(
+                            'assets/noImage.png',
+                            width: 150,
+                            height: 190,
+                            fit: BoxFit.fill,
+                          )
+                        : Image.file(
+                            File(libro.copertina!),
+                            width: 150,
+                            height: 190,
+                            fit: BoxFit.fill,
+                          ),
                   ),
                   Text(libro.titolo,
                       style: const TextStyle(
-                          fontWeight: FontWeight.bold, fontSize: 15)),
-                  Text(libro.autore, style: const TextStyle(fontSize: 15)),
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          overflow: TextOverflow.ellipsis)),
+                  Text(libro.autore,
+                      style: const TextStyle(
+                          fontSize: 15, overflow: TextOverflow.ellipsis)),
                 ],
               ),
             );

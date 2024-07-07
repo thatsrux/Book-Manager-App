@@ -55,14 +55,16 @@ class _InfoLibroState extends State<InfoLibro> {
       ),
       body: ListView(
         children: [
-          Center(
-            child: Image.file(
-              File(widget.libro.copertina!),
-              width: 150,
-              height: 190,
-              fit: BoxFit.fill,
-            ),
-          ),
+          widget.libro.copertina != ""
+              ? Center(
+                  child: Image.file(
+                    File(widget.libro.copertina!),
+                    width: 150,
+                    height: 190,
+                    fit: BoxFit.fill,
+                  ),
+                )
+              : const Text('Nessuna immagine di copertina selezionata'),
           Text(
             "Titolo: ${widget.libro.titolo}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
