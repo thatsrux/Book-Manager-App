@@ -144,9 +144,11 @@ class _AggiuntaState extends State<Aggiunta> {
                 ? const Text('Modifica Immagine')
                 : const Text('Aggiungi Immagine'),
           ),
-          ElevatedButton(
+          if (_selectedImage != null)
+            ElevatedButton(
               onPressed: () => _deleteImage(),
-              child: const Text('Elimina Immagine')),
+              child: const Text('Elimina Immagine'),
+            ),
           TextField(
             controller: _titoloController,
             decoration: const InputDecoration(labelText: 'Titolo'),
@@ -176,10 +178,6 @@ class _AggiuntaState extends State<Aggiunta> {
           ElevatedButton(
             onPressed: _addLibro,
             child: const Text('Conferma'),
-          ),
-          ElevatedButton(
-            onPressed: DatabaseHelper.instance.resetDB,
-            child: const Text('Reset Database'),
           ),
         ],
       ),

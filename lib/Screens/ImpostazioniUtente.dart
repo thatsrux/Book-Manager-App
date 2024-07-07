@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:mobile/Services/database_helper.dart';
 
 class ImpostazioniUtente extends StatefulWidget {
   const ImpostazioniUtente({super.key});
@@ -32,6 +33,10 @@ class _ProfiloState extends State<ImpostazioniUtente> {
           ElevatedButton(
             onPressed: _addProfilo,
             child: const Text('Conferma'),
+          ),
+          ElevatedButton(
+            onPressed: DatabaseHelper.instance.resetDB,
+            child: const Text('Reset Database'),
           ),
         ],
       ),
