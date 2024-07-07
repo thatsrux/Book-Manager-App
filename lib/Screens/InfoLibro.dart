@@ -53,7 +53,7 @@ class _InfoLibroState extends State<InfoLibro> {
             NotificationService().scheduleNotification(
                 title: 'Ricorda di leggere ${widget.libro.titolo}!',
                 body:
-                    'È un po\' che non leggi questo libro, che ne dici di rimediare?\nTi mancano solo ${widget.libro.pagine - pagineLette} pagine!',
+                    'È un po\' che non leggi questo libro, che ne dici di rimediare?',
                 scheduledNotificationDateTime:
                     DateTime.now().add(const Duration(seconds: 10)))
           }
