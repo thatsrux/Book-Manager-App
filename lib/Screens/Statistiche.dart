@@ -26,9 +26,8 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
   final db = DatabaseHelper.instance;
   final List<String> _categorie = [];
   List<Libro> _libri = [];
-  Map<String, int> m = Map();
-  Map<String, int> sortedM = Map();
   var nLibriLetti;
+  List<int> _pagesReadPerDay = [4,2,3,4,4,2,1];
 
   @override
   void initState() {
@@ -82,13 +81,6 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             recensione: recensione != null ? recensione as String : "");
       });
     });
-
-    for (String s in _categorie) {
-      m[s] = _libri.where((libro) => libro.genere!.contains(s)).length;
-    }
-    var sortedEntries = m.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    sortedM = {for (var entry in sortedEntries) entry.key: entry.value};
   }
 
   Future<void> _fetchTotalBooksRead() async {
@@ -101,13 +93,66 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     });
   }
 
+
+  int getDayOfWeekFromString(String dateString) {
+    // Parse the date string (assuming format 'YYYY-MM-DD')
+    final dateTime =DateTime.parse(dateString);
+    return dateTime.weekday - 1; // Adjust to 0-6 format (Sunday = 0)
+  }
+
+
   List<FlSpot> chartData = [
     const FlSpot(0, 1),
     const FlSpot(1, 3),
     const FlSpot(2, 10),
-    const FlSpot(3, 7),
-    const FlSpot(10, 4)
+    const FlSpot(3, 2),
+    const FlSpot(4, 4),
+    const FlSpot(5, 10),
+    const FlSpot(6, 5),
   ];
+
+  Widget bottomTitleWidgets(double value, TitleMeta meta) {
+    final style = TextStyle(
+      fontWeight: FontWeight.bold,
+      color: Colors.black,
+      fontFamily: 'Digital',
+      fontSize: 20
+    );
+    String text;
+    switch (value.toInt()) {
+      case 0:
+        text = 'L';
+        break;
+      case 1:
+        text = 'M';
+        break;
+      case 2:
+        text = 'M';
+        break;
+      case 3:
+        text = 'G';
+        break;
+      case 4:
+        text = 'V';
+        break;
+      case 5:
+        text = 'S';
+        break;
+      case 6:
+        text = 'D';
+        break;
+      default:
+        return Container();
+    }
+
+    return SideTitleWidget(
+      space: 6.0,
+      axisSide: meta.axisSide,
+      child: Text(text, style: style),
+
+    );
+
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -151,8 +196,8 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 50),
-                  child: const Text(
-                    "Andamento della lettura nel tempo:",
+                  child: Text(
+                    "Andamento della lettura nel tempo:$_pagesReadPerDay",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
             ],
@@ -162,10 +207,37 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             width: double.infinity,
             height: 300,
             child: LineChart(LineChartData(
-                borderData: FlBorderData(show: false),
+              backgroundColor: Colors.amber.shade100,
+                maxX: 7,
+                maxY: 20,
+                borderData: FlBorderData(show: true),
+                gridData: FlGridData(show:false),
+                titlesData: FlTitlesData(
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(showTitles: true,
+                        interval: 1,
+                        getTitlesWidget: (value, meta) {
+                          return bottomTitleWidgets(value, meta);
+                        },
+                      reservedSize: 60
+                    ),
+                  ),
+                ),
                 lineBarsData: [
-                  LineChartBarData(color: Colors.red, spots: chartData)
-                ])),
+                  LineChartBarData(color: Colors.blue, spots: chartData, isCurved: true,curveSmoothness: 0.2,)
+                ]
+
+            )
+            ),
           ),
           Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
@@ -183,7 +255,6 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   show: true,
                   border: Border(
                     bottom: BorderSide(color: Colors.grey, width: 5),
-
                   ),
                 ),
                 barTouchData: BarTouchData(
@@ -262,6 +333,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     );
   }
 
+
   List<BarChartGroupData> _buildBarGroups() {
     int size = 0;
     if (_categorie.length > 6) {
@@ -285,4 +357,5 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       );
     });
   }
+
 }
