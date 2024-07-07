@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:mobile/Services/notifications_service.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 import '../Screens/aggiunta.dart';
@@ -45,6 +46,19 @@ class _InfoLibroState extends State<InfoLibro> {
         ultimaModifica: pagineLette != widget.libro.pagineLette
             ? DateTime.now()
             : widget.libro.ultimaModifica);
+
+    pagineLette != widget.libro.pagineLette
+        ? {
+            NotificationService().cancelAll(),
+            NotificationService().scheduleNotification(
+                title: 'Ricorda di leggere ${widget.libro.titolo}!',
+                body:
+                    'È un po\' che non leggi questo libro, che ne dici di rimediare?\nTi mancano solo ${widget.libro.pagine - pagineLette} pagine!',
+                scheduledNotificationDateTime:
+                    DateTime.now().add(const Duration(seconds: 10)))
+          }
+        : null;
+
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
