@@ -162,11 +162,16 @@ class _AggiuntaState extends State<Aggiunta> {
             decoration: const InputDecoration(labelText: 'Pagine'),
             keyboardType: TextInputType.number,
           ),
-          TextField(
+            TextField(
             controller: _pagineLetteController,
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
             keyboardType: TextInputType.number,
-          ),
+            onChanged: (value) {
+              if (int.parse(value) > int.parse(_pagineController.text)) {
+              _pagineLetteController.text = _pagineController.text;
+              }
+            },
+            ),
           TextField(
             controller: _genereController,
             decoration: const InputDecoration(labelText: 'Genere'),
