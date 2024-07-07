@@ -73,7 +73,7 @@ class _NavigationExampleState extends State<NavigationExample> {
         Categorie(theme),
 
         /// Cerca page
-        const Cerca(),
+        Cerca(),
         // Statistiche page
         Statistiche(theme),
       ][currentPageIndex],

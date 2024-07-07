@@ -3,35 +3,14 @@ import 'package:flutter/material.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
-class Cerca extends StatelessWidget {
+class Cerca extends StatefulWidget {
   const Cerca({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return CercaScreen();
-  }
-}
-
-class CercaScreen extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: ListFilter(),
-      theme: ThemeData(
-        // Set the app's primary theme color
-        primarySwatch: Colors.green,
-      ),
-      debugShowCheckedModeBanner: false,
-    );
-  }
-}
-
-class ListFilter extends StatefulWidget {
   @override
   _ListFilterState createState() => _ListFilterState();
 }
 
-class _ListFilterState extends State<ListFilter> {
+class _ListFilterState extends State<Cerca> {
   List<Libro> _libri = [];
   List<String> _autori = [];
   List<String> _categorie = [];
@@ -151,6 +130,9 @@ class _ListFilterState extends State<ListFilter> {
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
+    double _currentSliderPrimaryValue = 0.2;
+    double _currentSliderSecondaryValue = 0.5;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Ricerca'),
@@ -248,6 +230,31 @@ class _ListFilterState extends State<ListFilter> {
                 ),
               ),
 
+              // Sliders
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Slider(
+                    value: _currentSliderPrimaryValue,
+                    secondaryTrackValue: _currentSliderSecondaryValue,
+                    label: _currentSliderPrimaryValue.round().toString(),
+                    onChanged: (double value) {
+                      setState(() {
+                        _currentSliderPrimaryValue = value;
+                      });
+                    },
+                  ),
+                  Slider(
+                    value: _currentSliderSecondaryValue,
+                    label: _currentSliderSecondaryValue.round().toString(),
+                    onChanged: (double value) {
+                      setState(() {
+                        _currentSliderSecondaryValue = value;
+                      });
+                    },
+                  ),
+                ],
+              ),
               const Text(
                 'Filtered Products',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
