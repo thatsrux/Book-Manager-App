@@ -13,8 +13,8 @@ class Cerca extends StatefulWidget {
 
 class _ListFilterState extends State<Cerca> {
   List<Libro> _libri = [];
-  List<String> _autori = [];
-  List<String> _categorie = [];
+  final List<String> _autori = [];
+  final List<String> _categorie = [];
   RangeValues _currentRangeValues = const RangeValues(0, 100);
 
   Future<void> _fetchAutori() async {
@@ -289,7 +289,7 @@ class _ListFilterState extends State<Cerca> {
 
   // Function to build a product card
   Widget _buildProductCard(Libro product, BuildContext context) {
-    return Container(
+    return SizedBox(
         width: 500,
         child: Card(
       elevation: 5,
@@ -311,7 +311,7 @@ class _ListFilterState extends State<Cerca> {
                 fit: BoxFit.fill,
               ),
             ),
-            SizedBox(width: 15),
+            const SizedBox(width: 15),
             Expanded(
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
