@@ -8,6 +8,7 @@ class Libro {
   final String? genere;
   final String? recensione;
   final String? paroleChiave;
+  final DateTime? ultimaModifica;
 
   const Libro(
       {this.id,
@@ -18,7 +19,8 @@ class Libro {
       this.pagineLette,
       this.genere,
       this.recensione,
-      this.paroleChiave});
+      this.paroleChiave,
+      this.ultimaModifica});
 
   // Converte un Libro in una Map; le chiavi sono le colonne
   // della tabella `libri` nel database
@@ -32,12 +34,13 @@ class Libro {
       'pagineLette': pagineLette,
       'genere': genere,
       'recensione': recensione,
-      'paroleChiave': paroleChiave
+      'paroleChiave': paroleChiave,
+      'ultimaModifica': ultimaModifica!.toIso8601String(),
     };
   }
 
   @override
   String toString() {
-    return 'Libro{id: $id, titolo: $titolo, autore: $autore, copertina: $copertina, pagine: $pagine, pagineLette: $pagineLette, genere: $genere, recensione: $recensione, paroleChiave: $paroleChiave}';
+    return 'Libro{id: $id, titolo: $titolo, autore: $autore, copertina: $copertina, pagine: $pagine, pagineLette: $pagineLette, genere: $genere, recensione: $recensione, paroleChiave: $paroleChiave, ultimaModifica: $ultimaModifica}';
   }
 }

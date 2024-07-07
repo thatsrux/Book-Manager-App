@@ -33,16 +33,18 @@ class _InfoLibroState extends State<InfoLibro> {
     final recensione = _recensioneController.text;
 
     final libro = Libro(
-      id: widget.libro.id,
-      titolo: widget.libro.titolo,
-      autore: widget.libro.autore,
-      copertina: widget.libro.copertina,
-      pagine: widget.libro.pagine,
-      pagineLette: pagineLette,
-      genere: widget.libro.genere,
-      paroleChiave: widget.libro.paroleChiave,
-      recensione: recensione,
-    );
+        id: widget.libro.id,
+        titolo: widget.libro.titolo,
+        autore: widget.libro.autore,
+        copertina: widget.libro.copertina,
+        pagine: widget.libro.pagine,
+        pagineLette: pagineLette,
+        genere: widget.libro.genere,
+        paroleChiave: widget.libro.paroleChiave,
+        recensione: recensione,
+        ultimaModifica: pagineLette != widget.libro.pagineLette
+            ? DateTime.now()
+            : widget.libro.ultimaModifica);
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
@@ -55,14 +57,16 @@ class _InfoLibroState extends State<InfoLibro> {
       ),
       body: ListView(
         children: [
-          Center(
-            child: Image.file(
-              File(widget.libro.copertina!),
-              width: 150,
-              height: 190,
-              fit: BoxFit.fill,
-            ),
-          ),
+          widget.libro.copertina != ""
+              ? Center(
+                  child: Image.file(
+                    File(widget.libro.copertina!),
+                    width: 150,
+                    height: 190,
+                    fit: BoxFit.fill,
+                  ),
+                )
+              : const Text('Nessuna immagine di copertina selezionata'),
           Text(
             "Titolo: ${widget.libro.titolo}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
@@ -78,6 +82,10 @@ class _InfoLibroState extends State<InfoLibro> {
           TextField(
             controller: _pagineLetteController,
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
+          ),
+           Text(
+            "Ultima Modifica: ${widget.libro.ultimaModifica}",
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(
             widget.libro.genere != ""

@@ -19,7 +19,7 @@ class DatabaseHelper {
       // Quando il db viene creato, inseriamo la tabella
       onCreate: (db, version) {
         db.execute(
-          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT);',
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT);',
         );
       },
       // La versione è utile nel caso in cui vogliamo fare
@@ -51,7 +51,7 @@ class DatabaseHelper {
       'DROP TABLE IF EXISTS libri;',
     );
     await db.execute(
-      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT);',
+      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT);',
     );
   }
 
@@ -62,8 +62,8 @@ class DatabaseHelper {
     // Query della tabella per tutti i libri
     final List<Map<String, Object?>> libriMaps = await db.query('libri');
 
-    // Ogni elemnto della lista è una mappa, convertiamo
-    // ognuno di esso in un Libro; possiamo anche implementare un metodo
+    // Ogni elemento della lista è una mappa, convertiamo
+    // ognuno di essi in un Libro; possiamo anche implementare un metodo
     // in Libro per farlo (es, Libro.fromMap(mappa))
     return [
       for (final {
@@ -75,7 +75,8 @@ class DatabaseHelper {
             'pagineLette': pagineLette as int,
             'genere': genere as String,
             'recensione': recensione as String,
-            'paroleChiave': paroleChiave as String
+            'paroleChiave': paroleChiave as String,
+            'ultimaModifica': ultimaModifica as String,
           } in libriMaps)
         Libro(
             id: id,
@@ -86,7 +87,8 @@ class DatabaseHelper {
             pagineLette: pagineLette,
             genere: genere,
             recensione: recensione,
-            paroleChiave: paroleChiave),
+            paroleChiave: paroleChiave,
+            ultimaModifica: DateTime.parse(ultimaModifica)),
     ];
   }
 

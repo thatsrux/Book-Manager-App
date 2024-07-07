@@ -57,6 +57,12 @@ class _AggiuntaState extends State<Aggiunta> {
     });
   }
 
+  Future _deleteImage() async {
+    setState(() {
+      _selectedImage = null;
+    });
+  }
+
   Future<void> _addLibro() async {
     // se il libro da modificare è passato come parametro, allora rimanda alla funzione per aggiornare il libro.
     if (widget.libroToEdit != null) {
@@ -72,6 +78,7 @@ class _AggiuntaState extends State<Aggiunta> {
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
     final paroleChiave = _paroleChiaveController.text;
+    final ultimaModifica = DateTime.now();
 
     final libro = Libro(
         titolo: titolo,
@@ -80,7 +87,8 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
-        paroleChiave: paroleChiave);
+        paroleChiave: paroleChiave,
+        ultimaModifica: ultimaModifica);
     await DatabaseHelper.instance.insertLibro(libro);
     Navigator.pop(context);
   }
@@ -104,7 +112,10 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
-        paroleChiave: paroleChiave);
+        paroleChiave: paroleChiave,
+        ultimaModifica: pagineLette != widget.libroToEdit!.pagineLette
+            ? DateTime.now()
+            : widget.libroToEdit!.ultimaModifica);
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
@@ -126,13 +137,16 @@ class _AggiuntaState extends State<Aggiunta> {
                     fit: BoxFit.fill,
                   ),
                 )
-              : const Text('Nessuna immagine selezionata'),
+              : const Text('Nessuna immagine di copertina selezionata'),
           ElevatedButton(
             onPressed: () => _pickImage(),
             child: _selectedImage != null
                 ? const Text('Modifica Immagine')
                 : const Text('Aggiungi Immagine'),
           ),
+          ElevatedButton(
+              onPressed: () => _deleteImage(),
+              child: const Text('Elimina Immagine')),
           TextField(
             controller: _titoloController,
             decoration: const InputDecoration(labelText: 'Titolo'),
