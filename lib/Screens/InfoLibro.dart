@@ -82,8 +82,13 @@ class _InfoLibroState extends State<InfoLibro> {
           TextField(
             controller: _pagineLetteController,
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
+            onChanged: (value) {
+              if (int.parse(value) > widget.libro.pagine) {
+                _pagineLetteController.text = widget.libro.pagine.toString();
+              }
+            },
           ),
-           Text(
+          Text(
             "Ultima Modifica: ${widget.libro.ultimaModifica}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
