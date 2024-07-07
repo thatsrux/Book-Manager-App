@@ -142,6 +142,7 @@ class _CategorieState extends State<Categorie> {
                             });
                           },
                           child: Container(
+                            width: 150,
                             margin: const EdgeInsets.only(right: 20.0),
                             child: Column(
                               children: [
