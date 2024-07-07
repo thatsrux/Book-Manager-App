@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:mobile/Services/database_helper.dart';
+import 'package:sqflite/sqflite.dart';
 import '../DataModel/libro.dart';
 import 'dart:math';
 
@@ -21,21 +22,21 @@ class ScaffoldStatistiche extends StatefulWidget {
   State<ScaffoldStatistiche> createState() => _ScaffoldStatisticheState();
 }
 
-
 class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
-
+  final db = DatabaseHelper.instance;
   final List<String> _categorie = [];
   List<Libro> _libri = [];
-  Map<String,int> m = Map();
+  Map<String, int> m = Map();
   Map<String, int> sortedM = Map();
+  var nLibriLetti;
 
   @override
   void initState() {
     super.initState();
     _fetchCategorie();
     _fetchLibri();
+    _fetchTotalBooksRead();
   }
-
 
   Future<void> _fetchCategorie() async {
     final db = DatabaseHelper.instance;
@@ -82,13 +83,23 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       });
     });
 
-    for(String s in _categorie){
+    for (String s in _categorie) {
       m[s] = _libri.where((libro) => libro.genere!.contains(s)).length;
     }
     var sortedEntries = m.entries.toList()
-    ..sort((a, b) => b.value.compareTo(a.value));
+      ..sort((a, b) => b.value.compareTo(a.value));
     sortedM = {for (var entry in sortedEntries) entry.key: entry.value};
+  }
 
+  Future<void> _fetchTotalBooksRead() async {
+    final db = DatabaseHelper.instance;
+    var res = await db.database.then((db) =>
+        db.rawQuery('SELECT COUNT(*) FROM libri WHERE pagineLette = pagine'));
+
+
+    setState(() {
+      nLibriLetti = Sqflite.firstIntValue(res) ?? 0;
+    });
   }
 
   List<FlSpot> chartData = [
@@ -123,14 +134,14 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             children: [
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 30),
-                  child:  Text(
+                  child: Text(
                     "Qui puoi dare un'occhiata a tutte le tue statistiche!",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 10, top: 50),
-                  child: const Text(
-                    "Total books read: 4",
+                  child: Text(
+                    "Total books read: $nLibriLetti",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(
@@ -157,18 +168,17 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   LineChartBarData(color: Colors.red, spots: chartData)
                 ])),
           ),
-           Padding(
+          Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
               child: Text(
                 "Libri letti per ogni categoria",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               )),
           Container(
-              padding: const EdgeInsets.all(10),
-              width: double.infinity,
-              height: 300,
-            child:
-            BarChart(
+            padding: const EdgeInsets.all(10),
+            width: double.infinity,
+            height: 300,
+            child: BarChart(
               BarChartData(
                 barTouchData: BarTouchData(
                   enabled: false,
@@ -177,11 +187,11 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                     tooltipPadding: EdgeInsets.all(5),
                     tooltipMargin: 8,
                     getTooltipItem: (
-                        BarChartGroupData group,
-                        int groupIndex,
-                        BarChartRodData rod,
-                        int rodIndex,
-                        ) {
+                      BarChartGroupData group,
+                      int groupIndex,
+                      BarChartRodData rod,
+                      int rodIndex,
+                    ) {
                       return BarTooltipItem(
                         rod.toY.round().toString(),
                         const TextStyle(
@@ -194,62 +204,46 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                 ),
                 alignment: BarChartAlignment.spaceAround,
                 maxY: 12,
+                gridData: FlGridData(show: false),
+                backgroundColor: Colors.amber,
                 barGroups: _buildBarGroups(),
                 titlesData: FlTitlesData(
-                  show: true,
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta){
-                        final index = value.toInt();
-                        return RotatedBox(
-                          quarterTurns: -1,
-                          child: Text(
-
-                            index >= 0 && index < _categorie.length ? _categorie[index] : '',
-                            style: const TextStyle(
-                              overflow: TextOverflow.visible,
-                              color: Colors.green,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
+                    show: true,
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget: (value, meta) {
+                          final index = value.toInt();
+                          return RotatedBox(
+                            quarterTurns: -1,
+                            child: Text(
+                              index >= 0 && index < _categorie.length
+                                  ? _categorie[index]
+                                  : '',
+                              style: const TextStyle(
+                                overflow: TextOverflow.ellipsis,
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                      reservedSize: 38,
+                          );
+                        },
+                        reservedSize: 38,
+                      ),
                     ),
+                  leftTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
                   ),
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      getTitlesWidget: (value, meta) {
-                        return Text(
-                          value.toInt().toString(),
-                          style: const TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 15,
-                          ),
-                        );
-                      },
-                      reservedSize: 20,
-                      interval: 3,
-                    ),
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
                   ),
-                  rightTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles:false,
-                    ),
-                  ),
-                  topTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: false,
-                    )
-                  )
-                ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),),
               ),
             ),
-           // margin: const EdgeInsets.only(bottom: 10),
+            // margin: const EdgeInsets.only(bottom: 10),
           ),
         ],
       ),
@@ -258,19 +252,20 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
 
   List<BarChartGroupData> _buildBarGroups() {
     int size = 0;
-    if (_categorie.length > 6){
-      size = 6;
-    }
-    else{
+    if (_categorie.length > 6) {
+      size = 10;
+    } else {
       size = _categorie.length;
     }
     return List.generate(size, (index) {
-
       return BarChartGroupData(
         x: index,
         barRods: [
           BarChartRodData(
-            toY: _libri.where((libro) => libro.genere!.contains(_categorie[index])).length.toDouble(),
+            toY: _libri
+                .where((libro) => libro.genere!.contains(_categorie[index]))
+                .length
+                .toDouble(),
             color: Colors.primaries[Random().nextInt(Colors.primaries.length)],
           ),
         ],
