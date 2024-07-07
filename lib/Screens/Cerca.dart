@@ -107,13 +107,13 @@ class _ListFilterState extends State<Cerca> {
     filterProductsByArgs("", [], []);
   }
 
-  // Function to filter products by price
-  void filterProductsByArgs(
-      String price, List<String> authorfilters, List<String> generefilters) {
+  // Function to filter products by key values, author and categories
+  void filterProductsByArgs(String parolaChiave, List<String> authorfilters,
+      List<String> generefilters) {
     setState(() {
-      filterParolaChiave = price;
+      filterParolaChiave = parolaChiave;
       // Use the 'where' method to
-      // filter products by price
+      // filter products
       if (filterParolaChiave.isEmpty &&
           authorfilters.isEmpty &&
           generefilters.isEmpty) {
@@ -121,9 +121,12 @@ class _ListFilterState extends State<Cerca> {
       } else {
         filteredProducts = _libri
             .where((product) =>
-                product.paroleChiave!.toString().toLowerCase().contains(filterParolaChiave.toLowerCase()) ||
+                product.paroleChiave!
+                    .toString()
+                    .toLowerCase()
+                    .contains(filterParolaChiave.toLowerCase()) ||
                 authorfilters.any((filter) => product.autore == filter) ||
-                    generefilters.any((filter) => product.genere == filter))
+                generefilters.any((filter) => product.genere == filter))
             .toList();
       }
     });
@@ -146,8 +149,8 @@ class _ListFilterState extends State<Cerca> {
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
-                  decoration:
-                      const InputDecoration(labelText: 'Cerca per parola chiave'),
+                  decoration: const InputDecoration(
+                      labelText: 'Cerca per parola chiave'),
                   // Call the filtering function
                   // on text change
                   onChanged: (String newText) {
@@ -172,12 +175,12 @@ class _ListFilterState extends State<Cerca> {
                             setState(() {
                               if (selected) {
                                 authorfilters.add(exercise);
-                                filterProductsByArgs(
-                                    filterParolaChiave, authorfilters, generefilters);
+                                filterProductsByArgs(filterParolaChiave,
+                                    authorfilters, generefilters);
                               } else {
                                 authorfilters.remove(exercise);
-                                filterProductsByArgs(
-                                    filterParolaChiave, authorfilters, generefilters);
+                                filterProductsByArgs(filterParolaChiave,
+                                    authorfilters, generefilters);
                               }
                             });
                           },
@@ -209,12 +212,12 @@ class _ListFilterState extends State<Cerca> {
                             setState(() {
                               if (selected) {
                                 generefilters.add(exercise);
-                                filterProductsByArgs(
-                                    filterParolaChiave, authorfilters, generefilters);
+                                filterProductsByArgs(filterParolaChiave,
+                                    authorfilters, generefilters);
                               } else {
                                 generefilters.remove(exercise);
-                                filterProductsByArgs(
-                                    filterParolaChiave, authorfilters, generefilters);
+                                filterProductsByArgs(filterParolaChiave,
+                                    authorfilters, generefilters);
                               }
                             });
                           },
