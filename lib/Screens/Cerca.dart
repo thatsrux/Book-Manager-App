@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
+import 'dart:io';
 
 class Cerca extends StatefulWidget {
   const Cerca({super.key});
@@ -288,31 +289,55 @@ class _ListFilterState extends State<Cerca> {
 
   // Function to build a product card
   Widget _buildProductCard(Libro product, BuildContext context) {
-    return Card(
+    return Container(
+        width: 500,
+        child: Card(
       elevation: 5,
       margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
       child: Padding(
         padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              product.titolo,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        child: Row(
+          children: [
+            Center(
+              child: product.copertina == ""
+                  ? Image.asset(
+                'assets/noImage.png',
+                width: 80,
+                fit: BoxFit.fill,
+              )
+                  : Image.file(
+                File(product.copertina!),
+                width: 80,
+                fit: BoxFit.fill,
+              ),
             ),
-            const SizedBox(height: 5),
-            Text(
-              'Titolo: ${product.autore}',
-              style: const TextStyle(fontSize: 16, color: Colors.green),
+            SizedBox(width: 15),
+            Expanded(
+              child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  product.titolo,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  'Autore: ${product.autore}',
+                  style: const TextStyle(fontSize: 16, color: Colors.green),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  'Parole chiave: ${product.paroleChiave}',
+                  softWrap: true,
+                  style: const TextStyle(fontSize: 16, color: Colors.blue),
+                ),
+              ],
             ),
-            const SizedBox(height: 5),
-            Text(
-              'Parole chiave: ${product.paroleChiave}',
-              style: const TextStyle(fontSize: 16, color: Colors.blue),
             ),
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 }
