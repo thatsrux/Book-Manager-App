@@ -121,7 +121,10 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       for (var t in _totReadingTime){
         somma += t.inMinutes;
       }
-       avgReadingTime = (somma/_totReadingTime.length).toDouble().toStringAsFixed(2);
+      if (_totReadingTime.length!=0) {
+        avgReadingTime = (somma / _totReadingTime.length).toDouble().toStringAsFixed(2);
+      }
+      else avgReadingTime = 0;
     });
   }
 
