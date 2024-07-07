@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:mobile/Services/notifications_service.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -119,6 +120,22 @@ class _AggiuntaState extends State<Aggiunta> {
             ? DateTime.now()
             : widget.libroToEdit!.ultimaModifica,
         dataAggiunta: widget.libroToEdit!.dataAggiunta);
+
+
+    NotificationService().cancelAll();
+
+    pagineLette != widget.libroToEdit!.pagineLette
+        ? {
+            NotificationService().cancelAll(),
+            NotificationService().scheduleNotification(
+                title: 'Ricorda di leggere ${widget.libroToEdit!.titolo}!',
+                body:
+                    'È un po\' che non leggi questo libro, che ne dici di rimediare?',
+                scheduledNotificationDateTime:
+                    DateTime.now().add(const Duration(seconds: 10)))
+          }
+        : null;
+
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
@@ -165,16 +182,16 @@ class _AggiuntaState extends State<Aggiunta> {
             decoration: const InputDecoration(labelText: 'Pagine'),
             keyboardType: TextInputType.number,
           ),
-            TextField(
+          TextField(
             controller: _pagineLetteController,
             decoration: const InputDecoration(labelText: 'Pagine Lette'),
             keyboardType: TextInputType.number,
             onChanged: (value) {
               if (int.parse(value) > int.parse(_pagineController.text)) {
-              _pagineLetteController.text = _pagineController.text;
+                _pagineLetteController.text = _pagineController.text;
               }
             },
-            ),
+          ),
           TextField(
             controller: _genereController,
             decoration: const InputDecoration(labelText: 'Genere'),

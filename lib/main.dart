@@ -7,10 +7,13 @@ import 'package:mobile/Screens/cerca.dart';
 import 'package:mobile/Services/notifications_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:timezone/data/latest.dart' as tz;
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   NotificationService().initNotification();
   requestNotificationPermissions();
+  tz.initializeTimeZones();
   runApp(const NavigationBarApp());
 }
 

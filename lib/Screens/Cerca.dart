@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Screens/InfoLibro.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
@@ -13,8 +14,8 @@ class Cerca extends StatefulWidget {
 
 class _ListFilterState extends State<Cerca> {
   List<Libro> _libri = [];
-  List<String> _autori = [];
-  List<String> _categorie = [];
+  final List<String> _autori = [];
+  final List<String> _categorie = [];
   RangeValues _currentRangeValues = const RangeValues(0, 100);
 
   Future<void> _fetchAutori() async {
@@ -73,6 +74,7 @@ class _ListFilterState extends State<Cerca> {
         final genere = maps[i]['genere'];
         final paroleChiave = maps[i]['paroleChiave'];
         final recensione = maps[i]['recensione'];
+        final ultimaModifica = maps[i]['ultimaModifica'];
         return Libro(
             id: id as int,
             titolo: titolo as String,
@@ -82,7 +84,8 @@ class _ListFilterState extends State<Cerca> {
             pagineLette: pagineLette as int,
             genere: genere != null ? genere as String : "",
             paroleChiave: paroleChiave != null ? paroleChiave as String : "",
-            recensione: recensione != null ? recensione as String : "");
+            recensione: recensione != null ? recensione as String : "",
+            ultimaModifica: DateTime.parse(ultimaModifica as String));
       });
     });
   }
@@ -289,55 +292,68 @@ class _ListFilterState extends State<Cerca> {
 
   // Function to build a product card
   Widget _buildProductCard(Libro product, BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => InfoLibro(libro: product)),
+        ).then((_) {
+          initLibri();
+        });
+      },
+      child: SizedBox(
         width: 500,
         child: Card(
-      elevation: 5,
-      margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Row(
-          children: [
-            Center(
-              child: product.copertina == ""
-                  ? Image.asset(
-                'assets/noImage.png',
-                width: 80,
-                fit: BoxFit.fill,
-              )
-                  : Image.file(
-                File(product.copertina!),
-                width: 80,
-                fit: BoxFit.fill,
-              ),
-            ),
-            SizedBox(width: 15),
-            Expanded(
-              child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  product.titolo,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          elevation: 5,
+          margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              children: [
+                Center(
+                  child: product.copertina == ""
+                      ? Image.asset(
+                          'assets/noImage.png',
+                          width: 80,
+                          fit: BoxFit.fill,
+                        )
+                      : Image.file(
+                          File(product.copertina!),
+                          width: 80,
+                          fit: BoxFit.fill,
+                        ),
                 ),
-                const SizedBox(height: 5),
-                Text(
-                  'Autore: ${product.autore}',
-                  style: const TextStyle(fontSize: 16, color: Colors.green),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  'Parole chiave: ${product.paroleChiave}',
-                  softWrap: true,
-                  style: const TextStyle(fontSize: 16, color: Colors.blue),
+                const SizedBox(width: 15),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        product.titolo,
+                        style: const TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        'Autore: ${product.autore}',
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.green),
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        'Parole chiave: ${product.paroleChiave}',
+                        softWrap: true,
+                        style:
+                            const TextStyle(fontSize: 16, color: Colors.blue),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
-            ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
   }
 }
