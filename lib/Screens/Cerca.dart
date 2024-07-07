@@ -142,8 +142,8 @@ class _ListFilterState extends State<ListFilter> {
         filteredProducts = _libri
             .where((product) =>
                 product.paroleChiave!.contains(filterPrice) &&
-                    (authorfilters.any((filter) => product.autore == filter) ||
-                generefilters.any((filter) => product.genere == filter)))
+                (authorfilters.any((filter) => product.autore == filter) ||
+                    generefilters.any((filter) => product.genere == filter)))
             .toList();
       }
     });

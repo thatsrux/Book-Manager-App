@@ -78,6 +78,7 @@ class _AggiuntaState extends State<Aggiunta> {
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
     final paroleChiave = _paroleChiaveController.text;
+    final ultimaModifica = DateTime.now();
 
     final libro = Libro(
         titolo: titolo,
@@ -86,7 +87,8 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
-        paroleChiave: paroleChiave);
+        paroleChiave: paroleChiave,
+        ultimaModifica: ultimaModifica);
     await DatabaseHelper.instance.insertLibro(libro);
     Navigator.pop(context);
   }
@@ -110,7 +112,10 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
-        paroleChiave: paroleChiave);
+        paroleChiave: paroleChiave,
+        ultimaModifica: pagineLette != widget.libroToEdit!.pagineLette
+            ? DateTime.now()
+            : widget.libroToEdit!.ultimaModifica);
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
