@@ -6,8 +6,7 @@ import '../DataModel/libro.dart';
 import 'dart:math';
 
 class Statistiche extends StatelessWidget {
-  final theme;
-  const Statistiche(this.theme, {super.key});
+  const Statistiche({super.key});
 
   @override
   Widget build(BuildContext context) {

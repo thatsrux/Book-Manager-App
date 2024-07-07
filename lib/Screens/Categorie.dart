@@ -7,8 +7,7 @@ import 'package:mobile/Services/database_helper.dart';
 import '../DataModel/libro.dart';
 
 class Categorie extends StatefulWidget {
-  final theme;
-  const Categorie(this.theme, {super.key});
+  const Categorie({super.key});
 
   @override
   State<Categorie> createState() => _CategorieState();

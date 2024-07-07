@@ -4,14 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:mobile/Screens/aggiunta.dart';
 import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/infoLibro.dart';
-import 'package:mobile/Services/notifications_service.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
 class Home extends StatelessWidget {
-  final theme;
-  const Home(this.theme, {super.key});
+  const Home({super.key});
 
   @override
   Widget build(BuildContext context) {

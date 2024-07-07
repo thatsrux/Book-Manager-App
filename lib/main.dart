@@ -89,15 +89,15 @@ class _NavigationExampleState extends State<NavigationExample> {
       ),
       body: <Widget>[
         /// Home page
-        Home(theme),
+        Home(),
 
         /// Categorie page
-        Categorie(theme),
+        Categorie(),
 
         /// Cerca page
         Cerca(),
         // Statistiche page
-        Statistiche(theme),
+        Statistiche(),
       ][currentPageIndex],
     );
   }
