@@ -44,7 +44,9 @@ class _InfoLibroState extends State<InfoLibro> {
         recensione: recensione,
         ultimaModifica: pagineLette != widget.libro.pagineLette
             ? DateTime.now()
-            : widget.libro.ultimaModifica);
+            : widget.libro.ultimaModifica,
+        dataAggiunta: widget.libro.dataAggiunta
+    );
     await DatabaseHelper.instance.updateLibro(libro);
     Navigator.pop(context);
   }
@@ -90,6 +92,10 @@ class _InfoLibroState extends State<InfoLibro> {
           ),
           Text(
             "Ultima Modifica: ${widget.libro.ultimaModifica}",
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+          ),
+          Text(
+            "dataAggiunta: ${widget.libro.dataAggiunta}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
           Text(

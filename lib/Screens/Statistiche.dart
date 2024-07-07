@@ -28,6 +28,8 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
   List<Libro> _libri = [];
   var nLibriLetti;
   List<int> _pagesReadPerDay = [4,2,3,4,4,2,1];
+  List<Duration> _totReadingTime = [];
+  var avgReadingTime;
 
   @override
   void initState() {
@@ -35,6 +37,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     _fetchCategorie();
     _fetchLibri();
     _fetchTotalBooksRead();
+    _fetchAverageReadingTime();
   }
 
   Future<void> _fetchCategorie() async {
@@ -57,7 +60,8 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
-        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+    await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+
     setState(() {
       _libri = List.generate(maps.length, (i) {
         final id = maps[i]['id'];
@@ -69,16 +73,21 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
         final genere = maps[i]['genere'];
         final paroleChiave = maps[i]['paroleChiave'];
         final recensione = maps[i]['recensione'];
+        final ultimaModifica = maps[i]['ultimaModifica'];
+        final dataAggiunta = maps[i]['dataAggiunta'];
         return Libro(
-            id: id as int,
-            titolo: titolo as String,
-            autore: autore as String,
-            copertina: copertina != null ? copertina as String : "",
-            pagine: pagine as int,
-            pagineLette: pagineLette as int,
-            genere: genere != null ? genere as String : "",
-            paroleChiave: paroleChiave != null ? paroleChiave as String : "",
-            recensione: recensione != null ? recensione as String : "");
+          id: id as int,
+          titolo: titolo as String,
+          autore: autore as String,
+          copertina: copertina != null ? copertina as String : "",
+          pagine: pagine as int,
+          pagineLette: pagineLette as int,
+          genere: genere != null ? genere as String : "",
+          paroleChiave: paroleChiave != null ? paroleChiave as String : "",
+          recensione: recensione != null ? recensione as String : "",
+          ultimaModifica: DateTime.parse(ultimaModifica as String),
+          dataAggiunta: DateTime.parse(dataAggiunta as String),
+        );
       });
     });
   }
@@ -93,11 +102,27 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     });
   }
 
+  Future<void> _fetchAverageReadingTime() async {
+    final db = DatabaseHelper.instance;
+    var res = await db.database.then((db) =>
+        db.query('libri', where: 'pagineLette = pagine',columns:['dataAggiunta','ultimaModifica']));
 
-  int getDayOfWeekFromString(String dateString) {
-    // Parse the date string (assuming format 'YYYY-MM-DD')
-    final dateTime =DateTime.parse(dateString);
-    return dateTime.weekday - 1; // Adjust to 0-6 format (Sunday = 0)
+    setState(() {
+      for (var row in res) {
+        final dataAggiunta = row['dataAggiunta'] as String;
+        final dataFine = row['ultimaModifica'] as String;
+        final totTime = DateTime.parse(dataFine).difference(DateTime.parse(dataAggiunta));
+        _totReadingTime.add(totTime);
+
+      }
+      print(_totReadingTime);
+
+      var somma = 0.0;
+      for (var t in _totReadingTime){
+        somma += t.inMinutes;
+      }
+       avgReadingTime = (somma/_totReadingTime.length).toDouble().toStringAsFixed(2);
+    });
   }
 
 
@@ -190,8 +215,8 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 10, top: 50),
-                  child: const Text(
-                    "Average reading time: 14H",
+                  child: Text(
+                    "Tempo di lettura medio: ${avgReadingTime} minuti",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(

@@ -19,7 +19,7 @@ class DatabaseHelper {
       // Quando il db viene creato, inseriamo la tabella
       onCreate: (db, version) {
         db.execute(
-          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT);',
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
         );
       },
       // La versione è utile nel caso in cui vogliamo fare
@@ -51,7 +51,7 @@ class DatabaseHelper {
       'DROP TABLE IF EXISTS libri;',
     );
     await db.execute(
-      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT);',
+      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
     );
   }
 
@@ -77,6 +77,7 @@ class DatabaseHelper {
             'recensione': recensione as String,
             'paroleChiave': paroleChiave as String,
             'ultimaModifica': ultimaModifica as String,
+            'dataAggiunta': dataAggiunta as String,
           } in libriMaps)
         Libro(
             id: id,
@@ -88,7 +89,10 @@ class DatabaseHelper {
             genere: genere,
             recensione: recensione,
             paroleChiave: paroleChiave,
-            ultimaModifica: DateTime.parse(ultimaModifica)),
+            ultimaModifica: DateTime.parse(ultimaModifica),
+            dataAggiunta: DateTime.parse(dataAggiunta)
+        ),
+
     ];
   }
 
