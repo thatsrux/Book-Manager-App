@@ -118,14 +118,20 @@ class _ListFilterState extends State<Cerca> {
           generefilters.isEmpty) {
         filteredProducts = _libri;
       } else {
+        print(_libri[0].paroleChiave);
+        print(filterParolaChiave);
+        print(authorfilters.isEmpty ? "è vuoto" : "è pieno");
         filteredProducts = _libri
             .where((product) =>
                 product.paroleChiave!
                     .toString()
                     .toLowerCase()
-                    .contains(filterParolaChiave.toLowerCase()) ||
-                authorfilters.any((filter) => product.autore == filter) ||
-                generefilters.any((filter) => product.genere == filter))
+                    .contains(filterParolaChiave.toLowerCase()) &&
+
+                    (           (authorfilters.isNotEmpty ? authorfilters.any((filter) => product.autore.contains(filter)) : true) &&
+                        (generefilters.isNotEmpty ? generefilters.any((filter) => product.genere!.contains(filter)) : true)
+        )
+        )
             .toList();
       }
     });
@@ -233,6 +239,10 @@ class _ListFilterState extends State<Cerca> {
               ),
 
               // Sliders
+              Text(
+                'Seleziona la percentuale lettura del libro',
+                style: textTheme.labelLarge,
+              ),
               RangeSlider(
                 values: _currentRangeValues,
                 max: 100,
@@ -249,7 +259,7 @@ class _ListFilterState extends State<Cerca> {
               ),
 
               const Text(
-                'Filtered Products',
+                'Libri trovati',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),

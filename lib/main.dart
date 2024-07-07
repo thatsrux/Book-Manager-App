@@ -4,8 +4,27 @@ import 'package:mobile/Screens/statistiche.dart';
 import 'package:mobile/Screens/home.dart';
 import 'package:mobile/Screens/categorie.dart';
 import 'package:mobile/Screens/cerca.dart';
+import 'package:mobile/Services/notifications_service.dart';
+import 'package:permission_handler/permission_handler.dart';
 
-void main() => runApp(const NavigationBarApp());
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  NotificationService().initNotification();
+  requestNotificationPermissions();
+  runApp(const NavigationBarApp());
+}
+
+Future<void> requestNotificationPermissions() async {
+   final PermissionStatus status = await Permission.notification.request();
+   if (status.isGranted) {
+      // Notification permissions granted
+   } else if (status.isDenied) {
+      // Notification permissions denied
+   } else if (status.isPermanentlyDenied) {
+      // Notification permissions permanently denied, open app settings
+      //await openAppSettings();
+   }
+}
 
 class NavigationBarApp extends StatelessWidget {
   const NavigationBarApp({super.key});
