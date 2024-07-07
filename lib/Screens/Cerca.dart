@@ -138,7 +138,6 @@ class _ListFilterState extends State<ListFilter> {
           generefilters.isEmpty) {
         filteredProducts = _libri;
       } else {
-        print(generefilters.first);
         filteredProducts = _libri
             .where((product) =>
                 product.paroleChiave!.contains(filterPrice) &&
