@@ -51,16 +51,12 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
 
     final db = DatabaseHelper.instance;
     try {
-      await db.database.then((db) {
-        db.insert('categorie', {'nome': _categorieController.text});
-      });
-
       final selectedLibri = _libri.where((libro) => libro.isChecked).toList();
       for (final libro in selectedLibri) {
         if(libro.genere != null) {
-          final newGenere = libro.genere!.isNotEmpty ? '${libro
-              .genere}, ${_categorieController.text}' : _categorieController
-              .text;
+          final newGenere = libro.genere!.isNotEmpty
+              ? '${libro.genere}, ${_categorieController.text}'
+              : _categorieController.text;
           await db.database.then((db) {
             db.update('libri', {'genere': newGenere}, where: 'id = ?',
                 whereArgs: [libro.id]);
