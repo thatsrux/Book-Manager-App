@@ -14,8 +14,7 @@ class _ListFilterState extends State<Cerca> {
   List<Libro> _libri = [];
   List<String> _autori = [];
   List<String> _categorie = [];
-  double _currentSliderPrimaryValue = 0.2;
-  double _currentSliderSecondaryValue = 0.5;
+  RangeValues _currentRangeValues = const RangeValues(0, 100);
 
   Future<void> _fetchAutori() async {
     final db = DatabaseHelper.instance;
@@ -226,7 +225,7 @@ class _ListFilterState extends State<Cerca> {
                     ),
                     const SizedBox(height: 10.0),
                     Text(
-                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      'Looking for: ${generefilters.map((String e) => e).join(', ')}',
                       style: textTheme.labelLarge,
                     ),
                   ],
@@ -234,30 +233,21 @@ class _ListFilterState extends State<Cerca> {
               ),
 
               // Sliders
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Slider(
-                    value: _currentSliderPrimaryValue,
-                    secondaryTrackValue: _currentSliderSecondaryValue,
-                    label: _currentSliderPrimaryValue.round().toString(),
-                    onChanged: (double value) {
-                      setState(() {
-                        _currentSliderPrimaryValue = value;
-                      });
-                    },
-                  ),
-                  Slider(
-                    value: _currentSliderSecondaryValue,
-                    label: _currentSliderSecondaryValue.round().toString(),
-                    onChanged: (double value) {
-                      setState(() {
-                        _currentSliderSecondaryValue = value;
-                      });
-                    },
-                  ),
-                ],
+              RangeSlider(
+                values: _currentRangeValues,
+                max: 100,
+                divisions: 5,
+                labels: RangeLabels(
+                  _currentRangeValues.start.round().toString(),
+                  _currentRangeValues.end.round().toString(),
+                ),
+                onChanged: (RangeValues values) {
+                  setState(() {
+                    _currentRangeValues = values;
+                  });
+                },
               ),
+
               const Text(
                 'Filtered Products',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
