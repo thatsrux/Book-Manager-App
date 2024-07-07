@@ -96,7 +96,6 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
     var res = await db.database.then((db) =>
         db.rawQuery('SELECT COUNT(*) FROM libri WHERE pagineLette = pagine'));
 
-
     setState(() {
       nLibriLetti = Sqflite.firstIntValue(res) ?? 0;
     });
@@ -180,11 +179,18 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             height: 300,
             child: BarChart(
               BarChartData(
+                borderData: FlBorderData(
+                  show: true,
+                  border: Border(
+                    bottom: BorderSide(color: Colors.grey, width: 5),
+
+                  ),
+                ),
                 barTouchData: BarTouchData(
                   enabled: false,
                   touchTooltipData: BarTouchTooltipData(
                     getTooltipColor: (group) => Colors.white,
-                    tooltipPadding: EdgeInsets.all(5),
+                    tooltipPadding: EdgeInsets.all(6),
                     tooltipMargin: 8,
                     getTooltipItem: (
                       BarChartGroupData group,
@@ -205,33 +211,39 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                 alignment: BarChartAlignment.spaceAround,
                 maxY: 12,
                 gridData: FlGridData(show: false),
-                backgroundColor: Colors.amber,
+                backgroundColor: Colors.amber.shade100,
                 barGroups: _buildBarGroups(),
                 titlesData: FlTitlesData(
-                    show: true,
-                    bottomTitles: AxisTitles(
-                      sideTitles: SideTitles(
-                        showTitles: true,
-                        getTitlesWidget: (value, meta) {
-                          final index = value.toInt();
-                          return RotatedBox(
-                            quarterTurns: -1,
-                            child: Text(
-                              index >= 0 && index < _categorie.length
-                                  ? _categorie[index]
-                                  : '',
-                              style: const TextStyle(
-                                overflow: TextOverflow.ellipsis,
-                                color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
+                  show: true,
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        final index = value.toInt();
+                        return RotatedBox(
+                          quarterTurns: -1,
+                            child: Container(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: Text(
+                                  textAlign: TextAlign.end,
+                                  softWrap: true,
+                                  index >= 0 && index < _categorie.length
+                                      ? _categorie[index]
+                                      : '',
+                                  style: const TextStyle(
+
+                                    //overflow: TextOverflow.ellipsis,
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14,
+                                  ),
+                                ),
                             ),
                           );
-                        },
-                        reservedSize: 38,
-                      ),
+                      },
+                      reservedSize: 100,
                     ),
+                  ),
                   leftTitles: const AxisTitles(
                     sideTitles: SideTitles(showTitles: false),
                   ),
@@ -240,10 +252,10 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   ),
                   rightTitles: const AxisTitles(
                     sideTitles: SideTitles(showTitles: false),
-                  ),),
+                  ),
+                ),
               ),
             ),
-            // margin: const EdgeInsets.only(bottom: 10),
           ),
         ],
       ),
