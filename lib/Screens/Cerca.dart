@@ -188,7 +188,7 @@ class _ListFilterState extends State<Cerca> {
                     ),
                     const SizedBox(height: 10.0),
                     Text(
-                      'Looking for: ${authorfilters.map((String e) => e).join(', ')}',
+                      'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
                       style: textTheme.labelLarge,
                     ),
                   ],
@@ -225,7 +225,7 @@ class _ListFilterState extends State<Cerca> {
                     ),
                     const SizedBox(height: 10.0),
                     Text(
-                      'Looking for: ${generefilters.map((String e) => e).join(', ')}',
+                      'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
                       style: textTheme.labelLarge,
                     ),
                   ],
