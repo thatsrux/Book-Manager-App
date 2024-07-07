@@ -14,6 +14,8 @@ class _ListFilterState extends State<Cerca> {
   List<Libro> _libri = [];
   List<String> _autori = [];
   List<String> _categorie = [];
+  double _currentSliderPrimaryValue = 0.2;
+  double _currentSliderSecondaryValue = 0.5;
 
   Future<void> _fetchAutori() async {
     final db = DatabaseHelper.instance;
@@ -130,8 +132,6 @@ class _ListFilterState extends State<Cerca> {
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
-    double _currentSliderPrimaryValue = 0.2;
-    double _currentSliderSecondaryValue = 0.5;
 
     return Scaffold(
       appBar: AppBar(
