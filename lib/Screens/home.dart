@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile/Screens/aggiunta.dart';
 import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/infoLibro.dart';
+import 'package:mobile/Services/notifications_service.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
@@ -99,6 +100,14 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               "Bentornato!\nCosa leggeremo oggi?",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
+            Center(
+          child: ElevatedButton(
+        child: const Text('Show notifications'),
+        onPressed: () {
+          NotificationService()
+              .showNotification(title: 'Sample title', body: 'It works!');
+        },
+      )),
         Container(
             padding: const EdgeInsets.only(left: 20, top: 20),
             child: const Text(
