@@ -74,7 +74,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
           backgroundColor: Colors.white,
           leading: const Icon(Icons.book),
           title: const Text(
-            'My Library',
+            'Book Manager',
             style: TextStyle(fontWeight: FontWeight.bold),
           ),
           centerTitle: true,
