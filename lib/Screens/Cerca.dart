@@ -140,9 +140,9 @@ class _ListFilterState extends State<ListFilter> {
       } else {
         filteredProducts = _libri
             .where((product) =>
-                product.paroleChiave!.contains(filterPrice) &&
-                (authorfilters.any((filter) => product.autore == filter) ||
-                    generefilters.any((filter) => product.genere == filter)))
+                product.paroleChiave!.contains(filterPrice) ||
+                authorfilters.any((filter) => product.autore == filter) ||
+                    generefilters.any((filter) => product.genere == filter))
             .toList();
       }
     });
@@ -165,7 +165,7 @@ class _ListFilterState extends State<ListFilter> {
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
                   decoration:
-                      const InputDecoration(labelText: 'Filter by Price'),
+                      const InputDecoration(labelText: 'Cerca per parola chiave'),
                   // Call the filtering function
                   // on text change
                   onChanged: (String newText) {
