@@ -115,23 +115,29 @@ class _ListFilterState extends State<Cerca> {
       // filter products
       if (filterParolaChiave.isEmpty &&
           authorfilters.isEmpty &&
-          generefilters.isEmpty) {
+          generefilters.isEmpty &&
+          _currentRangeValues.start == 0 &&
+          _currentRangeValues.end == 100) {
         filteredProducts = _libri;
       } else {
-        print(_libri[0].paroleChiave);
-        print(filterParolaChiave);
-        print(authorfilters.isEmpty ? "è vuoto" : "è pieno");
         filteredProducts = _libri
             .where((product) =>
                 product.paroleChiave!
                     .toString()
                     .toLowerCase()
                     .contains(filterParolaChiave.toLowerCase()) &&
-
-                    (           (authorfilters.isNotEmpty ? authorfilters.any((filter) => product.autore.contains(filter)) : true) &&
-                        (generefilters.isNotEmpty ? generefilters.any((filter) => product.genere!.contains(filter)) : true)
-        )
-        )
+                ((authorfilters.isNotEmpty
+                        ? authorfilters
+                            .any((filter) => product.autore.contains(filter))
+                        : true) &&
+                    (generefilters.isNotEmpty
+                        ? generefilters
+                            .any((filter) => product.genere!.contains(filter))
+                        : true) &&
+                    ((_currentRangeValues.end >=
+                            (product.pagineLette! / product.pagine) * 100) &&
+                        _currentRangeValues.start <=
+                            (product.pagineLette! / product.pagine) * 100)))
             .toList();
       }
     });
@@ -244,6 +250,14 @@ class _ListFilterState extends State<Cerca> {
                 style: textTheme.labelLarge,
               ),
               RangeSlider(
+                onChangeStart: (RangeValues startValues) {
+                  filterProductsByArgs(
+                      filterParolaChiave, authorfilters, generefilters);
+                },
+                onChangeEnd: (RangeValues startValues) {
+                  filterProductsByArgs(
+                      filterParolaChiave, authorfilters, generefilters);
+                },
                 values: _currentRangeValues,
                 max: 100,
                 divisions: 5,
