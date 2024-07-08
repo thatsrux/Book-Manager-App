@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Graphs/barChartGenres.dart';
-import 'package:mobile/Graphs/lineChartMonths.dart';
+import 'package:mobile/Graphs/bar_chart_genres.dart';
+import 'package:mobile/Graphs/line_chart_months.dart';
 import 'package:mobile/Services/database_helper.dart';
 import 'package:sqflite/sqflite.dart';
 

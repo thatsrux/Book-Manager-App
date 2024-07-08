@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Screens/_info_libro.dart';
+import 'package:mobile/Screens/info_libro.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
