@@ -183,27 +183,32 @@ class _ListFilterState extends State<Cerca> {
                   children: <Widget>[
                     Text('Filtra per autore', style: textTheme.labelLarge),
                     const SizedBox(height: 5.0),
-                    Wrap(
-                      spacing: 5.0,
-                      children: _autori.map((String exercise) {
-                        return FilterChip(
-                          label: Text(exercise),
-                          selected: authorfilters.contains(exercise),
-                          onSelected: (bool selected) {
-                            setState(() {
-                              if (selected) {
-                                authorfilters.add(exercise);
-                                filterProductsByArgs(filterParolaChiave,
-                                    authorfilters, generefilters);
-                              } else {
-                                authorfilters.remove(exercise);
-                                filterProductsByArgs(filterParolaChiave,
-                                    authorfilters, generefilters);
-                              }
-                            });
-                          },
-                        );
-                      }).toList(),
+                    SizedBox(
+                      height: 150,
+                      child: GridView.count(
+                        mainAxisSpacing: 10,
+                          shrinkWrap: true,
+                          crossAxisCount: 2,
+                          scrollDirection: Axis.horizontal,
+                          children: _autori.map((String exercise) {
+                            return FilterChip(
+                              label: Text(exercise),
+                              selected: authorfilters.contains(exercise),
+                              onSelected: (bool selected) {
+                                setState(() {
+                                  if (selected) {
+                                    authorfilters.add(exercise);
+                                    filterProductsByArgs(filterParolaChiave,
+                                        authorfilters, generefilters);
+                                  } else {
+                                    authorfilters.remove(exercise);
+                                    filterProductsByArgs(filterParolaChiave,
+                                        authorfilters, generefilters);
+                                  }
+                                });
+                              },
+                            );
+                          }).toList()),
                     ),
                     const SizedBox(height: 10.0),
                     Text(
