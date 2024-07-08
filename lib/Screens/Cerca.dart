@@ -17,6 +17,12 @@ class _ListFilterState extends State<Cerca> {
   final List<String> _autori = [];
   final List<String> _categorie = [];
   RangeValues _currentRangeValues = const RangeValues(0, 100);
+  final ButtonStyle style =
+      ElevatedButton.styleFrom(textStyle: const TextStyle(fontSize: 20));
+  String filterParolaChiave = "";
+  List<Libro> filteredProducts = [];
+  List<String> authorfilters = [];
+  List<String> generefilters = [];
 
   Future<void> _fetchAutori() async {
     final db = DatabaseHelper.instance;
@@ -91,11 +97,6 @@ class _ListFilterState extends State<Cerca> {
       });
     });
   }
-
-  String filterParolaChiave = "";
-  List<Libro> filteredProducts = [];
-  List<String> authorfilters = [];
-  List<String> generefilters = [];
 
   @override
   void initState() {
@@ -277,7 +278,21 @@ class _ListFilterState extends State<Cerca> {
                   });
                 },
               ),
-
+              ElevatedButton(
+                style: style,
+                onPressed: () {
+                  setState(() {
+                    filterParolaChiave = "";
+                    authorfilters = [];
+                    generefilters = [];
+                    _currentRangeValues = const RangeValues(0, 100);
+                  });
+                  filterProductsByArgs(
+                      filterParolaChiave, authorfilters, generefilters);
+                },
+                child: const Text('Reset filtri'),
+              ),
+              const SizedBox(height: 15),
               const Text(
                 'Libri trovati',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
