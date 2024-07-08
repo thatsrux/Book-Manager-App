@@ -140,6 +140,7 @@ class _CategorieState extends State<Categorie> {
                                   builder: (context) =>
                                       InfoLibro(libro: libro)),
                             ).then((_) {
+                              _fetchCategorie();
                               _fetchLibri();
                             });
                           },
