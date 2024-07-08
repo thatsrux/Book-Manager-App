@@ -344,7 +344,7 @@ class _ListFilterState extends State<Cerca> {
               ),
 
               // Sliders
-              const Text('Seleziona la percentuale lettura del libro',
+              const Text('Seleziona la percentuale di lettura del libro',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
               Container(
                 padding: const EdgeInsets.only(left: 10, right: 10),
