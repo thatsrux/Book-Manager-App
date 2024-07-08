@@ -173,7 +173,7 @@ class HomeState extends State<Home> {
             _fetchLibri();
           });
         },
-        tooltip: 'Aggiungi un nuovo libro',
+        tooltip: 'Nuovo libro',
         child: const Icon(Icons.add),
       ),
     );

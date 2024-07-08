@@ -205,7 +205,7 @@ class _CategorieState extends State<Categorie> {
             _fetchLibri();
           });
         },
-        tooltip: 'Aggiungi un nuovo libro',
+        tooltip: 'Nuova categoria',
         child: const Icon(Icons.add),
       ),
     );
