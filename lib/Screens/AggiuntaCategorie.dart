@@ -23,7 +23,8 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
 
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
-    final List<Map<String, dynamic>> maps = await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+    final List<Map<String, dynamic>> maps =
+        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
 
     setState(() {
       _libri = List.generate(maps.length, (i) {
@@ -45,30 +46,55 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
 
   Future<void> _salvaCategoria() async {
     if (_categorieController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Inserisci una nuova categoria')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text(
+          'Inserisci una nuova categoria.',
+          style: TextStyle(fontSize: 20),
+        ),
+      ));
       return;
     }
 
     final db = DatabaseHelper.instance;
     try {
       final selectedLibri = _libri.where((libro) => libro.isChecked).toList();
-      for (final libro in selectedLibri) {
-        if(libro.genere != null) {
-          final newGenere = libro.genere!.isNotEmpty
-              ? '${libro.genere}, ${_categorieController.text}'
-              : _categorieController.text;
-          await db.database.then((db) {
-            db.update('libri', {'genere': newGenere}, where: 'id = ?',
-                whereArgs: [libro.id]);
-          });
+      if (selectedLibri.isNotEmpty) {
+        for (final libro in selectedLibri) {
+          if (libro.genere != null) {
+            final newGenere = libro.genere!.isNotEmpty
+                ? '${libro.genere}, ${_categorieController.text}'
+                : _categorieController.text;
+            await db.database.then((db) {
+              db.update('libri', {'genere': newGenere},
+                  where: 'id = ?', whereArgs: [libro.id]);
+            });
+          }
         }
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text(
+          'Devi scegliere almeno un libro da aggiungere nella nuova categoria.',
+          style: TextStyle(fontSize: 20),
+        )));
+        return;
       }
 
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Categoria aggiunta con successo')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Categoria aggiunta con successo',
+            style: TextStyle(fontSize: 20),
+          ),
+        ),
+      );
 
       Navigator.of(context).pop();
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Errore nel salvataggio della categoria')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text(
+        'Errore nel salvataggio della categoria',
+        style: TextStyle(fontSize: 20),
+      )));
     }
   }
 
@@ -80,16 +106,25 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
       ),
       body: Column(
         children: [
-          TextField(
-            controller: _categorieController,
-            decoration: const InputDecoration(labelText: 'Nuova Categoria:'),
+          Container(
+            padding: const EdgeInsets.all(20),
+            child: TextField(
+              controller: _categorieController,
+              decoration: const InputDecoration(
+                  labelText: 'Nuova Categoria:',
+                  labelStyle: TextStyle(fontSize: 20)),
+            ),
           ),
           Expanded(
             child: ListView.builder(
+              shrinkWrap: true,
+              primary: false,
+              padding: const EdgeInsets.all(10),
               itemCount: _libri.length,
               itemBuilder: (context, index) {
                 return CheckboxListTile(
-                  title: Text(_libri[index].titolo),
+                  title: Text(_libri[index].titolo,
+                      style: const TextStyle(fontSize: 20)),
                   value: _libri[index].isChecked,
                   onChanged: (bool? value) {
                     setState(() {
@@ -100,9 +135,15 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
               },
             ),
           ),
-          ElevatedButton(
-            onPressed: _salvaCategoria,
-            child: const Text('Salva Categoria'),
+          Container(
+            padding: const EdgeInsets.only(top: 10, bottom: 10),
+            child: ElevatedButton(
+              onPressed: _salvaCategoria,
+              child: const Text(
+                'Salva Categoria',
+                style: TextStyle(fontSize: 20),
+              ),
+            ),
           ),
         ],
       ),
