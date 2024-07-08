@@ -150,6 +150,92 @@ class _ListFilterState extends State<Cerca> {
     });
   }
 
+  List<Widget> autoriChips(int parte) {
+    List<String> autoriMezza = [];
+    int i;
+    int meta = _autori.length ~/ 2;
+    int max = _autori.length;
+    print(meta);
+    print(_autori.length);
+    if (parte == 1) {
+      i = 0;
+      max = meta;
+    } else {
+      i = meta;
+    }
+    while (i < max) {
+      autoriMezza.add(_autori[i]);
+      i++;
+    }
+    return autoriMezza.map((String cardText) {
+      return Row(children: [
+        FilterChip(
+          label: Text(cardText),
+          selected: authorfilters.contains(cardText),
+          onSelected: (bool selected) {
+            setAutoreChipsState(selected, cardText);
+          },
+        ),
+        const SizedBox(width: 5)
+      ]);
+    }).toList();
+  }
+
+  List<Widget> genereChips(int parte) {
+    List<String> autoriMezza = [];
+    int i;
+    int meta = _categorie.length ~/ 2;
+    int max = _categorie.length;
+    print(meta);
+    print(_categorie.length);
+    if (parte == 1) {
+      i = 0;
+      max = meta;
+    } else {
+      i = meta;
+    }
+    while (i < max) {
+      autoriMezza.add(_categorie[i]);
+      i++;
+    }
+    return autoriMezza.map((String cardText) {
+      return Row(children: [
+        FilterChip(
+          label: Text(cardText),
+          selected: generefilters.contains(cardText),
+          onSelected: (bool selected) {
+            setGenereChipsState(selected, cardText);
+          },
+        ),
+        const SizedBox(width: 5)
+      ]);
+    }).toList();
+  }
+
+  void setGenereChipsState(bool selected, String cardText) {
+    setState(() {
+      if (selected) {
+        generefilters.add(cardText);
+        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+      } else {
+        generefilters.remove(cardText);
+        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+      }
+    });
+  }
+
+  void setAutoreChipsState(bool selected, String cardText) {
+    setState(() {
+      if (selected) {
+        authorfilters.add(cardText);
+        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+      } else {
+        authorfilters.remove(cardText);
+        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final TextTheme textTheme = Theme.of(context).textTheme;
@@ -184,31 +270,23 @@ class _ListFilterState extends State<Cerca> {
                     Text('Filtra per autore', style: textTheme.labelLarge),
                     const SizedBox(height: 5.0),
                     SizedBox(
-                      height: 150,
-                      child: GridView.count(
-                        mainAxisSpacing: 10,
-                          shrinkWrap: true,
-                          crossAxisCount: 2,
-                          scrollDirection: Axis.horizontal,
-                          children: _autori.map((String exercise) {
-                            return FilterChip(
-                              label: Text(exercise),
-                              selected: authorfilters.contains(exercise),
-                              onSelected: (bool selected) {
-                                setState(() {
-                                  if (selected) {
-                                    authorfilters.add(exercise);
-                                    filterProductsByArgs(filterParolaChiave,
-                                        authorfilters, generefilters);
-                                  } else {
-                                    authorfilters.remove(exercise);
-                                    filterProductsByArgs(filterParolaChiave,
-                                        authorfilters, generefilters);
-                                  }
-                                });
-                              },
-                            );
-                          }).toList()),
+                      height: 110,
+                      child: ListView(
+                        padding: const EdgeInsets.all(5),
+                        scrollDirection: Axis.horizontal,
+                        children: <Widget>[
+                          Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: autoriChips(1),
+                                ),
+                                Row(
+                                  children: autoriChips(2),
+                                )
+                              ])
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 10.0),
                     Text(
@@ -218,34 +296,31 @@ class _ListFilterState extends State<Cerca> {
                   ],
                 ),
               ),
-// Filtra per Genere
+              // Filtra per Genere
               Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Text('Filtra per genere', style: textTheme.labelLarge),
                     const SizedBox(height: 5.0),
-                    Wrap(
-                      spacing: 5.0,
-                      children: _categorie.map((String exercise) {
-                        return FilterChip(
-                          label: Text(exercise),
-                          selected: generefilters.contains(exercise),
-                          onSelected: (bool selected) {
-                            setState(() {
-                              if (selected) {
-                                generefilters.add(exercise);
-                                filterProductsByArgs(filterParolaChiave,
-                                    authorfilters, generefilters);
-                              } else {
-                                generefilters.remove(exercise);
-                                filterProductsByArgs(filterParolaChiave,
-                                    authorfilters, generefilters);
-                              }
-                            });
-                          },
-                        );
-                      }).toList(),
+                    SizedBox(
+                      height: 110,
+                      child: ListView(
+                        padding: const EdgeInsets.all(5),
+                        scrollDirection: Axis.horizontal,
+                        children: <Widget>[
+                          Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: genereChips(1),
+                                ),
+                                Row(
+                                  children: genereChips(2),
+                                )
+                              ])
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 10.0),
                     Text(
