@@ -14,7 +14,7 @@ class BarChartGenres extends StatefulWidget {
   final Color? mainLineColor;
 
   @override
-  _BarChartGenresState createState() => _BarChartGenresState();
+  State<BarChartGenres> createState() => _BarChartGenresState();
 }
 
 class _BarChartGenresState extends State<BarChartGenres> {

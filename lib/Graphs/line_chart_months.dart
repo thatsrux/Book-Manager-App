@@ -11,7 +11,7 @@ class LineChartMonths extends StatefulWidget {
   final Color? mainLineColor;
 
   @override
-  _LineChartMonthsState createState() => _LineChartMonthsState();
+  State<LineChartMonths> createState() => _LineChartMonthsState();
 }
 
 class _LineChartMonthsState extends State<LineChartMonths> {
