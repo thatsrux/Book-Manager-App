@@ -386,26 +386,28 @@ class _ListFilterState extends State<Cerca> {
                 child: const Text('Reset filtri'),
               ),
               const SizedBox(height: 10),
-              Container(
-                padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
-                child: autoriChips(1).isEmpty && autoriChips(2).isEmpty
-                    ? const SizedBox(height: 0)
-                    : Text(
+              authorfilters.isEmpty
+                  ? const SizedBox(height: 0)
+                  : Container(
+                      padding: const EdgeInsets.only(
+                          left: 20, right: 20, bottom: 20),
+                      child: Text(
                         'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w400),
                       ),
-              ),
-              Container(
-                padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
-                child: genereChips(1).isEmpty && genereChips(2).isEmpty
-                    ? const SizedBox(height: 0)
-                    : Text(
+                    ),
+              generefilters.isEmpty
+                  ? const SizedBox(height: 0)
+                  : Container(
+                      padding: const EdgeInsets.only(
+                          left: 20, right: 20, bottom: 20),
+                      child: Text(
                         'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
                         style: const TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w400),
                       ),
-              ),
+                    ),
               const Text(
                 'Libri trovati',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
