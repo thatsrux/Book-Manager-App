@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/_statistiche.dart';
 
 import 'package:mobile/Screens/_home.dart';
