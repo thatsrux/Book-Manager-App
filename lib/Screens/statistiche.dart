@@ -74,7 +74,7 @@ class _StatisticheState extends State<Statistiche> {
     return Scaffold(
       body: ListView(
         children: <Widget>[
-            Column(
+          Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -88,13 +88,15 @@ class _StatisticheState extends State<Statistiche> {
                   padding: const EdgeInsets.only(left: 10, top: 50),
                   child: Text(
                     "Total books read: $nLibriLetti",
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 10, top: 50),
                   child: Text(
                     "Tempo di lettura medio: $avgReadingTime",
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 50),
@@ -103,8 +105,8 @@ class _StatisticheState extends State<Statistiche> {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
             ],
-      ),
-              const LineChartMonths(mainLineColor: Colors.red),
+          ),
+          const LineChartMonths(mainLineColor: Colors.red),
           const Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
               child: Text(

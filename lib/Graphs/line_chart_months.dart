@@ -25,29 +25,35 @@ class _LineChartMonthsState extends State<LineChartMonths> {
 
   Future<void> _fetchReadBooksPerMonth() async {
     final db = DatabaseHelper.instance;
-    var res = await db.database.then((db) => db.rawQuery(
-        'SELECT strftime("%m", ultimaModifica) as month, COUNT(*) as count FROM libri WHERE pagineLette = pagine AND strftime("%Y", ultimaModifica) = strftime("%Y", "now") GROUP BY month'));
+    var i = 0;
+    var j = 0;
 
+    // Usando SQL, selezioniamo, per ogni mese dell'anno corrente, tutti i libri dove il numero di pagine lette è uguale al numero di pagine totali
+    var res = await db.database.then((db) => db.rawQuery(
+        'SELECT strftime("%m", ultimaModifica) as month, COUNT(*) as count FROM libri WHERE pagineLette = pagine AND strftime("%Y", ultimaModifica) = strftime("%Y", "now") GROUP BY month ORDER BY month ASC'));
+    
     setState(() {
       _readBooksPerMonth = [];
-      // Add missing months from January to the current month with 0 count
       final currentMonth = DateTime.now().month;
-      for (int i = 0; i < currentMonth; i++) {
-        if (!res.any((row) => int.parse(row['month'] as String) - 1 == i)) {
+      var monthIndex = 0;
+      // Scandiamo tutti i mesi fino al mese corrente
+      for (var i = 0; i < currentMonth; i++) {
+        // Se il mese corrente è presente nei risultati della query, aggiungiamo il numero di libri letti a _readBooksPerMonth
+        if (monthIndex < res.length && int.parse(res[monthIndex]['month'] as String) - 1 == i) {
+          final count = res[monthIndex]['count'] as int;
+          _readBooksPerMonth.add(FlSpot(i.toDouble(), count.toDouble()));
+          monthIndex++;
+        } else {
+          // Altrimenti, aggiungiamo 0 libri letti
           _readBooksPerMonth.add(FlSpot(i.toDouble(), 0));
         }
       }
-      // Add months with non-zero count
-      _readBooksPerMonth.addAll(res.map((row) {
-        final count = row['count'] as int;
-        final month = int.parse(row['month'] as String) - 1;
-        return FlSpot(month.toDouble(), count.toDouble());
-      }).toList());
     });
   }
 
   Widget bottomTitleWidgets(double value, TitleMeta meta) {
     String text;
+    // Convertiamo il numero del mese in una stringa
     switch (value.toInt()) {
       case 0:
         text = 'Gen';
