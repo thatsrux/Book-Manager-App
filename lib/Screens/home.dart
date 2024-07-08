@@ -8,23 +8,14 @@ import 'package:mobile/Screens/infoLibro.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ScaffoldHome();
-  }
+  State<Home> createState() => HomeState();
 }
 
-class ScaffoldHome extends StatefulWidget {
-  const ScaffoldHome({super.key});
-
-  @override
-  State<ScaffoldHome> createState() => _ScaffoldHomeState();
-}
-
-class _ScaffoldHomeState extends State<ScaffoldHome> {
+class HomeState extends State<Home> {
   List<Libro> _libri = [];
 
   @override

@@ -4,23 +4,14 @@ import 'package:mobile/Graphs/lineChartMonths.dart';
 import 'package:mobile/Services/database_helper.dart';
 import 'package:sqflite/sqflite.dart';
 
-class Statistiche extends StatelessWidget {
+class Statistiche extends StatefulWidget {
   const Statistiche({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ScaffoldStatistiche();
-  }
+  State<Statistiche> createState() => _StatisticheState();
 }
 
-class ScaffoldStatistiche extends StatefulWidget {
-  const ScaffoldStatistiche({super.key});
-
-  @override
-  State<ScaffoldStatistiche> createState() => _ScaffoldStatisticheState();
-}
-
-class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
+class _StatisticheState extends State<Statistiche> {
   final db = DatabaseHelper.instance;
   var nLibriLetti;
   final List<Duration> _totReadingTime = [];
@@ -138,10 +129,9 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             width: double.infinity,
             height: 300,
             child: BarChartGenres(),
-            ),
+          ),
         ],
       ),
     );
   }
-
-  }
+}
