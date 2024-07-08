@@ -102,7 +102,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
             )),
         Container(
-            padding: const EdgeInsets.only(left: 20, top: 20),
+            padding: const EdgeInsets.only(left: 20, top: 20, bottom: 20),
             child: const Text(
               "Aggiunti di recente",
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -135,7 +135,16 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
               },
               child: Column(
                 children: [
-                  Center(
+                  Container(
+                    decoration: BoxDecoration(
+                  boxShadow: [
+                   BoxShadow(
+                       color: Colors.black.withOpacity(0.3),
+                       spreadRadius: 4,
+                       blurRadius: 4,
+                   ),
+                  ]
+              ),
                     child: libro.copertina == ""
                         ? Image.asset(
                             'assets/noImage.png',
@@ -150,6 +159,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                             fit: BoxFit.fill,
                           ),
                   ),
+                  SizedBox(height: 5),
                   Text(libro.titolo,
                       style: const TextStyle(
                           fontWeight: FontWeight.bold,

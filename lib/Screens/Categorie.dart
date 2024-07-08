@@ -109,7 +109,6 @@ class _CategorieState extends State<Categorie> {
             itemBuilder: (BuildContext context, int index) {
               return Column(
                 children: [
-                  Container(padding: const EdgeInsets.only(left: 20)),
                   Text(
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
                     style: const TextStyle(
