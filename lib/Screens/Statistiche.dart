@@ -327,7 +327,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                                   softWrap: true,
                                   index >= 0 && index < _categorie.length
                                       ? _categorie[index]
-                                      : '',
+                                      : 'Altro',
                                   style: const TextStyle(
 
                                     //overflow: TextOverflow.ellipsis,
