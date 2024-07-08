@@ -310,6 +310,7 @@ class _ListFilterState extends State<Cerca> {
                             fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
+                      height: 110,
                       //maxHeight: 110,
                       //  constraints:
                       //    const BoxConstraints(maxHeight: 110, minHeight: 0.0),
