@@ -125,7 +125,7 @@ class HomeState extends State<Home> {
                             fit: BoxFit.fill,
                           ),
                   ),
-                  const SizedBox(height: 5),
+                  const SizedBox(height: 1),
                   Text(libro.titolo,
                       style: const TextStyle(
                           fontWeight: FontWeight.bold,
