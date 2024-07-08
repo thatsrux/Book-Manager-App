@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile/Services/notifications_service.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
-import '../Screens/Aggiunta.dart';
+import '../Screens/aggiungi_libro.dart';
 
 class InfoLibro extends StatefulWidget {
   const InfoLibro({super.key, required this.libro});
@@ -61,6 +61,7 @@ class _InfoLibroState extends State<InfoLibro> {
         : null;
 
     await DatabaseHelper.instance.updateLibro(libro);
+    if (!mounted) return;
     Navigator.pop(context);
   }
 

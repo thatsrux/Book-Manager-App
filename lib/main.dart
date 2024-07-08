@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/statistiche.dart';
 
 import 'package:mobile/Screens/home.dart';
@@ -111,15 +110,15 @@ class _NavigationExampleState extends State<NavigationExample> {
       ),
       body: <Widget>[
         /// Home page
-        Home(),
+        const Home(),
 
         /// Categorie page
-        Categorie(),
+        const Categorie(),
 
         /// Cerca page
-        Cerca(),
+        const Cerca(),
         // Statistiche page
-        Statistiche(),
+        const Statistiche(),
       ][currentPageIndex],
     );
   }

@@ -1,9 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:mobile/Screens/Aggiunta.dart';
-import 'package:mobile/Screens/impostazioniUtente.dart';
-import 'package:mobile/Screens/infoLibro.dart';
+import 'package:mobile/Screens/aggiungi_libro.dart';
+import 'package:mobile/Screens/info_libro.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
@@ -28,8 +27,10 @@ class HomeState extends State<Home> {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+    // vengono ordinati i libri in base all'id (incrementale) in modo decrescente, così da selezionare prima i libri più recenti
 
     setState(() {
+      // viene generata la lista dei libri a partire dai risultati della query
       _libri = List.generate(maps.length, (i) {
         final id = maps[i]['id'];
         final titolo = maps[i]['titolo'];
@@ -43,16 +44,16 @@ class HomeState extends State<Home> {
         final ultimaModifica = maps[i]['ultimaModifica'];
         final dataAggiunta = maps[i]['dataAggiunta'];
         return Libro(
-            id: id as int,
-            titolo: titolo as String,
-            autore: autore as String,
-            copertina: copertina != null ? copertina as String : "",
-            pagine: pagine as int,
-            pagineLette: pagineLette as int,
-            genere: genere != null ? genere as String : "",
-            paroleChiave: paroleChiave != null ? paroleChiave as String : "",
-            recensione: recensione != null ? recensione as String : "",
-            ultimaModifica: DateTime.parse(ultimaModifica as String),
+          id: id as int,
+          titolo: titolo as String,
+          autore: autore as String,
+          copertina: copertina != null ? copertina as String : "",
+          pagine: pagine as int,
+          pagineLette: pagineLette as int,
+          genere: genere != null ? genere as String : "",
+          paroleChiave: paroleChiave != null ? paroleChiave as String : "",
+          recensione: recensione != null ? recensione as String : "",
+          ultimaModifica: DateTime.parse(ultimaModifica as String),
           dataAggiunta: DateTime.parse(dataAggiunta as String),
         );
       });
@@ -79,12 +80,17 @@ class HomeState extends State<Home> {
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             mainAxisSpacing: 10,
             crossAxisCount:
+                // se l'orientamento è landscape, allora la griglia avrà 4 colonne, altrimenti 2
                 MediaQuery.of(context).orientation == Orientation.landscape
                     ? 4
                     : 2,
-            childAspectRatio: 0.8,
+            // aspect ratio modificato per gestire correttamente le dimensioni degli elementi
+            childAspectRatio: 0.78,
           ),
+          // vengono mostrati solo gli 8 elementi più recenti
           itemCount: _libri.length > 8 ? 8 : _libri.length,
+
+          // per evitare che la griglia si estenda all'infinito
           shrinkWrap: true,
           primary: false,
           padding:
@@ -92,6 +98,7 @@ class HomeState extends State<Home> {
           itemBuilder: (context, index) {
             final libro = _libri[index];
             return GestureDetector(
+              // se si clicca su un libro, si apre la pagina di dettaglio del libro
               onTap: () {
                 Navigator.push(
                   context,
@@ -99,27 +106,28 @@ class HomeState extends State<Home> {
                       builder: (context) => InfoLibro(libro: libro)),
                 ).then((_) {
                   _fetchLibri();
+                  // quando si torna indietro dalla pagina di dettaglio del libro, si aggiornano i libri, così da mostrare i cambiamenti in tempo reale
                 });
               },
               child: Column(
                 children: [
                   Container(
-                    decoration: BoxDecoration(
-                  boxShadow: [
-                   BoxShadow(
-                       color: Colors.black.withOpacity(0.3),
-                       spreadRadius: 4,
-                       blurRadius: 4,
-                   ),
-                  ]
-              ),
+                    decoration: BoxDecoration(boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.3),
+                        spreadRadius: 4,
+                        blurRadius: 4,
+                      ),
+                    ]),
                     child: libro.copertina == ""
                         ? Image.asset(
+                          // se il libro non ha una copertina, viene mostrata un'immagine di default
                             'assets/noImage.png',
                             width: 150,
                             height: 190,
                           )
                         : Image.file(
+                          // altrimenti viene mostrata la copertina del libro
                             File(libro.copertina!),
                             width: 150,
                             height: 190,
@@ -142,11 +150,13 @@ class HomeState extends State<Home> {
         ),
       ]),
       floatingActionButton: FloatingActionButton(
+        // se si clicca sul pulsante, si apre la pagina di aggiunta di un nuovo libro
         onPressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const Aggiunta()),
           ).then((_) {
+            // quando si torna indietro dalla pagina di aggiunta di un libro, si aggiornano i libri, così da mostrare il libro appena aggiunto
             _fetchLibri();
           });
         },

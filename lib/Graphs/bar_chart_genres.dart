@@ -7,14 +7,14 @@ import 'package:mobile/Services/database_helper.dart';
 
 class BarChartGenres extends StatefulWidget {
   const BarChartGenres({
-    Key? key,
+    super.key,
     this.mainLineColor,
-  }) : super(key: key);
+  });
 
   final Color? mainLineColor;
 
   @override
-  _BarChartGenresState createState() => _BarChartGenresState();
+  State<BarChartGenres> createState() => _BarChartGenresState();
 }
 
 class _BarChartGenresState extends State<BarChartGenres> {
@@ -106,81 +106,79 @@ class _BarChartGenresState extends State<BarChartGenres> {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: BarChart(
-        BarChartData(
-          borderData: FlBorderData(
-            show: true,
-            border: const Border(
-              bottom: BorderSide(color: Colors.grey, width: 5),
-            ),
+    return BarChart(
+      BarChartData(
+        borderData: FlBorderData(
+          show: true,
+          border: const Border(
+            bottom: BorderSide(color: Colors.grey, width: 5),
           ),
-          barTouchData: BarTouchData(
-            enabled: false,
-            touchTooltipData: BarTouchTooltipData(
-              getTooltipColor: (group) => Colors.white,
-              tooltipPadding: const EdgeInsets.only(left: 5, right: 5),
-              tooltipMargin: 8,
-              getTooltipItem: (
-                BarChartGroupData group,
-                int groupIndex,
-                BarChartRodData rod,
-                int rodIndex,
-              ) {
-                return BarTooltipItem(
-                  rod.toY.round().toString(),
-                  const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
+        ),
+        barTouchData: BarTouchData(
+          enabled: false,
+          touchTooltipData: BarTouchTooltipData(
+            getTooltipColor: (group) => Colors.white,
+            tooltipPadding: const EdgeInsets.only(left: 5, right: 5),
+            tooltipMargin: 8,
+            getTooltipItem: (
+              BarChartGroupData group,
+              int groupIndex,
+              BarChartRodData rod,
+              int rodIndex,
+            ) {
+              return BarTooltipItem(
+                rod.toY.round().toString(),
+                const TextStyle(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+              );
+            },
+          ),
+        ),
+        alignment: BarChartAlignment.spaceAround,
+        maxY: 12,
+        gridData: const FlGridData(show: false),
+        backgroundColor: const Color.fromARGB(255, 248, 228, 215),
+        barGroups: _buildBarGroups(),
+        titlesData: FlTitlesData(
+          show: true,
+          bottomTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              getTitlesWidget: (value, meta) {
+                final index = value.toInt();
+                return RotatedBox(
+                  quarterTurns: -1,
+                  child: Container(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: Text(
+                      textAlign: TextAlign.end,
+                      softWrap: true,
+                      index >= 0 && index < _categorie.length
+                          ? _categorie[index]
+                          : 'Altro',
+                      style: const TextStyle(
+                        //overflow: TextOverflow.ellipsis,
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                   ),
                 );
               },
+              reservedSize: 120,
             ),
           ),
-          alignment: BarChartAlignment.spaceAround,
-          maxY: 15,
-          gridData: FlGridData(show: false),
-          backgroundColor: Color.fromARGB(255, 248, 228, 215),
-          barGroups: _buildBarGroups(),
-          titlesData: FlTitlesData(
-            show: true,
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                getTitlesWidget: (value, meta) {
-                  final index = value.toInt();
-                  return RotatedBox(
-                    quarterTurns: -1,
-                    child: Container(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: Text(
-                        textAlign: TextAlign.end,
-                        softWrap: true,
-                        index >= 0 && index < _categorie.length
-                            ? _categorie[index]
-                            : 'Altro',
-                        style: const TextStyle(
-                          //overflow: TextOverflow.ellipsis,
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                  );
-                },
-                reservedSize: 120,
-              ),
-            ),
-            leftTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            topTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
-            rightTitles: const AxisTitles(
-              sideTitles: SideTitles(showTitles: false),
-            ),
+          leftTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
           ),
         ),
       ),

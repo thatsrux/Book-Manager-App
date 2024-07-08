@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/Screens/InfoLibro.dart';
+import 'package:mobile/Screens/info_libro.dart';
 
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
@@ -9,7 +9,7 @@ class Cerca extends StatefulWidget {
   const Cerca({super.key});
 
   @override
-  _ListFilterState createState() => _ListFilterState();
+  State<Cerca> createState() => _ListFilterState();
 }
 
 class _ListFilterState extends State<Cerca> {
@@ -245,8 +245,8 @@ class _ListFilterState extends State<Cerca> {
                 child: TextField(
                   style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
-                      hintText: 'Cerca libro per parola chiave',
-                      hintStyle: TextStyle(fontSize: 20),
+                    hintText: 'Cerca libro per parola chiave',
+                    hintStyle: TextStyle(fontSize: 20),
                   ),
                   // Call the filtering function
                   // on text change
@@ -261,16 +261,18 @@ class _ListFilterState extends State<Cerca> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     const Text('Filtra per autore',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
                       height: 110,
                       child: ListView(
+                        shrinkWrap: true,
                         padding: const EdgeInsets.all(5),
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
                           Container(
-                            margin: EdgeInsets.only(left: 10, right: 10),
+                            margin: const EdgeInsets.only(left: 10, right: 10),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -287,10 +289,12 @@ class _ListFilterState extends State<Cerca> {
                     ),
                     const SizedBox(height: 10.0),
                     Container(
-                      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                      padding: const EdgeInsets.only(
+                          left: 20, right: 20, bottom: 20),
                       child: Text(
                         'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w400),
                       ),
                     ),
                   ],
@@ -302,17 +306,21 @@ class _ListFilterState extends State<Cerca> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     const Text('Filtra per genere',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
-                    ),
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
                       height: 110,
+                      //maxHeight: 110,
+                      //  constraints:
+                      //    const BoxConstraints(maxHeight: 110, minHeight: 0.0),
                       child: ListView(
+                        shrinkWrap: true,
                         padding: const EdgeInsets.all(5),
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
                           Container(
-                            margin: EdgeInsets.only(left: 10, right: 10),
+                            margin: const EdgeInsets.only(left: 10, right: 10),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -329,10 +337,12 @@ class _ListFilterState extends State<Cerca> {
                     ),
                     const SizedBox(height: 10.0),
                     Container(
-                      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                      padding: const EdgeInsets.only(
+                          left: 20, right: 20, bottom: 20),
                       child: Text(
                         'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w400),
                       ),
                     ),
                   ],
@@ -340,12 +350,10 @@ class _ListFilterState extends State<Cerca> {
               ),
 
               // Sliders
-              const Text(
-                'Seleziona la percentuale lettura del libro',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
-              ),
+              const Text('Seleziona la percentuale lettura del libro',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
               Container(
-                padding: const EdgeInsets.only(left: 10,right: 10),
+                padding: const EdgeInsets.only(left: 10, right: 10),
                 child: RangeSlider(
                   onChangeStart: (RangeValues startValues) {
                     filterProductsByArgs(

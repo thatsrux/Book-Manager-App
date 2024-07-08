@@ -4,14 +4,14 @@ import 'package:mobile/Services/database_helper.dart';
 
 class LineChartMonths extends StatefulWidget {
   const LineChartMonths({
-    Key? key,
+    super.key,
     this.mainLineColor,
-  }) : super(key: key);
+  });
 
   final Color? mainLineColor;
 
   @override
-  _LineChartMonthsState createState() => _LineChartMonthsState();
+  State<LineChartMonths> createState() => _LineChartMonthsState();
 }
 
 class _LineChartMonthsState extends State<LineChartMonths> {

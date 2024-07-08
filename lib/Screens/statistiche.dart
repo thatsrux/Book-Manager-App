@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:mobile/Graphs/barChartGenres.dart';
-import 'package:mobile/Graphs/lineChartMonths.dart';
+import 'package:mobile/Graphs/bar_chart_genres.dart';
+import 'package:mobile/Graphs/line_chart_months.dart';
 import 'package:mobile/Services/database_helper.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -14,9 +14,9 @@ class Statistiche extends StatefulWidget {
 
 class _StatisticheState extends State<Statistiche> {
   final db = DatabaseHelper.instance;
-  var nLibriLetti;
+  int? nLibriLetti;
   final List<Duration> _totReadingTime = [];
-  var avgReadingTime;
+  String? avgReadingTime;
 
   @override
   void initState() {
@@ -65,7 +65,7 @@ class _StatisticheState extends State<Statistiche> {
           avgReadingTime = "${somma.toStringAsFixed(0)} minuti";
         }
       } else {
-        avgReadingTime = 0;
+        avgReadingTime = "0";
       }
     });
   }
@@ -139,14 +139,14 @@ class _StatisticheState extends State<Statistiche> {
                     Row(mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "${avgReadingTime.split(' ')[0]}",
+                          "${avgReadingTime!.split(' ')[0]}",
                           style: const TextStyle(
                               fontWeight: FontWeight.w600, fontSize: 70),
                         ),
                         Container(
                           margin: EdgeInsets.only(top:30),
                           child: Text(
-                            "${avgReadingTime.split(' ')[1]}",
+                            "${avgReadingTime!.split(' ')[1]}",
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 15),
                           ),
