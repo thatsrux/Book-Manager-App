@@ -71,9 +71,9 @@ class _InfoLibroState extends State<InfoLibro> {
         title: const Text('Informazioni Libro'),
       ),
       body: ListView(
-        padding: EdgeInsets.only(left: 30, right: 30),
+        padding: const EdgeInsets.only(left: 30, right: 30),
         children: [
-          SizedBox(height: 15),
+          const SizedBox(height: 15),
           Align(
             alignment: Alignment.center,
             child:
@@ -102,17 +102,17 @@ class _InfoLibroState extends State<InfoLibro> {
             ),
           ),
 
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Text(
             "Titolo: ${widget.libro.titolo}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
             "Autore: ${widget.libro.autore}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Row(
             children: [
               const Text(
@@ -156,28 +156,28 @@ class _InfoLibroState extends State<InfoLibro> {
               ),
             ],
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
             widget.libro.genere != ""
                 ? "Genere: ${widget.libro.genere}"
                 : "Nessun genere specificato",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
             widget.libro.paroleChiave != ""
                 ? "Parole chiave: ${widget.libro.paroleChiave}"
                 : "Nessuna parola chiave specificata",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           TextField(
-            style: TextStyle(fontSize: 15),
+            style: const TextStyle(fontSize: 15),
             controller: _recensioneController,
             decoration: const InputDecoration(
                 labelText: 'Recensione', labelStyle: TextStyle(fontSize: 20)),
           ),
-          SizedBox(height: 50),
+          const SizedBox(height: 50),
           ElevatedButton(
             onPressed: _updateLibro,
             child: const Text('Conferma modifiche',
