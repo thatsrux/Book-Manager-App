@@ -73,8 +73,7 @@ class _CategorieState extends State<Categorie> {
             paroleChiave: paroleChiave != null ? paroleChiave as String : "",
             recensione: recensione != null ? recensione as String : "",
             ultimaModifica: DateTime.parse(ultimaModifica as String),
-            dataAggiunta: DateTime.parse(dataAggiunta as String)
-        );
+            dataAggiunta: DateTime.parse(dataAggiunta as String));
       });
     });
   }
@@ -97,22 +96,24 @@ class _CategorieState extends State<Categorie> {
       body: ListView(
         children: <Widget>[
           Container(
-            padding: EdgeInsets.all(20),
+              padding: EdgeInsets.all(20),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-              )
-          ),
+              )),
           ListView.builder(
             padding: EdgeInsets.only(bottom: 30),
-
             shrinkWrap: true,
             primary: false,
             itemCount: _categorie.length,
             itemBuilder: (BuildContext context, int index) {
               return Column(
                 children: [
-                  Divider(color: Color.fromARGB(200, 222, 184, 135), indent: 20, endIndent: 20,),
+                  Divider(
+                    color: Color.fromARGB(200, 222, 184, 135),
+                    indent: 20,
+                    endIndent: 20,
+                  ),
                   Text(
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
                     style: const TextStyle(
@@ -143,22 +144,19 @@ class _CategorieState extends State<Categorie> {
                             });
                           },
                           child: Container(
-
                             margin: EdgeInsets.only(left: 15, right: 15),
                             width: 150,
                             child: Column(
                               children: [
                                 SizedBox(height: 10),
                                 Container(
-                                  decoration: BoxDecoration(
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.3),
-                                          spreadRadius: 4,
-                                          blurRadius: 4,
-                                        ),
-                                      ]
-                                  ),
+                                  decoration: BoxDecoration(boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.3),
+                                      spreadRadius: 4,
+                                      blurRadius: 4,
+                                    ),
+                                  ]),
                                   child: libro.copertina == ""
                                       ? Image.asset(
                                           'assets/noImage.png',
@@ -169,6 +167,7 @@ class _CategorieState extends State<Categorie> {
                                           File(libro.copertina!),
                                           width: 150,
                                           height: 190,
+                                          fit: BoxFit.fill,
                                         ),
                                 ),
                                 SizedBox(height: 5),

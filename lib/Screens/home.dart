@@ -116,7 +116,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                     : 2,
             childAspectRatio: 0.8,
           ),
-          itemCount: _libri.length > 10 ? 10 : _libri.length,
+          itemCount: _libri.length > 8 ? 8 : _libri.length,
           shrinkWrap: true,
           primary: false,
           padding:
@@ -155,6 +155,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                             File(libro.copertina!),
                             width: 150,
                             height: 190,
+                            fit: BoxFit.fill,
                           ),
                   ),
                   SizedBox(height: 5),

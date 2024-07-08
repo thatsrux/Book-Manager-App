@@ -76,15 +76,16 @@ class _InfoLibroState extends State<InfoLibro> {
           SizedBox(height: 15),
           widget.libro.copertina == ""
               ? Image.asset(
-            'assets/noImage.png',
-            width: 150,
-            height: 190,
-          )
+                  'assets/noImage.png',
+                  width: 150,
+                  height: 190,
+                )
               : Image.file(
-            File(widget.libro.copertina!),
-            width: 150,
-            height: 190,
-          ),
+                  File(widget.libro.copertina!),
+                  width: 150,
+                  height: 190,
+                  fit: BoxFit.fill,
+                ),
           SizedBox(height: 30),
           Text(
             "Titolo: ${widget.libro.titolo}",
@@ -155,14 +156,16 @@ class _InfoLibroState extends State<InfoLibro> {
           ),
           SizedBox(height: 10),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _recensioneController,
-            decoration: const InputDecoration(labelText: 'Recensione', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Recensione', labelStyle: TextStyle(fontSize: 20)),
           ),
           SizedBox(height: 50),
           ElevatedButton(
             onPressed: _updateLibro,
-            child: const Text('Conferma modifiche', style:TextStyle(fontSize:20)),
+            child: const Text('Conferma modifiche',
+                style: TextStyle(fontSize: 20)),
           ),
         ],
       ),
