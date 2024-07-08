@@ -254,8 +254,7 @@ class _ListFilterState extends State<Cerca> {
                     hintText: 'Cerca libro per parola chiave',
                     hintStyle: TextStyle(fontSize: 20),
                   ),
-                  // Call the filtering function
-                  // on text change
+                  // Ogni volta che viene cambiato il testo la funzione viene richiamata
                   onChanged: (String newText) {
                     filterBooksByArgs(newText, authorfilters, generefilters);
                   },
@@ -411,7 +410,7 @@ class _ListFilterState extends State<Cerca> {
     );
   }
 
-  // Function to build a Book card
+  // Generazione della card per i libri
   Widget _buildBookCard(Libro book, BuildContext context) {
     return GestureDetector(
       // Quando si clicca su un libro, si apre la pagina di dettaglio
