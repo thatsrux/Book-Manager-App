@@ -168,15 +168,17 @@ class _AggiuntaState extends State<Aggiunta> {
                       fit: BoxFit.fill,
                     ))),
           if (_selectedImage != null)
-            Column(children: [
-              SizedBox(height: 15),
-              ElevatedButton(
-                onPressed: () => _deleteImage(),
-                child: const Text('Elimina Immagine',
-                    style: TextStyle(fontSize: 20)),
-              ),
-            ]),
-          SizedBox(height: 10),
+            Column(
+              children:[
+                SizedBox(height: 15),
+                ElevatedButton(
+                  onPressed: () => _deleteImage(),
+                  child: const Text('Elimina Immagine', style:TextStyle(fontSize:20)),
+                ),
+              ]
+            ),
+
+          SizedBox(height: 15),
           TextField(
             style: TextStyle(fontSize: 15),
             controller: _titoloController,

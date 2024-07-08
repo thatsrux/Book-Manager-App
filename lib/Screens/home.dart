@@ -150,13 +150,11 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                             'assets/noImage.png',
                             width: 150,
                             height: 190,
-                            fit: BoxFit.fill,
                           )
                         : Image.file(
                             File(libro.copertina!),
                             width: 150,
                             height: 190,
-                            fit: BoxFit.fill,
                           ),
                   ),
                   SizedBox(height: 5),
