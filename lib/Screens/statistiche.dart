@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/Graphs/bar_chart_genres.dart';
 import 'package:mobile/Graphs/line_chart_months.dart';
@@ -16,7 +15,8 @@ class _StatisticheState extends State<Statistiche> {
   final db = DatabaseHelper.instance;
   int? nLibriLetti;
   final List<Duration> _totReadingTime = [];
-  String? avgReadingTime;
+  String avgReadingTime = "0";
+  String timeUnit = "";
 
   @override
   void initState() {
@@ -50,22 +50,23 @@ class _StatisticheState extends State<Statistiche> {
         _totReadingTime.add(totTime);
       }
 
-      var somma = 0.0;
+      double somma = 0.0;
       for (var t in _totReadingTime) {
         somma += t.inMinutes;
       }
       if (_totReadingTime.isNotEmpty) {
         if (somma >= 60) {
           if (somma >= 1440) {
-            avgReadingTime = "${(somma / 1440).toStringAsFixed(0)} giorni";
+            avgReadingTime = (somma / 1440).toStringAsFixed(0);
+            timeUnit = "giorni";
           } else {
-            avgReadingTime = "${(somma / 60).toStringAsFixed(0)} ore";
+            avgReadingTime = (somma / 60).toStringAsFixed(0);
+              timeUnit = "ore";
           }
         } else {
-          avgReadingTime = "${somma.toStringAsFixed(0)} minuti";
+          avgReadingTime = somma.toStringAsFixed(0);
+          timeUnit = "minuti";
         }
-      } else {
-        avgReadingTime = "0";
       }
     });
   }
@@ -85,7 +86,7 @@ class _StatisticheState extends State<Statistiche> {
                     "Dai un' occhiata a tutte le tue statistiche!",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
                   )),
-              SizedBox(
+              const SizedBox(
                 height: 40,
               ),
               Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
@@ -99,23 +100,23 @@ class _StatisticheState extends State<Statistiche> {
                       ),
                     ],
 
-                    borderRadius: BorderRadius.all(Radius.circular(15)),
-                    color: Color.fromARGB(255, 248, 228, 215),
+                    borderRadius: const BorderRadius.all(Radius.circular(15)),
+                    color: const Color.fromARGB(255, 248, 228, 215),
                   ),
-                  width: 200,
+                  width:200,
                   height: 200,
                   child: Column(children: [
                     Container(
                       alignment: Alignment.center,
-                      margin: EdgeInsets.only(top: 40),
-                      child: Text(
+                      margin: const EdgeInsets.only(top: 40),
+                      child: const Text(
                         "Totale libri letti",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontWeight: FontWeight.w600, fontSize: 25),
                       ),
                     ),
                     Container(
-                      margin: EdgeInsets.only(top: 20),
+                      margin: const EdgeInsets.only(top: 20),
                       child: Text(
                         "$nLibriLetti",
                         style: const TextStyle(
@@ -133,19 +134,19 @@ class _StatisticheState extends State<Statistiche> {
                         blurRadius: 10,
                       ),
                     ],
-                    borderRadius: BorderRadius.all(Radius.circular(15)),
-                    color: Color.fromARGB(255, 248, 228, 215),
+                    borderRadius: const BorderRadius.all(Radius.circular(15)),
+                    color: const Color.fromARGB(255, 248, 228, 215),
                   ),
                   width: 200,
                   height: 200,
                   child: Column(children: [
                     Container(
                       alignment: Alignment.center,
-                      margin: EdgeInsets.only(top: 25),
-                      child: Text(
+                      margin: const EdgeInsets.only(top: 25),
+                      child: const Text(
                         textAlign: TextAlign.center,
                         "Tempo di lettura medio",
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontWeight: FontWeight.w600, fontSize: 25),
                       ),
                     ),
@@ -153,15 +154,15 @@ class _StatisticheState extends State<Statistiche> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          "${avgReadingTime!.split(' ')[0]}",
+                          avgReadingTime,
                           style: const TextStyle(
                               fontWeight: FontWeight.w600, fontSize: 70),
                         ),
-                        SizedBox(width: 6,),
+                        const SizedBox(width: 6,),
                         Container(
-                          margin: EdgeInsets.only(top: 30),
+                          margin: const EdgeInsets.only(top: 30),
                           child: Text(
-                            "${avgReadingTime!.split(' ')[1]}",
+                              timeUnit,
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 15),
                           ),
@@ -175,20 +176,20 @@ class _StatisticheState extends State<Statistiche> {
           ),
           Container(
               padding: const EdgeInsets.only(left: 0, top: 50),
-              child: Column(
+              child: const Column(
                 children: [
                   Text(
                     "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   ),
-                  const LineChartMonths(mainLineColor: Colors.red),
+                  LineChartMonths(mainLineColor: Colors.red),
                 ],
               )),
           Container(
             padding: const EdgeInsets.all(10),
             width: double.infinity,
             height: 300,
-            child: Column(
+            child: const Column(
               children: [
                 Text(
                   "Libri per categoria:",
@@ -197,7 +198,7 @@ class _StatisticheState extends State<Statistiche> {
                 SizedBox(
                   height: 15,
                 ),
-                const BarChartGenres(),
+                BarChartGenres(),
               ],
             ),
           ),

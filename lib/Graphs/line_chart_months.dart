@@ -25,8 +25,6 @@ class _LineChartMonthsState extends State<LineChartMonths> {
 
   Future<void> _fetchReadBooksPerMonth() async {
     final db = DatabaseHelper.instance;
-    var i = 0;
-    var j = 0;
 
     // Usando SQL, selezioniamo, per ogni mese dell'anno corrente, tutti i libri dove il numero di pagine lette è uguale al numero di pagine totali
     var res = await db.database.then((db) => db.rawQuery(
