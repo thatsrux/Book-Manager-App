@@ -146,7 +146,6 @@ class _AggiuntaState extends State<Aggiunta> {
         title: const Text('Aggiungi o modifica libro'),
       ),
       body: ListView(
-
         padding: EdgeInsets.only(left: 30, right: 30),
         children: [
           SizedBox(height: 15),
@@ -161,12 +160,13 @@ class _AggiuntaState extends State<Aggiunta> {
                         fit: BoxFit.fill,
                       ),
                     )
-                  : Image.asset(
-                      'assets/noImage.png',
+                  : Center(
+                      child: Image.asset(
+                      'assets/addImage.png',
                       width: 150,
                       height: 190,
-                    )
-          ),
+                      fit: BoxFit.fill,
+                    ))),
           if (_selectedImage != null)
             Column(
               children:[
@@ -180,25 +180,29 @@ class _AggiuntaState extends State<Aggiunta> {
 
           SizedBox(height: 15),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _titoloController,
-            decoration: const InputDecoration(labelText: 'Titolo', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Titolo', labelStyle: TextStyle(fontSize: 20)),
           ),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _autoreController,
-            decoration: const InputDecoration(labelText: 'Autore', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Autore', labelStyle: TextStyle(fontSize: 20)),
           ),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _pagineController,
-            decoration: const InputDecoration(labelText: 'Pagine', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Pagine', labelStyle: TextStyle(fontSize: 20)),
             keyboardType: TextInputType.number,
           ),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _pagineLetteController,
-            decoration: const InputDecoration(labelText: 'Pagine lette', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Pagine lette', labelStyle: TextStyle(fontSize: 20)),
             keyboardType: TextInputType.number,
             onChanged: (value) {
               if (int.parse(value) > int.parse(_pagineController.text)) {
@@ -207,19 +211,22 @@ class _AggiuntaState extends State<Aggiunta> {
             },
           ),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _genereController,
-            decoration: const InputDecoration(labelText: 'Genere', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Genere', labelStyle: TextStyle(fontSize: 20)),
           ),
           TextField(
-            style:TextStyle(fontSize:15),
+            style: TextStyle(fontSize: 15),
             controller: _paroleChiaveController,
-            decoration: const InputDecoration(labelText: 'Parole chiave', labelStyle: TextStyle(fontSize: 20)),
+            decoration: const InputDecoration(
+                labelText: 'Parole chiave',
+                labelStyle: TextStyle(fontSize: 20)),
           ),
           SizedBox(height: 50),
           ElevatedButton(
             onPressed: _addLibro,
-            child: const Text('Conferma', style:TextStyle(fontSize:20)),
+            child: const Text('Conferma', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),

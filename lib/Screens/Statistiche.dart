@@ -234,7 +234,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
             width: double.infinity,
             height: 300,
             child: LineChart(LineChartData(
-              backgroundColor: Colors.amber.shade100,
+              backgroundColor: Color.fromARGB(255, 248, 228, 215),
                 maxX: 7,
                 maxY: 20,
                 borderData: FlBorderData(show: true),
@@ -288,7 +288,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   enabled: false,
                   touchTooltipData: BarTouchTooltipData(
                     getTooltipColor: (group) => Colors.white,
-                    tooltipPadding: EdgeInsets.all(6),
+                    tooltipPadding: EdgeInsets.only(left:5,right:5),
                     tooltipMargin: 8,
                     getTooltipItem: (
                       BarChartGroupData group,
@@ -309,7 +309,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                 alignment: BarChartAlignment.spaceAround,
                 maxY: 12,
                 gridData: FlGridData(show: false),
-                backgroundColor: Colors.amber.shade100,
+                backgroundColor: Color.fromARGB(255, 248, 228, 215),
                 barGroups: _buildBarGroups(),
                 titlesData: FlTitlesData(
                   show: true,
@@ -333,13 +333,13 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                                     //overflow: TextOverflow.ellipsis,
                                     color: Colors.black,
                                     fontWeight: FontWeight.bold,
-                                    fontSize: 14,
+                                    fontSize: 16,
                                   ),
                                 ),
                             ),
                           );
                       },
-                      reservedSize: 100,
+                      reservedSize: 120,
                     ),
                   ),
                   leftTitles: const AxisTitles(
