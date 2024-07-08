@@ -19,15 +19,15 @@ void main() {
 }
 
 Future<void> requestNotificationPermissions() async {
-   final PermissionStatus status = await Permission.notification.request();
-   if (status.isGranted) {
-      // Notification permissions granted
-   } else if (status.isDenied) {
-      // Notification permissions denied
-   } else if (status.isPermanentlyDenied) {
-      // Notification permissions permanently denied, open app settings
-      //await openAppSettings();
-   }
+  final PermissionStatus status = await Permission.notification.request();
+  if (status.isGranted) {
+    // Notification permissions granted
+  } else if (status.isDenied) {
+    // Notification permissions denied
+  } else if (status.isPermanentlyDenied) {
+    // Notification permissions permanently denied, open app settings
+    //await openAppSettings();
+  }
 }
 
 class NavigationBarApp extends StatelessWidget {
@@ -58,34 +58,29 @@ class _NavigationExampleState extends State<NavigationExample> {
 
   @override
   Widget build(BuildContext context) {
-    return 
-    Scaffold(
+    return Scaffold(
       appBar: AppBar(
           backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 18, top: 5),
+            child: Center(
+              child: Image.asset('assets/iconVector.png', width: 30),
+            ),
+          ),
           title: Text(
-              currentPageIndex == 0 ? 'Book Manager' :
-              currentPageIndex == 1 ? 'Categorie' :
-              currentPageIndex == 2 ? 'Cerca' :
-              currentPageIndex == 3 ? 'Statistiche' : '',
+            currentPageIndex == 0
+                ? 'Book Manager'
+                : currentPageIndex == 1
+                    ? 'Categorie'
+                    : currentPageIndex == 2
+                        ? 'Cerca'
+                        : currentPageIndex == 3
+                            ? 'Statistiche'
+                            : '',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           centerTitle: true,
-          actions: [
-            GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const ImpostazioniUtente()),
-                );
-              },
-              child: Container(
-                margin: const EdgeInsets.only(right: 18),
-                child: const Icon(Icons.account_circle),
-              ),
-            )
-          ]),
+          ),
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (int index) {
           setState(() {
