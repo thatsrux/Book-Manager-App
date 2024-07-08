@@ -91,7 +91,14 @@ class _StatisticheState extends State<Statistiche> {
               Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
                 Container(
                   decoration: BoxDecoration(
-                      border: Border.all(color:Colors.redAccent),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        spreadRadius: 4,
+                        blurRadius: 10,
+                      ),
+                    ],
+
                     borderRadius: BorderRadius.all(Radius.circular(15)),
                     color: Color.fromARGB(255, 248, 228, 215),
                   ),
@@ -119,8 +126,14 @@ class _StatisticheState extends State<Statistiche> {
                 ),
                 Container(
                   decoration: BoxDecoration(
-                      border: Border.all(color:Colors.blueAccent),
-                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        spreadRadius: 4,
+                        blurRadius: 10,
+                      ),
+                    ],
+                    borderRadius: BorderRadius.all(Radius.circular(15)),
                     color: Color.fromARGB(255, 248, 228, 215),
                   ),
                   width: 200,
@@ -136,15 +149,17 @@ class _StatisticheState extends State<Statistiche> {
                             fontWeight: FontWeight.w600, fontSize: 25),
                       ),
                     ),
-                    Row(mainAxisAlignment: MainAxisAlignment.center,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
                           "${avgReadingTime!.split(' ')[0]}",
                           style: const TextStyle(
                               fontWeight: FontWeight.w600, fontSize: 70),
                         ),
+                        SizedBox(width: 6,),
                         Container(
-                          margin: EdgeInsets.only(top:30),
+                          margin: EdgeInsets.only(top: 30),
                           child: Text(
                             "${avgReadingTime!.split(' ')[1]}",
                             style: const TextStyle(
@@ -153,7 +168,6 @@ class _StatisticheState extends State<Statistiche> {
                         ),
                       ],
                     ),
-
                   ]),
                 ),
               ]),
