@@ -13,9 +13,9 @@ class Statistiche extends StatefulWidget {
 
 class _StatisticheState extends State<Statistiche> {
   final db = DatabaseHelper.instance;
-  var nLibriLetti;
+  int? nLibriLetti;
   final List<Duration> _totReadingTime = [];
-  var avgReadingTime;
+  String? avgReadingTime;
 
   @override
   void initState() {
@@ -64,7 +64,7 @@ class _StatisticheState extends State<Statistiche> {
           avgReadingTime = "${somma.toStringAsFixed(0)} minuti";
         }
       } else {
-        avgReadingTime = 0;
+        avgReadingTime = "0";
       }
     });
   }

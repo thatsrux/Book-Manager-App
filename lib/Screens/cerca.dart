@@ -9,7 +9,7 @@ class Cerca extends StatefulWidget {
   const Cerca({super.key});
 
   @override
-  _ListFilterState createState() => _ListFilterState();
+  State<Cerca> createState() => _ListFilterState();
 }
 
 class _ListFilterState extends State<Cerca> {
