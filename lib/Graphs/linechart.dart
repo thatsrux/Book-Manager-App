@@ -2,8 +2,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/Services/database_helper.dart';
 
-class LineChartSample4 extends StatefulWidget {
-  const LineChartSample4({
+class LineChartMonths extends StatefulWidget {
+  const LineChartMonths({
     Key? key,
     this.mainLineColor,
   }) : super(key: key);
@@ -11,10 +11,10 @@ class LineChartSample4 extends StatefulWidget {
   final Color? mainLineColor;
 
   @override
-  _LineChartSample4State createState() => _LineChartSample4State();
+  _LineChartMonthsState createState() => _LineChartMonthsState();
 }
 
-class _LineChartSample4State extends State<LineChartSample4> {
+class _LineChartMonthsState extends State<LineChartMonths> {
   List<FlSpot> _readBooksPerMonth = [];
 
   @override
