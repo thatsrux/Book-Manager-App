@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/Screens/impostazioniUtente.dart';
-import 'package:mobile/Screens/statistiche.dart';
+import 'package:mobile/Screens/_statistiche.dart';
 
-import 'package:mobile/Screens/home.dart';
-import 'package:mobile/Screens/categorie.dart';
-import 'package:mobile/Screens/cerca.dart';
+import 'package:mobile/Screens/_home.dart';
+import 'package:mobile/Screens/_categorie.dart';
+import 'package:mobile/Screens/_cerca.dart';
 import 'package:mobile/Services/notifications_service.dart';
 import 'package:permission_handler/permission_handler.dart';
 
