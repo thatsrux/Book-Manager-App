@@ -14,7 +14,7 @@ class Statistiche extends StatefulWidget {
 class _StatisticheState extends State<Statistiche> {
   final db = DatabaseHelper.instance;
   int? nLibriLetti;
-  final List<Duration> _totReadingTime = [];
+  
   String avgReadingTime = "0";
   String timeUnit = "";
 
@@ -26,6 +26,7 @@ class _StatisticheState extends State<Statistiche> {
   }
 
   Future<void> _fetchTotalBooksRead() async {
+    // Vengono recuperati tutti i libri letti al 100%
     final db = DatabaseHelper.instance;
     var res = await db.database.then((db) =>
         db.rawQuery('SELECT COUNT(*) FROM libri WHERE pagineLette = pagine'));
@@ -36,37 +37,42 @@ class _StatisticheState extends State<Statistiche> {
   }
 
   Future<void> _fetchAverageReadingTime() async {
+    // Calcolo del tempo medio di lettura, inteso come tempo impiegato mediamente per terminare un libro
     final db = DatabaseHelper.instance;
+    // Venogno recuperate le date di aggiunta e di ultima modifica di tutti i libri letti al 100%
     var res = await db.database.then((db) => db.query('libri',
         where: 'pagineLette = pagine',
         columns: ['dataAggiunta', 'ultimaModifica']));
 
     setState(() {
+      double media = 0.0;
       for (var row in res) {
+        // Vengono sommate le differenze tra data di aggiunta e data di ultima modifica
         final dataAggiunta = row['dataAggiunta'] as String;
         final dataFine = row['ultimaModifica'] as String;
         final totTime =
             DateTime.parse(dataFine).difference(DateTime.parse(dataAggiunta));
-        _totReadingTime.add(totTime);
+        media += totTime.inMinutes;
       }
 
-      double somma = 0.0;
-      for (var t in _totReadingTime) {
-        somma += t.inMinutes;
+      // Si calcola la media del tempo di lettura
+      if (nLibriLetti! > 0) {
+        media = media / nLibriLetti!;
       }
-      if (_totReadingTime.isNotEmpty) {
-        if (somma >= 60) {
-          if (somma >= 1440) {
-            avgReadingTime = (somma / 1440).toStringAsFixed(0);
-            timeUnit = "giorni";
-          } else {
-            avgReadingTime = (somma / 60).toStringAsFixed(0);
-              timeUnit = "ore";
-          }
+
+      if (media >= 60) {
+        // Se la media è maggiore di 60 minuti, si calcola in ore o giorni
+        if (media >= 1440) {
+          // Se la media è maggiore di 1440 minuti (1 giorno), si calcola in giorni
+          avgReadingTime = (media / 1440).toStringAsFixed(0);
+          timeUnit = "giorni";
         } else {
-          avgReadingTime = somma.toStringAsFixed(0);
-          timeUnit = "minuti";
+          avgReadingTime = (media / 60).toStringAsFixed(0);
+          timeUnit = "ore";
         }
+      } else {
+        avgReadingTime = media.toStringAsFixed(0);
+        timeUnit = "minuti";
       }
     });
   }
@@ -99,11 +105,10 @@ class _StatisticheState extends State<Statistiche> {
                         blurRadius: 10,
                       ),
                     ],
-
                     borderRadius: const BorderRadius.all(Radius.circular(15)),
                     color: const Color.fromARGB(255, 248, 228, 215),
                   ),
-                  width:200,
+                  width: 200,
                   height: 200,
                   child: Column(children: [
                     Container(
@@ -158,11 +163,13 @@ class _StatisticheState extends State<Statistiche> {
                           style: const TextStyle(
                               fontWeight: FontWeight.w600, fontSize: 70),
                         ),
-                        const SizedBox(width: 6,),
+                        const SizedBox(
+                          width: 6,
+                        ),
                         Container(
                           margin: const EdgeInsets.only(top: 30),
                           child: Text(
-                              timeUnit,
+                            timeUnit,
                             style: const TextStyle(
                                 fontWeight: FontWeight.w600, fontSize: 15),
                           ),
