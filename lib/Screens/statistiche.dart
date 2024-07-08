@@ -87,7 +87,7 @@ class _StatisticheState extends State<Statistiche> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                  padding: const EdgeInsets.only(left: 30, top: 30),
+                  padding: const EdgeInsets.only(left: 30, top: 30, right:30),
                   child: const Text(
                     "Dai un' occhiata a tutte le tue statistiche!",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
