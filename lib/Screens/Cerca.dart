@@ -237,9 +237,6 @@ class _ListFilterState extends State<Cerca> {
     final TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Ricerca'),
-      ),
       body: SingleChildScrollView(
         child: Center(
           child: Column(
