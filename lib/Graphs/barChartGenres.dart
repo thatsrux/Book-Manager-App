@@ -37,7 +37,7 @@ class _BarChartGenresState extends State<BarChartGenres> {
       for (var map in maps) {
         final categories = map['genere'].split(',');
         categories.forEach((category) {
-          if (!_categorie.contains(category.trim())) {
+          if (!_categorie.contains(category.trim()) && category != "") {
             _categorie.add(category.trim());
           }
         });
