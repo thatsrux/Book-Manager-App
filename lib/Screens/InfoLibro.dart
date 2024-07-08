@@ -74,18 +74,34 @@ class _InfoLibroState extends State<InfoLibro> {
         padding: EdgeInsets.only(left: 30, right: 30),
         children: [
           SizedBox(height: 15),
-          widget.libro.copertina == ""
-              ? Image.asset(
-                  'assets/noImage.png',
-                  width: 150,
-                  height: 190,
-                )
-              : Image.file(
-                  File(widget.libro.copertina!),
-                  width: 150,
-                  height: 190,
-                  fit: BoxFit.fill,
+          Align(
+            alignment: Alignment.center,
+            child:
+            Container(
+                decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.3),
+                      spreadRadius: 4,
+                      blurRadius: 4,
+                    ),
+                  ]
                 ),
+              child: widget.libro.copertina == ""
+                  ? Image.asset(
+                'assets/noImage.png',
+                width: 150,
+                height: 190,
+              )
+                  : Image.file(
+                File(widget.libro.copertina!),
+                width: 150,
+                height: 190,
+                fit: BoxFit.fill,
+              ),
+            ),
+          ),
+
           SizedBox(height: 30),
           Text(
             "Titolo: ${widget.libro.titolo}",
