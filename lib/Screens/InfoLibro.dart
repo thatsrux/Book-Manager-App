@@ -46,7 +46,7 @@ class _InfoLibroState extends State<InfoLibro> {
         ultimaModifica: pagineLette != widget.libro.pagineLette
             ? DateTime.now()
             : widget.libro.ultimaModifica,
-    dataAggiunta: widget.libro.dataAggiunta);
+        dataAggiunta: widget.libro.dataAggiunta);
 
     pagineLette != widget.libro.pagineLette
         ? {
@@ -90,26 +90,48 @@ class _InfoLibroState extends State<InfoLibro> {
             "Autore: ${widget.libro.autore}",
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
           ),
-          Text(
-            "Pagine: ${widget.libro.pagine}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-          ),
-          TextField(
-            controller: _pagineLetteController,
-            decoration: const InputDecoration(labelText: 'Pagine Lette'),
-            onChanged: (value) {
-              if (int.parse(value) > widget.libro.pagine) {
-                _pagineLetteController.text = widget.libro.pagine.toString();
-              }
-            },
-          ),
-          Text(
-            "Ultima Modifica: ${widget.libro.ultimaModifica}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-          ),
-          Text(
-            "dataAggiunta: ${widget.libro.dataAggiunta}",
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+          Row(
+            children: [
+              const Text(
+                "Pagine lette: ",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              ),
+              Flexible(
+                child: SizedBox(
+                  width: 54,
+                  height: 38,
+                  child: TextField(
+                    keyboardType: TextInputType.number,
+                    textAlign: TextAlign.center,
+                    decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.only(
+                        bottom: 1,
+                      ),
+                      filled: true,
+                      fillColor: Color.fromARGB(255, 248, 228, 215),
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide.none,
+                        borderRadius: BorderRadius.all(Radius.circular(10)),
+                      ),
+                    ),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 20),
+                    controller: _pagineLetteController,
+                    onChanged: (value) {
+                      if (int.parse(value) > widget.libro.pagine) {
+                        _pagineLetteController.text =
+                            widget.libro.pagine.toString();
+                      }
+                    },
+                  ),
+                ),
+              ),
+              Text(
+                "/${widget.libro.pagine}",
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+              ),
+            ],
           ),
           Text(
             widget.libro.genere != ""
