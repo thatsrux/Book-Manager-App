@@ -81,18 +81,6 @@ class _CategorieState extends State<Categorie> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
-          title: const Text('Categorie',
-              style: TextStyle(fontWeight: FontWeight.bold)),
-          centerTitle: true,
-          actions: [
-            Container(
-              margin: const EdgeInsets.only(right: 18),
-              child: const Icon(Icons.account_circle),
-            )
-          ]),
       body: ListView(
         children: <Widget>[
           Container(
@@ -140,6 +128,7 @@ class _CategorieState extends State<Categorie> {
                                   builder: (context) =>
                                       InfoLibro(libro: libro)),
                             ).then((_) {
+                              _fetchCategorie();
                               _fetchLibri();
                             });
                           },
@@ -204,7 +193,7 @@ class _CategorieState extends State<Categorie> {
             _fetchLibri();
           });
         },
-        tooltip: 'Aggiungi un nuovo libro',
+        tooltip: 'Nuova categoria',
         child: const Icon(Icons.add),
       ),
     );

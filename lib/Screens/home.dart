@@ -8,23 +8,14 @@ import 'package:mobile/Screens/infoLibro.dart';
 import '../DataModel/libro.dart';
 import '../Services/database_helper.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const ScaffoldHome();
-  }
+  State<Home> createState() => HomeState();
 }
 
-class ScaffoldHome extends StatefulWidget {
-  const ScaffoldHome({super.key});
-
-  @override
-  State<ScaffoldHome> createState() => _ScaffoldHomeState();
-}
-
-class _ScaffoldHomeState extends State<ScaffoldHome> {
+class HomeState extends State<Home> {
   List<Libro> _libri = [];
 
   @override
@@ -71,29 +62,6 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
-          title: const Text(
-            'Book Manager',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-          actions: [
-            GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const ImpostazioniUtente()),
-                );
-              },
-              child: Container(
-                margin: const EdgeInsets.only(right: 18),
-                child: const Icon(Icons.account_circle),
-              ),
-            )
-          ]),
       body: ListView(children: [
         Container(
             padding: const EdgeInsets.only(left: 20, top: 20),
@@ -158,7 +126,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
                             fit: BoxFit.fill,
                           ),
                   ),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                   Text(libro.titolo,
                       style: const TextStyle(
                           fontWeight: FontWeight.bold,
@@ -182,7 +150,7 @@ class _ScaffoldHomeState extends State<ScaffoldHome> {
             _fetchLibri();
           });
         },
-        tooltip: 'Aggiungi un nuovo libro',
+        tooltip: 'Nuovo libro',
         child: const Icon(Icons.add),
       ),
     );

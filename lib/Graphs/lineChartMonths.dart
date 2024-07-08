@@ -2,8 +2,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/Services/database_helper.dart';
 
-class LineChartSample4 extends StatefulWidget {
-  const LineChartSample4({
+class LineChartMonths extends StatefulWidget {
+  const LineChartMonths({
     Key? key,
     this.mainLineColor,
   }) : super(key: key);
@@ -11,10 +11,10 @@ class LineChartSample4 extends StatefulWidget {
   final Color? mainLineColor;
 
   @override
-  _LineChartSample4State createState() => _LineChartSample4State();
+  _LineChartMonthsState createState() => _LineChartMonthsState();
 }
 
-class _LineChartSample4State extends State<LineChartSample4> {
+class _LineChartMonthsState extends State<LineChartMonths> {
   List<FlSpot> _readBooksPerMonth = [];
 
   @override
@@ -25,23 +25,23 @@ class _LineChartSample4State extends State<LineChartSample4> {
 
   Future<void> _fetchReadBooksPerMonth() async {
     final db = DatabaseHelper.instance;
-    var res = await db.database.then((db) =>
-      db.rawQuery('SELECT strftime("%m", ultimaModifica) as month, COUNT(*) as count FROM libri WHERE pagineLette = pagine AND strftime("%Y", ultimaModifica) = strftime("%Y", "now") GROUP BY month'));
+    var res = await db.database.then((db) => db.rawQuery(
+        'SELECT strftime("%m", ultimaModifica) as month, COUNT(*) as count FROM libri WHERE pagineLette = pagine AND strftime("%Y", ultimaModifica) = strftime("%Y", "now") GROUP BY month'));
 
     setState(() {
       _readBooksPerMonth = [];
       // Add missing months from January to the current month with 0 count
       final currentMonth = DateTime.now().month;
       for (int i = 0; i < currentMonth; i++) {
-      if (!res.any((row) => int.parse(row['month'] as String) - 1 == i)) {
-        _readBooksPerMonth.add(FlSpot(i.toDouble(), 0));
-      }
+        if (!res.any((row) => int.parse(row['month'] as String) - 1 == i)) {
+          _readBooksPerMonth.add(FlSpot(i.toDouble(), 0));
+        }
       }
       // Add months with non-zero count
       _readBooksPerMonth.addAll(res.map((row) {
-      final count = row['count'] as int;
-      final month = int.parse(row['month'] as String) - 1;
-      return FlSpot(month.toDouble(), count.toDouble());
+        final count = row['count'] as int;
+        final month = int.parse(row['month'] as String) - 1;
+        return FlSpot(month.toDouble(), count.toDouble());
       }).toList());
     });
   }
@@ -155,12 +155,17 @@ class _LineChartSample4State extends State<LineChartSample4> {
                 sideTitles: SideTitles(showTitles: false),
               ),
               bottomTitles: AxisTitles(
-                axisNameWidget: Text(
-                  DateTime.now().year.toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: widget.mainLineColor ?? Colors.black,
-                    fontWeight: FontWeight.bold,
+                axisNameWidget: Padding(
+                  padding: const EdgeInsets.only(
+                    left: 30,
+                  ),
+                  child: Text(
+                    DateTime.now().year.toString(),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
                 sideTitles: SideTitles(
