@@ -22,6 +22,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
   }
 
   Future<void> _fetchLibri() async {
+    // vendono recuperati tutti i libri presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
@@ -57,6 +58,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
 
     final db = DatabaseHelper.instance;
     try {
+    // la nuova categoria viene aggiunta ai libri selezionati
       final selectedLibri = _libri.where((libro) => libro.isChecked).toList();
       if (selectedLibri.isNotEmpty) {
         for (final libro in selectedLibri) {
@@ -72,6 +74,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
         }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          // viene mostrato un messaggio di errore se non viene selezionato alcun libro
             content: Text(
           'Devi scegliere almeno un libro da aggiungere nella nuova categoria.',
           style: TextStyle(fontSize: 20),
@@ -80,6 +83,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
+        // viene mostrato un messaggio di successo se la categoria viene aggiunta correttamente
         const SnackBar(
           content: Text(
             'Categoria aggiunta con successo',
@@ -88,9 +92,11 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
         ),
       );
       if (!mounted) return;
+      // la schermata viene chiusa
       Navigator.of(context).pop();
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          // viene mostrato un messaggio di errore se la categoria non viene aggiunta correttamente
           content: Text(
         'Errore nel salvataggio della categoria',
         style: TextStyle(fontSize: 20),
@@ -117,8 +123,9 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
           ),
           Expanded(
             child: ListView.builder(
+              // vengono mostrati tutti i libri presenti nel database
               shrinkWrap: true,
-              primary: false,
+              primary: false, 
               padding: const EdgeInsets.all(10),
               itemCount: _libri.length,
               itemBuilder: (context, index) {
@@ -128,6 +135,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
                   value: _libri[index].isChecked,
                   onChanged: (bool? value) {
                     setState(() {
+                      // viene aggiornato lo stato del libro selezionato, in modo da poterlo aggiungere alla nuova categoria
                       _libri[index].isChecked = value!;
                     });
                   },

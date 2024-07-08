@@ -25,13 +25,15 @@ class _CategorieState extends State<Categorie> {
   }
 
   Future<void> _fetchCategorie() async {
+    // vendono recuperate tutte le categorie presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', columns: ['genere']));
 
     setState(() {
-      _categorie.clear(); // Clear the list before fetching the categories again
+      _categorie.clear(); // Prima di aggiungere le categorie, la lista viene svuotata, così da eliminare refusi
       for (var map in maps) {
+        // le categorie vengono splittate in base alla virgola e aggiunte alla lista
         final categories = map['genere'].split(',');
         categories.forEach((category) {
           final trimmedCategory = category.trim();
@@ -45,6 +47,7 @@ class _CategorieState extends State<Categorie> {
   }
 
   Future<void> _fetchLibri() async {
+    // vendono recuperati tutti i libri presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
@@ -90,6 +93,7 @@ class _CategorieState extends State<Categorie> {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
               )),
           ListView.builder(
+            // vengono create le liste di tutte le categorie presenti
             padding: const EdgeInsets.only(bottom: 30),
             shrinkWrap: true,
             primary: false,
@@ -103,6 +107,7 @@ class _CategorieState extends State<Categorie> {
                     endIndent: 20,
                   ),
                   Text(
+                    // viene mostrato il nome della categoria e il numero di libri presenti in essa
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
                     style: const TextStyle(
                         fontWeight: FontWeight.w500, fontSize: 25),
@@ -110,6 +115,7 @@ class _CategorieState extends State<Categorie> {
                   SizedBox(
                     height: 280,
                     child: ListView.builder(
+                      // per ogni categoria, vengono mostrati i libri presenti
                       scrollDirection: Axis.horizontal,
                       itemCount: _libri
                           .where((libro) =>
@@ -121,6 +127,7 @@ class _CategorieState extends State<Categorie> {
                                 libro.genere!.contains(_categorie[index]))
                             .elementAt(indexLibro);
                         return GestureDetector(
+                          // anche da questa schermata è possibile accedere alle informazioni di un libro
                           onTap: () {
                             Navigator.push(
                               context,
@@ -128,6 +135,7 @@ class _CategorieState extends State<Categorie> {
                                   builder: (context) =>
                                       InfoLibro(libro: libro)),
                             ).then((_) {
+                              // quando si torna indietro dalla pagina di dettaglio del libro, si aggiornano i libri, così da mostrare i cambiamenti in tempo reale
                               _fetchCategorie();
                               _fetchLibri();
                             });
@@ -148,11 +156,13 @@ class _CategorieState extends State<Categorie> {
                                   ]),
                                   child: libro.copertina == ""
                                       ? Image.asset(
+                                        // se il libro non ha una copertina, viene mostrata un'immagine di default
                                           'assets/noImage.png',
                                           width: 150,
                                           height: 190,
                                         )
                                       : Image.file(
+                                        // altrimenti viene mostrata la copertina del libro
                                           File(libro.copertina!),
                                           width: 150,
                                           height: 190,
@@ -185,10 +195,12 @@ class _CategorieState extends State<Categorie> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+          // se si clicca sul pulsante, si apre la pagina di aggiunta di una nuova categoria
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const AggiuntaCategorie()),
           ).then((_) {
+            // quando si torna indietro dalla pagina di aggiunta di una nuova categoria, si aggiornano le categorie e i libri, così da mostrare i cambiamenti in tempo reale
             _fetchCategorie();
             _fetchLibri();
           });
