@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/statistiche.dart';
 
 import 'package:mobile/Screens/home.dart';
@@ -57,8 +58,34 @@ class _NavigationExampleState extends State<NavigationExample> {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    return Scaffold(
+    return 
+    Scaffold(
+      appBar: AppBar(
+          backgroundColor: Colors.white,
+          leading: const Icon(Icons.book),
+          title: Text(
+              currentPageIndex == 0 ? 'Book Manager' :
+              currentPageIndex == 1 ? 'Categorie' :
+              currentPageIndex == 2 ? 'Cerca' :
+              currentPageIndex == 3 ? 'Statistiche' : '',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          centerTitle: true,
+          actions: [
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ImpostazioniUtente()),
+                );
+              },
+              child: Container(
+                margin: const EdgeInsets.only(right: 18),
+                child: const Icon(Icons.account_circle),
+              ),
+            )
+          ]),
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (int index) {
           setState(() {

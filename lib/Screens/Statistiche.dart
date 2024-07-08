@@ -72,18 +72,6 @@ class _StatisticheState extends State<Statistiche> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
-          title: const Text('Statistiche',
-              style: TextStyle(fontWeight: FontWeight.bold)),
-          centerTitle: true,
-          actions: [
-            Container(
-              margin: const EdgeInsets.only(right: 18),
-              child: const Icon(Icons.account_circle),
-            )
-          ]),
       body: ListView(
         children: <Widget>[
             Column(

@@ -62,29 +62,6 @@ class HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: const Icon(Icons.book),
-          title: const Text(
-            'Book Manager',
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-          actions: [
-            GestureDetector(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const ImpostazioniUtente()),
-                );
-              },
-              child: Container(
-                margin: const EdgeInsets.only(right: 18),
-                child: const Icon(Icons.account_circle),
-              ),
-            )
-          ]),
       body: ListView(children: [
         Container(
             padding: const EdgeInsets.only(left: 20, top: 20),
