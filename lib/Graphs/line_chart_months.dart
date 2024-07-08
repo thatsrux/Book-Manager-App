@@ -180,12 +180,12 @@ class _LineChartMonthsState extends State<LineChartMonths> {
                 ),
               ),
               leftTitles: AxisTitles(
-                axisNameSize: 20,
+                axisNameSize: 30,
                 axisNameWidget: const Text(
                   'Libri letti',
                   style: TextStyle(
                     color: Colors.black,
-                    fontSize: 15
+                    fontSize: 24
                   ),
                 ),
                 sideTitles: SideTitles(
@@ -204,10 +204,11 @@ class _LineChartMonthsState extends State<LineChartMonths> {
             ),
             gridData: FlGridData(
               show: true,
+              drawHorizontalLine: true,
               drawVerticalLine: false,
               horizontalInterval: 1,
               checkToShowHorizontalLine: (double value) {
-                return value == 1 || value == 6 || value == 4 || value == 5;
+                return value == 1 || value == 2 || value == 3 || value == 4;
               },
             ),
           ),

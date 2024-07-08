@@ -139,7 +139,7 @@ class _BarChartGenresState extends State<BarChartGenres> {
           ),
           alignment: BarChartAlignment.spaceAround,
           maxY: 15,
-          gridData: const FlGridData(show: false),
+          gridData: const FlGridData(show: true,drawVerticalLine:false,drawHorizontalLine: true,horizontalInterval: 2),
           backgroundColor: const Color.fromARGB(255, 248, 228, 215),
           barGroups: _buildBarGroups(),
           titlesData: FlTitlesData(

@@ -176,20 +176,21 @@ class _StatisticheState extends State<Statistiche> {
           ),
           Container(
               padding: const EdgeInsets.only(left: 0, top: 50),
-              child: const Column(
+              child:  Column(
                 children: [
                   Text(
                     "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   ),
-                  LineChartMonths(mainLineColor: Colors.red),
+                  Container(height:400,
+                      child: LineChartMonths(mainLineColor: Colors.red)),
                 ],
               )),
           Container(
             padding: const EdgeInsets.all(10),
             width: double.infinity,
-            height: 300,
-            child: const Column(
+            height: 500,
+            child: Column(
               children: [
                 Text(
                   "Libri per categoria:",
