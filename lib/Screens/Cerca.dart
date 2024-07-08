@@ -270,7 +270,7 @@ class _ListFilterState extends State<Cerca> {
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
                           Container(
-                            margin: EdgeInsets.only(left: 10, right: 10),
+                            margin: const EdgeInsets.only(left: 10, right: 10),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -312,7 +312,7 @@ class _ListFilterState extends State<Cerca> {
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
                           Container(
-                            margin: EdgeInsets.only(left: 10, right: 10),
+                            margin: const EdgeInsets.only(left: 10, right: 10),
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
