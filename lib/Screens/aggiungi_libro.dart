@@ -30,7 +30,7 @@ class _AggiuntaState extends State<Aggiunta> {
   void initState() {
     super.initState();
 
-    // se il libro da modificare è passato come parametro inizializza i campi di testo con i valori del libro.
+    // Se il libro da modificare è passato come parametro inizializza i campi di testo con i valori del libro.
     widget.libroToEdit != null
         ? {
             _selectedImage = widget.libroToEdit!.copertina.toString() != ""
@@ -65,7 +65,7 @@ class _AggiuntaState extends State<Aggiunta> {
   }
 
   Future<void> _addLibro() async {
-    // se il libro da modificare è passato come parametro, allora rimanda alla funzione per aggiornare il libro.
+    // Se il libro da modificare è passato come parametro, allora rimanda alla funzione per aggiornare il libro.
     if (widget.libroToEdit != null) {
       _updateLibro();
       Navigator.pop(context);
@@ -98,7 +98,7 @@ class _AggiuntaState extends State<Aggiunta> {
   }
 
   Future<void> _updateLibro() async {
-    // se il libro da modificare è passato come parametro, allora aggiorna il libro.
+    // Se il libro da modificare è passato come parametro, allora aggiorna il libro.
     final id = widget.libroToEdit!.id;
     final titolo = _titoloController.text;
     final autore = _autoreController.text;
@@ -118,14 +118,16 @@ class _AggiuntaState extends State<Aggiunta> {
         genere: genere,
         paroleChiave: paroleChiave,
         ultimaModifica: pagineLette != widget.libroToEdit!.pagineLette
+            // Se lo stato di lettura viene aggiornato, viene aggiornata anche la data di ultima modifica
             ? DateTime.now()
             : widget.libroToEdit!.ultimaModifica,
         dataAggiunta: widget.libroToEdit!.dataAggiunta);
 
-    NotificationService().cancelAll();
-
-    pagineLette != widget.libroToEdit!.pagineLette && pagineLette != widget.libroToEdit!.pagine
+    pagineLette != widget.libroToEdit!.pagineLette &&
+            pagineLette != widget.libroToEdit!.pagine
+        // Se lo stato di lettura viene aggiornato, viene programmata una notifica
         ? {
+            // Cancella tutte le notifiche attive e ne programma una nuova tra una settimana
             NotificationService().cancelAll(),
             NotificationService().scheduleNotification(
                 title: 'Ricorda di leggere ${widget.libroToEdit!.titolo}!',
@@ -170,16 +172,14 @@ class _AggiuntaState extends State<Aggiunta> {
                       fit: BoxFit.fill,
                     ))),
           if (_selectedImage != null)
-            Column(
-              children:[
-                const SizedBox(height: 15),
-                ElevatedButton(
-                  onPressed: () => _deleteImage(),
-                  child: const Text('Elimina Immagine', style:TextStyle(fontSize:20)),
-                ),
-              ]
-            ),
-
+            Column(children: [
+              const SizedBox(height: 15),
+              ElevatedButton(
+                onPressed: () => _deleteImage(),
+                child: const Text('Elimina Immagine',
+                    style: TextStyle(fontSize: 20)),
+              ),
+            ]),
           const SizedBox(height: 15),
           TextField(
             style: const TextStyle(fontSize: 15),
@@ -207,6 +207,7 @@ class _AggiuntaState extends State<Aggiunta> {
                 labelText: 'Pagine lette', labelStyle: TextStyle(fontSize: 20)),
             keyboardType: TextInputType.number,
             onChanged: (value) {
+              // Se il numero di pagine lette è maggiore del numero di pagine totali, viene aggiornato il numero di pagine lette con il numero di pagine totali
               if (int.parse(value) > int.parse(_pagineController.text)) {
                 _pagineLetteController.text = _pagineController.text;
               }

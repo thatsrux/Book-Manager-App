@@ -59,27 +59,28 @@ class _NavigationExampleState extends State<NavigationExample> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          backgroundColor: Colors.white,
-          leading: Padding(
-            padding: const EdgeInsets.only(left: 18, top: 5),
-            child: Center(
-              child: Image.asset('assets/iconVector.png', width: 30),
-            ),
+        backgroundColor: Colors.white,
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 18, top: 5),
+          child: Center(
+            child: Image.asset('assets/iconVector.png', width: 30),
           ),
-          title: Text(
-            currentPageIndex == 0
-                ? 'Book Manager'
-                : currentPageIndex == 1
-                    ? 'Categorie'
-                    : currentPageIndex == 2
-                        ? 'Cerca'
-                        : currentPageIndex == 3
-                            ? 'Statistiche'
-                            : '',
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          centerTitle: true,
-          ),
+        ),
+        title: Text(
+          // Siccome l'AppBar è in comune tra le schermate, il titolo cambia in base all'index della pagina corrente
+          currentPageIndex == 0
+              ? 'Book Manager'
+              : currentPageIndex == 1
+                  ? 'Categorie'
+                  : currentPageIndex == 2
+                      ? 'Cerca'
+                      : currentPageIndex == 3
+                          ? 'Statistiche'
+                          : '',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+      ),
       bottomNavigationBar: NavigationBar(
         onDestinationSelected: (int index) {
           setState(() {
