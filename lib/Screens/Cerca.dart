@@ -155,8 +155,6 @@ class _ListFilterState extends State<Cerca> {
     int i;
     int meta = _autori.length ~/ 2;
     int max = _autori.length;
-    print(meta);
-    print(_autori.length);
     if (parte == 1) {
       i = 0;
       max = meta;
@@ -186,8 +184,6 @@ class _ListFilterState extends State<Cerca> {
     int i;
     int meta = _categorie.length ~/ 2;
     int max = _categorie.length;
-    print(meta);
-    print(_categorie.length);
     if (parte == 1) {
       i = 0;
       max = meta;
