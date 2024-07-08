@@ -123,7 +123,7 @@ class _AggiuntaState extends State<Aggiunta> {
 
     NotificationService().cancelAll();
 
-    pagineLette != widget.libroToEdit!.pagineLette
+    pagineLette != widget.libroToEdit!.pagineLette && pagineLette != widget.libroToEdit!.pagine
         ? {
             NotificationService().cancelAll(),
             NotificationService().scheduleNotification(
