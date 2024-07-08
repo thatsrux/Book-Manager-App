@@ -178,7 +178,7 @@ class _AggiuntaState extends State<Aggiunta> {
               ]
             ),
 
-          SizedBox(height: 10),
+          SizedBox(height: 15),
           TextField(
             style:TextStyle(fontSize:15),
             controller: _titoloController,
