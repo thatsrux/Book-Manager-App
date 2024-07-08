@@ -181,12 +181,13 @@ class _LineChartMonthsState extends State<LineChartMonths> {
                   'Libri letti',
                   style: TextStyle(
                     color: Colors.black,
+                    fontSize: 15
                   ),
                 ),
                 sideTitles: SideTitles(
                   showTitles: true,
                   interval: 1,
-                  reservedSize: 20,
+                  reservedSize: 15,
                   getTitlesWidget: leftTitleWidgets,
                 ),
               ),

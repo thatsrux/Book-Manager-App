@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/Graphs/barChartGenres.dart';
 import 'package:mobile/Graphs/lineChartMonths.dart';
@@ -74,48 +75,117 @@ class _StatisticheState extends State<Statistiche> {
     return Scaffold(
       body: ListView(
         children: <Widget>[
-            Column(
+          Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 30),
                   child: const Text(
-                    "Qui puoi dare un'occhiata a tutte le tue statistiche!",
+                    "Dai un' occhiata a tutte le tue statistiche!",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
                   )),
-              Container(
-                  padding: const EdgeInsets.only(left: 10, top: 50),
-                  child: Text(
-                    "Total books read: $nLibriLetti",
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                  )),
-              Container(
-                  padding: const EdgeInsets.only(left: 10, top: 50),
-                  child: Text(
-                    "Tempo di lettura medio: $avgReadingTime",
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                  )),
-              Container(
-                  padding: const EdgeInsets.only(left: 30, top: 50),
-                  child: const Text(
+              SizedBox(
+                height: 40,
+              ),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
+                Container(
+                  decoration: BoxDecoration(
+                      border: Border.all(color:Colors.redAccent),
+                    borderRadius: BorderRadius.all(Radius.circular(15)),
+                    color: Color.fromARGB(255, 248, 228, 215),
+                  ),
+                  width: 200,
+                  height: 200,
+                  child: Column(children: [
+                    Container(
+                      alignment: Alignment.center,
+                      margin: EdgeInsets.only(top: 40),
+                      child: Text(
+                        "Totale libri letti",
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 25),
+                      ),
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(top: 20),
+                      child: Text(
+                        "$nLibriLetti",
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 70),
+                      ),
+                    ),
+                  ]),
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                      border: Border.all(color:Colors.blueAccent),
+                      borderRadius: BorderRadius.all(Radius.circular(15)),
+                    color: Color.fromARGB(255, 248, 228, 215),
+                  ),
+                  width: 200,
+                  height: 200,
+                  child: Column(children: [
+                    Container(
+                      alignment: Alignment.center,
+                      margin: EdgeInsets.only(top: 25),
+                      child: Text(
+                        textAlign: TextAlign.center,
+                        "Tempo di lettura medio",
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 25),
+                      ),
+                    ),
+                    Row(mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "${avgReadingTime.split(' ')[0]}",
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w600, fontSize: 70),
+                        ),
+                        Container(
+                          margin: EdgeInsets.only(top:30),
+                          child: Text(
+                            "${avgReadingTime.split(' ')[1]}",
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w600, fontSize: 15),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                  ]),
+                ),
+              ]),
+            ],
+          ),
+          Container(
+              padding: const EdgeInsets.only(left: 0, top: 50),
+              child: Column(
+                children: [
+                  Text(
                     "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                  )),
-            ],
-      ),
-              const LineChartMonths(mainLineColor: Colors.red),
-          const Padding(
-              padding: EdgeInsets.only(left: 70, top: 50),
-              child: Text(
-                "Libri letti per ogni categoria",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                  ),
+                  const LineChartMonths(mainLineColor: Colors.red),
+                ],
               )),
           Container(
             padding: const EdgeInsets.all(10),
             width: double.infinity,
             height: 300,
-            child: const BarChartGenres(),
+            child: Column(
+              children: [
+                Text(
+                  "Libri per categoria:",
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                const BarChartGenres(),
+              ],
+            ),
           ),
         ],
       ),
