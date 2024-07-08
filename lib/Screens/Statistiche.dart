@@ -48,24 +48,24 @@ class _StatisticheState extends State<Statistiche> {
             DateTime.parse(dataFine).difference(DateTime.parse(dataAggiunta));
         _totReadingTime.add(totTime);
       }
-      print(_totReadingTime);
 
       var somma = 0.0;
       for (var t in _totReadingTime) {
         somma += t.inMinutes;
       }
-      if (_totReadingTime.length != 0) {
+      if (_totReadingTime.isNotEmpty) {
         if (somma >= 60) {
           if (somma >= 1440) {
-            avgReadingTime = (somma / 1440).toStringAsFixed(0) + " giorni";
+            avgReadingTime = "${(somma / 1440).toStringAsFixed(0)} giorni";
           } else {
-            avgReadingTime = (somma / 60).toStringAsFixed(0) + " ore";
+            avgReadingTime = "${(somma / 60).toStringAsFixed(0)} ore";
           }
         } else {
-          avgReadingTime = somma.toStringAsFixed(0) + " minuti";
+          avgReadingTime = "${somma.toStringAsFixed(0)} minuti";
         }
-      } else
+      } else {
         avgReadingTime = 0;
+      }
     });
   }
 
@@ -86,14 +86,13 @@ class _StatisticheState extends State<Statistiche> {
           ]),
       body: ListView(
         children: <Widget>[
-          Container(
-              child: Column(
+            Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 30),
-                  child: Text(
+                  child: const Text(
                     "Qui puoi dare un'occhiata a tutte le tue statistiche!",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
                   )),
@@ -101,24 +100,24 @@ class _StatisticheState extends State<Statistiche> {
                   padding: const EdgeInsets.only(left: 10, top: 50),
                   child: Text(
                     "Total books read: $nLibriLetti",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 10, top: 50),
                   child: Text(
                     "Tempo di lettura medio: $avgReadingTime",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 50),
-                  child: Text(
+                  child: const Text(
                     "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
             ],
-          )),
-          LineChartMonths(),
-          Padding(
+      ),
+              const LineChartMonths(),
+          const Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
               child: Text(
                 "Libri letti per ogni categoria",
@@ -128,7 +127,7 @@ class _StatisticheState extends State<Statistiche> {
             padding: const EdgeInsets.all(10),
             width: double.infinity,
             height: 300,
-            child: BarChartGenres(),
+            child: const BarChartGenres(),
           ),
         ],
       ),
