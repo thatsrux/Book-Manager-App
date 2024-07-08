@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:mobile/Screens/Aggiunta.dart';
-import 'package:mobile/Screens/impostazioniUtente.dart';
 import 'package:mobile/Screens/infoLibro.dart';
 
 import '../DataModel/libro.dart';

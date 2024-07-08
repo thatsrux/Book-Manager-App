@@ -7,9 +7,9 @@ import 'package:mobile/Services/database_helper.dart';
 
 class BarChartGenres extends StatefulWidget {
   const BarChartGenres({
-    Key? key,
+    super.key,
     this.mainLineColor,
-  }) : super(key: key);
+  });
 
   final Color? mainLineColor;
 
@@ -138,8 +138,8 @@ class _BarChartGenresState extends State<BarChartGenres> {
         ),
         alignment: BarChartAlignment.spaceAround,
         maxY: 12,
-        gridData: FlGridData(show: false),
-        backgroundColor: Color.fromARGB(255, 248, 228, 215),
+        gridData: const FlGridData(show: false),
+        backgroundColor: const Color.fromARGB(255, 248, 228, 215),
         barGroups: _buildBarGroups(),
         titlesData: FlTitlesData(
           show: true,

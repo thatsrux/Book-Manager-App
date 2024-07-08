@@ -4,9 +4,9 @@ import 'package:mobile/Services/database_helper.dart';
 
 class LineChartMonths extends StatefulWidget {
   const LineChartMonths({
-    Key? key,
+    super.key,
     this.mainLineColor,
-  }) : super(key: key);
+  });
 
   final Color? mainLineColor;
 

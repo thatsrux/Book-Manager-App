@@ -111,15 +111,15 @@ class _NavigationExampleState extends State<NavigationExample> {
       ),
       body: <Widget>[
         /// Home page
-        Home(),
+        const Home(),
 
         /// Categorie page
-        Categorie(),
+        const Categorie(),
 
         /// Cerca page
-        Cerca(),
+        const Cerca(),
         // Statistiche page
-        Statistiche(),
+        const Statistiche(),
       ][currentPageIndex],
     );
   }

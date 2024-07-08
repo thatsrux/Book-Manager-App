@@ -84,20 +84,20 @@ class _CategorieState extends State<Categorie> {
       body: ListView(
         children: <Widget>[
           Container(
-              padding: EdgeInsets.all(20),
+              padding: const EdgeInsets.all(20),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
               )),
           ListView.builder(
-            padding: EdgeInsets.only(bottom: 30),
+            padding: const EdgeInsets.only(bottom: 30),
             shrinkWrap: true,
             primary: false,
             itemCount: _categorie.length,
             itemBuilder: (BuildContext context, int index) {
               return Column(
                 children: [
-                  Divider(
+                  const Divider(
                     color: Color.fromARGB(200, 222, 184, 135),
                     indent: 20,
                     endIndent: 20,
@@ -107,7 +107,7 @@ class _CategorieState extends State<Categorie> {
                     style: const TextStyle(
                         fontWeight: FontWeight.w500, fontSize: 25),
                   ),
-                  Container(
+                  SizedBox(
                     height: 280,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
@@ -133,11 +133,11 @@ class _CategorieState extends State<Categorie> {
                             });
                           },
                           child: Container(
-                            margin: EdgeInsets.only(left: 15, right: 15),
+                            margin: const EdgeInsets.only(left: 15, right: 15),
                             width: 150,
                             child: Column(
                               children: [
-                                SizedBox(height: 10),
+                                const SizedBox(height: 10),
                                 Container(
                                   decoration: BoxDecoration(boxShadow: [
                                     BoxShadow(
@@ -159,7 +159,7 @@ class _CategorieState extends State<Categorie> {
                                           fit: BoxFit.fill,
                                         ),
                                 ),
-                                SizedBox(height: 5),
+                                const SizedBox(height: 5),
                                 Text(libro.titolo,
                                     softWrap: true,
                                     style: const TextStyle(
