@@ -108,24 +108,25 @@ class _StatisticheState extends State<Statistiche> {
                     borderRadius: const BorderRadius.all(Radius.circular(15)),
                     color: const Color.fromARGB(255, 248, 228, 215),
                   ),
-                  width: 200,
-                  height: 200,
+                  width: 180,
+                  height: 180,
                   child: Column(children: [
                     Container(
                       alignment: Alignment.center,
-                      margin: const EdgeInsets.only(top: 40),
+                      margin: const EdgeInsets.only( left:30,right:30,top:30),
                       child: const Text(
+                        textAlign: TextAlign.center,
                         "Totale libri letti",
                         style: TextStyle(
                             fontWeight: FontWeight.w600, fontSize: 25),
                       ),
                     ),
                     Container(
-                      margin: const EdgeInsets.only(top: 20),
+                      margin: const EdgeInsets.only(top: 1),
                       child: Text(
                         "$nLibriLetti",
                         style: const TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 70),
+                            fontWeight: FontWeight.w600, fontSize: 40),
                       ),
                     ),
                   ]),
@@ -142,12 +143,12 @@ class _StatisticheState extends State<Statistiche> {
                     borderRadius: const BorderRadius.all(Radius.circular(15)),
                     color: const Color.fromARGB(255, 248, 228, 215),
                   ),
-                  width: 200,
-                  height: 200,
+                  width: 180,
+                  height: 180,
                   child: Column(children: [
                     Container(
                       alignment: Alignment.center,
-                      margin: const EdgeInsets.only(top: 25),
+                      margin: const EdgeInsets.only( left:10,right:10,top:30),
                       child: const Text(
                         textAlign: TextAlign.center,
                         "Tempo di lettura medio",
@@ -161,13 +162,13 @@ class _StatisticheState extends State<Statistiche> {
                         Text(
                           avgReadingTime,
                           style: const TextStyle(
-                              fontWeight: FontWeight.w600, fontSize: 70),
+                              fontWeight: FontWeight.w600, fontSize: 40),
                         ),
                         const SizedBox(
                           width: 6,
                         ),
                         Container(
-                          margin: const EdgeInsets.only(top: 30),
+                          margin: const EdgeInsets.only(top: 16),
                           child: Text(
                             timeUnit,
                             style: const TextStyle(
@@ -183,13 +184,13 @@ class _StatisticheState extends State<Statistiche> {
           ),
           Container(
               padding: const EdgeInsets.only(left: 0, top: 50),
-              child:  Column(
+              child:  const Column(
                 children: [
-                  Text(
+                   Text(
                     "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   ),
-                  Container(height:400,
+                  SizedBox(height:400,
                       child: LineChartMonths(mainLineColor: Colors.red)),
                 ],
               )),
@@ -197,7 +198,7 @@ class _StatisticheState extends State<Statistiche> {
             padding: const EdgeInsets.all(10),
             width: double.infinity,
             height: 500,
-            child: Column(
+            child: const Column(
               children: [
                 Text(
                   "Libri per categoria:",
