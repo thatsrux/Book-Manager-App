@@ -20,17 +20,19 @@ class _ListFilterState extends State<Cerca> {
   final ButtonStyle style =
       ElevatedButton.styleFrom(textStyle: const TextStyle(fontSize: 20));
   String filterParolaChiave = "";
-  List<Libro> filteredProducts = [];
+  List<Libro> filteredBooks = [];
   List<String> authorfilters = [];
   List<String> generefilters = [];
 
   Future<void> _fetchAutori() async {
+    // Vengono recuperati tutti gli autori presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', columns: ['autore']));
 
     setState(() {
-      _autori.clear(); // Clear the list before fetching the categories again
+      _autori
+          .clear(); // Prima di aggiungere gli autori, la lista viene svuotata, così da eliminare refusi
       for (var map in maps) {
         final autori = map['autore'].split(',');
         autori.forEach((category) {
@@ -45,12 +47,14 @@ class _ListFilterState extends State<Cerca> {
   }
 
   Future<void> _fetchCategorie() async {
+    // Vengono recuperate tutte le categorie presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', columns: ['genere']));
 
     setState(() {
-      _categorie.clear(); // Clear the list before fetching the categories again
+      _categorie
+          .clear(); // Prima di aggiungere le categorie, la lista viene svuotata, così da eliminare refusi
       for (var map in maps) {
         final categories = map['genere'].split(',');
         categories.forEach((category) {
@@ -65,6 +69,7 @@ class _ListFilterState extends State<Cerca> {
   }
 
   Future<void> _fetchLibri() async {
+    // Vengono recuperati tutti i libri presenti nel database
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
         await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
@@ -100,8 +105,6 @@ class _ListFilterState extends State<Cerca> {
 
   @override
   void initState() {
-    // Initialize the filtered
-    // list with all products
     super.initState();
     initLibri();
   }
@@ -110,47 +113,47 @@ class _ListFilterState extends State<Cerca> {
     await _fetchLibri();
     await _fetchAutori();
     await _fetchCategorie();
-    filterProductsByArgs("", [], []);
+    filterBooksByArgs("", [], []);
   }
 
-  // Function to filter products by key values, author and categories
-  void filterProductsByArgs(String parolaChiave, List<String> authorfilters,
+  // Funzione per la ricerca
+  void filterBooksByArgs(String parolaChiave, List<String> authorfilters,
       List<String> generefilters) {
     setState(() {
       filterParolaChiave = parolaChiave;
-      // Use the 'where' method to
-      // filter products
+      // Per il filtraggio viene utilizzato il metodo where()
       if (filterParolaChiave.isEmpty &&
           authorfilters.isEmpty &&
           generefilters.isEmpty &&
           _currentRangeValues.start == 0 &&
           _currentRangeValues.end == 100) {
-        filteredProducts = _libri;
+        filteredBooks = _libri;
       } else {
-        filteredProducts = _libri
-            .where((product) =>
-                product.paroleChiave!
+        filteredBooks = _libri
+            .where((book) =>
+                book.paroleChiave!
                     .toString()
                     .toLowerCase()
                     .contains(filterParolaChiave.toLowerCase()) &&
                 ((authorfilters.isNotEmpty
                         ? authorfilters
-                            .any((filter) => product.autore.contains(filter))
+                            .any((filter) => book.autore.contains(filter))
                         : true) &&
                     (generefilters.isNotEmpty
                         ? generefilters
-                            .any((filter) => product.genere!.contains(filter))
+                            .any((filter) => book.genere!.contains(filter))
                         : true) &&
                     ((_currentRangeValues.end >=
-                            (product.pagineLette! / product.pagine) * 100) &&
+                            (book.pagineLette! / book.pagine) * 100) &&
                         _currentRangeValues.start <=
-                            (product.pagineLette! / product.pagine) * 100)))
+                            (book.pagineLette! / book.pagine) * 100)))
             .toList();
       }
     });
   }
 
   List<Widget> autoriChips(int parte) {
+    // Funzione per la creazione dei chips per gli autori
     List<String> autoriMezza = [];
     int i;
     int meta = _autori.length ~/ 2;
@@ -180,6 +183,7 @@ class _ListFilterState extends State<Cerca> {
   }
 
   List<Widget> genereChips(int parte) {
+    // Funzione per la creazione dei chips per i generi
     List<String> autoriMezza = [];
     int i;
     int meta = _categorie.length ~/ 2;
@@ -211,11 +215,12 @@ class _ListFilterState extends State<Cerca> {
   void setGenereChipsState(bool selected, String cardText) {
     setState(() {
       if (selected) {
+        // Se il chip è selezionato, viene aggiunto alla lista dei filtri
         generefilters.add(cardText);
-        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+        filterBooksByArgs(filterParolaChiave, authorfilters, generefilters);
       } else {
         generefilters.remove(cardText);
-        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+        filterBooksByArgs(filterParolaChiave, authorfilters, generefilters);
       }
     });
   }
@@ -223,11 +228,12 @@ class _ListFilterState extends State<Cerca> {
   void setAutoreChipsState(bool selected, String cardText) {
     setState(() {
       if (selected) {
+        // Se il chip è selezionato, viene aggiunto alla lista dei filtri
         authorfilters.add(cardText);
-        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+        filterBooksByArgs(filterParolaChiave, authorfilters, generefilters);
       } else {
         authorfilters.remove(cardText);
-        filterProductsByArgs(filterParolaChiave, authorfilters, generefilters);
+        filterBooksByArgs(filterParolaChiave, authorfilters, generefilters);
       }
     });
   }
@@ -251,7 +257,7 @@ class _ListFilterState extends State<Cerca> {
                   // Call the filtering function
                   // on text change
                   onChanged: (String newText) {
-                    filterProductsByArgs(newText, authorfilters, generefilters);
+                    filterBooksByArgs(newText, authorfilters, generefilters);
                   },
                 ),
               ),
@@ -356,11 +362,11 @@ class _ListFilterState extends State<Cerca> {
                 padding: const EdgeInsets.only(left: 10, right: 10),
                 child: RangeSlider(
                   onChangeStart: (RangeValues startValues) {
-                    filterProductsByArgs(
+                    filterBooksByArgs(
                         filterParolaChiave, authorfilters, generefilters);
                   },
                   onChangeEnd: (RangeValues startValues) {
-                    filterProductsByArgs(
+                    filterBooksByArgs(
                         filterParolaChiave, authorfilters, generefilters);
                   },
                   values: _currentRangeValues,
@@ -386,7 +392,7 @@ class _ListFilterState extends State<Cerca> {
                     generefilters = [];
                     _currentRangeValues = const RangeValues(0, 100);
                   });
-                  filterProductsByArgs(
+                  filterBooksByArgs(
                       filterParolaChiave, authorfilters, generefilters);
                 },
                 child: const Text('Reset filtri'),
@@ -397,8 +403,7 @@ class _ListFilterState extends State<Cerca> {
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 10),
-              for (var product in filteredProducts)
-                _buildProductCard(product, context),
+              for (var book in filteredBooks) _buildBookCard(book, context),
             ],
           ),
         ),
@@ -406,14 +411,16 @@ class _ListFilterState extends State<Cerca> {
     );
   }
 
-  // Function to build a product card
-  Widget _buildProductCard(Libro product, BuildContext context) {
+  // Function to build a Book card
+  Widget _buildBookCard(Libro book, BuildContext context) {
     return GestureDetector(
+      // Quando si clicca su un libro, si apre la pagina di dettaglio
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => InfoLibro(libro: product)),
+          MaterialPageRoute(builder: (context) => InfoLibro(libro: book)),
         ).then((_) {
+          // Quando si torna indietro dalla pagina di dettaglio, si aggiornano i libri, così da mostrare i cambiamenti in tempo reale
           initLibri();
         });
       },
@@ -427,14 +434,16 @@ class _ListFilterState extends State<Cerca> {
             child: Row(
               children: [
                 Center(
-                  child: product.copertina == ""
+                  child: book.copertina == ""
+                      // Se il libro non ha una copertina, viene mostrata un'immagine di default
                       ? Image.asset(
                           'assets/noImage.png',
                           width: 80,
                           fit: BoxFit.fill,
                         )
+                      // Altrimenti viene mostrata la copertina del libro
                       : Image.file(
-                          File(product.copertina!),
+                          File(book.copertina!),
                           height: 102,
                           width: 80,
                           fit: BoxFit.fill,
@@ -446,22 +455,23 @@ class _ListFilterState extends State<Cerca> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
-                        product.titolo,
+                        book.titolo,
                         style: const TextStyle(
                             fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        'Autore: ${product.autore}',
-                        style:
-                            const TextStyle(fontSize: 16, color: Colors.green),
+                        'Autore: ${book.autore}',
+                        style: const TextStyle(
+                            fontSize: 16,
+                            color: Color.fromARGB(255, 54, 126, 56)),
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        'Parole chiave: ${product.paroleChiave}',
+                        'Parole chiave: ${book.paroleChiave}',
                         softWrap: true,
-                        style:
-                            const TextStyle(fontSize: 16, color: Colors.blue),
+                        style: const TextStyle(
+                            fontSize: 16, color: Color.fromARGB(255, 87, 0, 0)),
                       ),
                     ],
                   ),
