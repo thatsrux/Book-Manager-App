@@ -78,7 +78,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
         )));
         return;
       }
-
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -87,7 +87,7 @@ class _AggiuntaCategorieState extends State<AggiuntaCategorie> {
           ),
         ),
       );
-
+      if (!mounted) return;
       Navigator.of(context).pop();
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

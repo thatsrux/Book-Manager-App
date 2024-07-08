@@ -61,6 +61,7 @@ class _InfoLibroState extends State<InfoLibro> {
         : null;
 
     await DatabaseHelper.instance.updateLibro(libro);
+    if (!mounted) return;
     Navigator.pop(context);
   }
 

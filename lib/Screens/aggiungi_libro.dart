@@ -93,6 +93,7 @@ class _AggiuntaState extends State<Aggiunta> {
         ultimaModifica: ultimaModifica,
         dataAggiunta: dataAggiunta);
     await DatabaseHelper.instance.insertLibro(libro);
+    if (!mounted) return;
     Navigator.pop(context);
   }
 
@@ -136,6 +137,7 @@ class _AggiuntaState extends State<Aggiunta> {
         : null;
 
     await DatabaseHelper.instance.updateLibro(libro);
+    if (!mounted) return;
     Navigator.pop(context);
   }
 
