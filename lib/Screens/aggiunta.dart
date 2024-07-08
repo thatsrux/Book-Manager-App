@@ -168,9 +168,10 @@ class _AggiuntaState extends State<Aggiunta> {
                     )
           ),
           if (_selectedImage != null)
+            SizedBox(height: 15),
             ElevatedButton(
               onPressed: () => _deleteImage(),
-              child: const Text('Elimina Immagine'),
+              child: const Text('Elimina Immagine', style:TextStyle(fontSize:20)),
             ),
           SizedBox(height: 10),
           TextField(
