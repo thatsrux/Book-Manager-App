@@ -234,20 +234,20 @@ class _ListFilterState extends State<Cerca> {
 
   @override
   Widget build(BuildContext context) {
-    final TextTheme textTheme = Theme.of(context).textTheme;
-
     return Scaffold(
       body: SingleChildScrollView(
         child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              // Text input field for book filtering
               Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: TextField(
+                  style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
-                      labelText: 'Cerca per parola chiave'),
+                      hintText: 'Cerca libro per parola chiave',
+                      hintStyle: TextStyle(fontSize: 20),
+                  ),
                   // Call the filtering function
                   // on text change
                   onChanged: (String newText) {
@@ -260,7 +260,8 @@ class _ListFilterState extends State<Cerca> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Text('Filtra per autore', style: textTheme.labelLarge),
+                    const Text('Filtra per autore',
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
                       height: 110,
@@ -268,23 +269,29 @@ class _ListFilterState extends State<Cerca> {
                         padding: const EdgeInsets.all(5),
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
-                          Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: autoriChips(1),
-                                ),
-                                Row(
-                                  children: autoriChips(2),
-                                )
-                              ])
+                          Container(
+                            margin: EdgeInsets.only(left: 10, right: 10),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: autoriChips(1),
+                                  ),
+                                  Row(
+                                    children: autoriChips(2),
+                                  )
+                                ]),
+                          )
                         ],
                       ),
                     ),
                     const SizedBox(height: 10.0),
-                    Text(
-                      'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
-                      style: textTheme.labelLarge,
+                    Container(
+                      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                      child: Text(
+                        'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
+                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+                      ),
                     ),
                   ],
                 ),
@@ -294,7 +301,9 @@ class _ListFilterState extends State<Cerca> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Text('Filtra per genere', style: textTheme.labelLarge),
+                    const Text('Filtra per genere',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
+                    ),
                     const SizedBox(height: 5.0),
                     SizedBox(
                       height: 110,
@@ -302,54 +311,63 @@ class _ListFilterState extends State<Cerca> {
                         padding: const EdgeInsets.all(5),
                         scrollDirection: Axis.horizontal,
                         children: <Widget>[
-                          Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: genereChips(1),
-                                ),
-                                Row(
-                                  children: genereChips(2),
-                                )
-                              ])
+                          Container(
+                            margin: EdgeInsets.only(left: 10, right: 10),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: genereChips(1),
+                                  ),
+                                  Row(
+                                    children: genereChips(2),
+                                  )
+                                ]),
+                          )
                         ],
                       ),
                     ),
                     const SizedBox(height: 10.0),
-                    Text(
-                      'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
-                      style: textTheme.labelLarge,
+                    Container(
+                      padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                      child: Text(
+                        'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+                      ),
                     ),
                   ],
                 ),
               ),
 
               // Sliders
-              Text(
+              const Text(
                 'Seleziona la percentuale lettura del libro',
-                style: textTheme.labelLarge,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)
               ),
-              RangeSlider(
-                onChangeStart: (RangeValues startValues) {
-                  filterProductsByArgs(
-                      filterParolaChiave, authorfilters, generefilters);
-                },
-                onChangeEnd: (RangeValues startValues) {
-                  filterProductsByArgs(
-                      filterParolaChiave, authorfilters, generefilters);
-                },
-                values: _currentRangeValues,
-                max: 100,
-                divisions: 5,
-                labels: RangeLabels(
-                  _currentRangeValues.start.round().toString(),
-                  _currentRangeValues.end.round().toString(),
+              Container(
+                padding: const EdgeInsets.only(left: 10,right: 10),
+                child: RangeSlider(
+                  onChangeStart: (RangeValues startValues) {
+                    filterProductsByArgs(
+                        filterParolaChiave, authorfilters, generefilters);
+                  },
+                  onChangeEnd: (RangeValues startValues) {
+                    filterProductsByArgs(
+                        filterParolaChiave, authorfilters, generefilters);
+                  },
+                  values: _currentRangeValues,
+                  max: 100,
+                  divisions: 5,
+                  labels: RangeLabels(
+                    _currentRangeValues.start.round().toString(),
+                    _currentRangeValues.end.round().toString(),
+                  ),
+                  onChanged: (RangeValues values) {
+                    setState(() {
+                      _currentRangeValues = values;
+                    });
+                  },
                 ),
-                onChanged: (RangeValues values) {
-                  setState(() {
-                    _currentRangeValues = values;
-                  });
-                },
               ),
               ElevatedButton(
                 style: style,
