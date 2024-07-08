@@ -23,12 +23,12 @@ class _InfoLibroState extends State<InfoLibro> {
   void initState() {
     super.initState();
 
-    // inizializza i campi di testo con i valori del libro.
+    // Inizializza i campi di testo con i valori del libro.
     _pagineLetteController.text = widget.libro.pagineLette.toString();
     _recensioneController.text = widget.libro.recensione.toString();
   }
 
-  // funzione per aggiornare le pagine lette e la recensione del libro
+  // Funzione per aggiornare le pagine lette e la recensione del libro
   Future<void> _updateLibro() async {
     final pagineLette = int.parse(_pagineLetteController.text);
     final recensione = _recensioneController.text;
@@ -44,12 +44,16 @@ class _InfoLibroState extends State<InfoLibro> {
         paroleChiave: widget.libro.paroleChiave,
         recensione: recensione,
         ultimaModifica: pagineLette != widget.libro.pagineLette
+            // Se lo stato di lettura viene aggiornato, viene aggiornata anche la data di ultima modifica
             ? DateTime.now()
             : widget.libro.ultimaModifica,
         dataAggiunta: widget.libro.dataAggiunta);
 
-    pagineLette != widget.libro.pagineLette && pagineLette != widget.libro.pagine
+    pagineLette != widget.libro.pagineLette &&
+            pagineLette != widget.libro.pagine
+        // Se lo stato di lettura viene aggiornato, viene programmata una notifica
         ? {
+            // Cancella tutte le notifiche attive e ne programma una nuova tra una settimana
             NotificationService().cancelAll(),
             NotificationService().scheduleNotification(
                 title: 'Ricorda di leggere ${widget.libro.titolo}!',
@@ -77,32 +81,30 @@ class _InfoLibroState extends State<InfoLibro> {
           const SizedBox(height: 15),
           Align(
             alignment: Alignment.center,
-            child:
-            Container(
-                decoration: BoxDecoration(
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
-                      spreadRadius: 4,
-                      blurRadius: 4,
-                    ),
-                  ]
+            child: Container(
+              decoration: BoxDecoration(boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.3),
+                  spreadRadius: 4,
+                  blurRadius: 4,
                 ),
+              ]),
               child: widget.libro.copertina == ""
                   ? Image.asset(
-                'assets/noImage.png',
-                width: 150,
-                height: 190,
-              )
+                      // Se il libro non ha una copertina, viene mostrata un'immagine di default
+                      'assets/noImage.png',
+                      width: 150,
+                      height: 190,
+                    )
                   : Image.file(
-                File(widget.libro.copertina!),
-                width: 150,
-                height: 190,
-                fit: BoxFit.fill,
-              ),
+                      // Altrimenti viene mostrata la copertina del libro
+                      File(widget.libro.copertina!),
+                      width: 150,
+                      height: 190,
+                      fit: BoxFit.fill,
+                    ),
             ),
           ),
-
           const SizedBox(height: 30),
           Text(
             "Titolo: ${widget.libro.titolo}",
@@ -142,6 +144,7 @@ class _InfoLibroState extends State<InfoLibro> {
                         fontWeight: FontWeight.bold, fontSize: 20),
                     controller: _pagineLetteController,
                     onChanged: (value) {
+                      // Se il numero di pagine lette supera il numero di pagine totali, viene impostato come valore massimo il numero di pagine totali
                       if (int.parse(value) > widget.libro.pagine) {
                         _pagineLetteController.text =
                             widget.libro.pagine.toString();
@@ -200,9 +203,11 @@ class _InfoLibroState extends State<InfoLibro> {
           const SizedBox(height: 15),
           FloatingActionButton(
             onPressed: () {
+              // Se si clicca sul pulsante, si apre la pagina di modifica delle informazioni del libro
               Navigator.push(
                 context,
                 MaterialPageRoute(
+                    // Il libro da modificare viene passato alla pagina di modifica
                     builder: (context) => Aggiunta(libroToEdit: widget.libro)),
               );
             },
