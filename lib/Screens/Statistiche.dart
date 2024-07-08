@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:mobile/Graphs/linechart.dart';
 import 'package:mobile/Services/database_helper.dart';
 import 'package:sqflite/sqflite.dart';
 import '../DataModel/libro.dart';
@@ -26,7 +27,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
   final List<String> _categorie = [];
   List<Libro> _libri = [];
   var nLibriLetti;
-  List<int> _pagesReadPerDay = [4,2,3,4,4,2,1];
+  List<int> _pagesReadPerDay = [4, 2, 3, 4, 4, 2, 1];
   List<Duration> _totReadingTime = [];
   var avgReadingTime;
 
@@ -59,7 +60,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
   Future<void> _fetchLibri() async {
     final db = DatabaseHelper.instance;
     final List<Map<String, dynamic>> maps =
-    await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
+        await db.database.then((db) => db.query('libri', orderBy: 'id DESC'));
 
     setState(() {
       _libri = List.generate(maps.length, (i) {
@@ -103,83 +104,33 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
 
   Future<void> _fetchAverageReadingTime() async {
     final db = DatabaseHelper.instance;
-    var res = await db.database.then((db) =>
-        db.query('libri', where: 'pagineLette = pagine',columns:['dataAggiunta','ultimaModifica']));
+    var res = await db.database.then((db) => db.query('libri',
+        where: 'pagineLette = pagine',
+        columns: ['dataAggiunta', 'ultimaModifica']));
 
     setState(() {
       for (var row in res) {
         final dataAggiunta = row['dataAggiunta'] as String;
         final dataFine = row['ultimaModifica'] as String;
-        final totTime = DateTime.parse(dataFine).difference(DateTime.parse(dataAggiunta));
+        final totTime =
+            DateTime.parse(dataFine).difference(DateTime.parse(dataAggiunta));
         _totReadingTime.add(totTime);
-
       }
       print(_totReadingTime);
 
       var somma = 0.0;
-      for (var t in _totReadingTime){
+      for (var t in _totReadingTime) {
         somma += t.inMinutes;
       }
-      if (_totReadingTime.length!=0) {
-        avgReadingTime = (somma / _totReadingTime.length).toDouble().toStringAsFixed(2);
-      }
-      else avgReadingTime = 0;
+      if (_totReadingTime.length != 0) {
+        avgReadingTime =
+            (somma / _totReadingTime.length).toDouble().toStringAsFixed(2);
+      } else
+        avgReadingTime = 0;
     });
   }
 
 
-  List<FlSpot> chartData = [
-    const FlSpot(0, 1),
-    const FlSpot(1, 3),
-    const FlSpot(2, 10),
-    const FlSpot(3, 2),
-    const FlSpot(4, 4),
-    const FlSpot(5, 10),
-    const FlSpot(6, 5),
-  ];
-
-  Widget bottomTitleWidgets(double value, TitleMeta meta) {
-    final style = TextStyle(
-      fontWeight: FontWeight.bold,
-      color: Colors.black,
-      fontFamily: 'Digital',
-      fontSize: 20
-    );
-    String text;
-    switch (value.toInt()) {
-      case 0:
-        text = 'L';
-        break;
-      case 1:
-        text = 'M';
-        break;
-      case 2:
-        text = 'M';
-        break;
-      case 3:
-        text = 'G';
-        break;
-      case 4:
-        text = 'V';
-        break;
-      case 5:
-        text = 'S';
-        break;
-      case 6:
-        text = 'D';
-        break;
-      default:
-        return Container();
-    }
-
-    return SideTitleWidget(
-      space: 6.0,
-      axisSide: meta.axisSide,
-      child: Text(text, style: style),
-
-    );
-
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -224,48 +175,12 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
               Container(
                   padding: const EdgeInsets.only(left: 30, top: 50),
                   child: Text(
-                    "Andamento della lettura nel tempo:$_pagesReadPerDay",
+                    "Andamento della lettura nel tempo:",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   )),
             ],
           )),
-          Container(
-            padding: const EdgeInsets.all(10),
-            width: double.infinity,
-            height: 300,
-            child: LineChart(LineChartData(
-              backgroundColor: Color.fromARGB(255, 248, 228, 215),
-                maxX: 7,
-                maxY: 20,
-                borderData: FlBorderData(show: true),
-                gridData: FlGridData(show:false),
-                titlesData: FlTitlesData(
-                  leftTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  topTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(showTitles: true,
-                        interval: 1,
-                        getTitlesWidget: (value, meta) {
-                          return bottomTitleWidgets(value, meta);
-                        },
-                      reservedSize: 60
-                    ),
-                  ),
-                ),
-                lineBarsData: [
-                  LineChartBarData(color: Colors.blue, spots: chartData, isCurved: true,curveSmoothness: 0.2,)
-                ]
-
-            )
-            ),
-          ),
+          LineChartSample4(),
           Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
               child: Text(
@@ -288,7 +203,7 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                   enabled: false,
                   touchTooltipData: BarTouchTooltipData(
                     getTooltipColor: (group) => Colors.white,
-                    tooltipPadding: EdgeInsets.only(left:5,right:5),
+                    tooltipPadding: EdgeInsets.only(left: 5, right: 5),
                     tooltipMargin: 8,
                     getTooltipItem: (
                       BarChartGroupData group,
@@ -320,24 +235,23 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
                         final index = value.toInt();
                         return RotatedBox(
                           quarterTurns: -1,
-                            child: Container(
-                              padding: const EdgeInsets.only(right: 8),
-                              child: Text(
-                                  textAlign: TextAlign.end,
-                                  softWrap: true,
-                                  index >= 0 && index < _categorie.length
-                                      ? _categorie[index]
-                                      : 'Altro',
-                                  style: const TextStyle(
-
-                                    //overflow: TextOverflow.ellipsis,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
+                          child: Container(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: Text(
+                              textAlign: TextAlign.end,
+                              softWrap: true,
+                              index >= 0 && index < _categorie.length
+                                  ? _categorie[index]
+                                  : 'Altro',
+                              style: const TextStyle(
+                                //overflow: TextOverflow.ellipsis,
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                              ),
                             ),
-                          );
+                          ),
+                        );
                       },
                       reservedSize: 120,
                     ),
@@ -359,7 +273,6 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       ),
     );
   }
-
 
   List<BarChartGroupData> _buildBarGroups() {
     int size = 0;
@@ -384,5 +297,4 @@ class _ScaffoldStatisticheState extends State<ScaffoldStatistiche> {
       );
     });
   }
-
 }

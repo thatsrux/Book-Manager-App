@@ -48,7 +48,7 @@ class _InfoLibroState extends State<InfoLibro> {
             : widget.libro.ultimaModifica,
         dataAggiunta: widget.libro.dataAggiunta);
 
-    pagineLette != widget.libro.pagineLette
+    pagineLette != widget.libro.pagineLette && pagineLette != widget.libro.pagine
         ? {
             NotificationService().cancelAll(),
             NotificationService().scheduleNotification(
