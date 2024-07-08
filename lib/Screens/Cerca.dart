@@ -341,6 +341,7 @@ class _ListFilterState extends State<Cerca> {
                         )
                       : Image.file(
                           File(product.copertina!),
+                          height: 102,
                           width: 80,
                           fit: BoxFit.fill,
                         ),
