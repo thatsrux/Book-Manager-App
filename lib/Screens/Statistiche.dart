@@ -104,7 +104,7 @@ class _StatisticheState extends State<Statistiche> {
                   )),
             ],
       ),
-              const LineChartMonths(),
+              const LineChartMonths(mainLineColor: Colors.red),
           const Padding(
               padding: EdgeInsets.only(left: 70, top: 50),
               child: Text(
