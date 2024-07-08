@@ -270,7 +270,9 @@ class _ListFilterState extends State<Cerca> {
                             fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
-                      height: 110,
+                      height: autoriChips(1).isEmpty
+                          ? (autoriChips(2).isEmpty ? 30 : 58)
+                          : 110,
                       child: ListView(
                         shrinkWrap: true,
                         padding: const EdgeInsets.all(5),
@@ -281,6 +283,10 @@ class _ListFilterState extends State<Cerca> {
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  autoriChips(1).isEmpty &&
+                                          autoriChips(2).isEmpty
+                                      ? const Text("Nessun autore disponibile")
+                                      : const SizedBox(height: 0),
                                   Row(
                                     children: autoriChips(1),
                                   ),
@@ -290,16 +296,6 @@ class _ListFilterState extends State<Cerca> {
                                 ]),
                           )
                         ],
-                      ),
-                    ),
-                    const SizedBox(height: 10.0),
-                    Container(
-                      padding: const EdgeInsets.only(
-                          left: 20, right: 20, bottom: 20),
-                      child: Text(
-                        'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w400),
                       ),
                     ),
                   ],
@@ -315,10 +311,9 @@ class _ListFilterState extends State<Cerca> {
                             fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 5.0),
                     SizedBox(
-                      height: 110,
-                      //maxHeight: 110,
-                      //  constraints:
-                      //    const BoxConstraints(maxHeight: 110, minHeight: 0.0),
+                      height: genereChips(1).isEmpty
+                          ? (genereChips(2).isEmpty ? 30 : 58)
+                          : 110,
                       child: ListView(
                         shrinkWrap: true,
                         padding: const EdgeInsets.all(5),
@@ -329,6 +324,10 @@ class _ListFilterState extends State<Cerca> {
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
+                                  genereChips(1).isEmpty &&
+                                          genereChips(2).isEmpty
+                                      ? const Text("Nessun genere disponibile")
+                                      : const SizedBox(height: 0),
                                   Row(
                                     children: genereChips(1),
                                   ),
@@ -338,16 +337,6 @@ class _ListFilterState extends State<Cerca> {
                                 ]),
                           )
                         ],
-                      ),
-                    ),
-                    const SizedBox(height: 10.0),
-                    Container(
-                      padding: const EdgeInsets.only(
-                          left: 20, right: 20, bottom: 20),
-                      child: Text(
-                        'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
-                        style: const TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w400),
                       ),
                     ),
                   ],
@@ -396,7 +385,27 @@ class _ListFilterState extends State<Cerca> {
                 },
                 child: const Text('Reset filtri'),
               ),
-              const SizedBox(height: 15),
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                child: autoriChips(1).isEmpty && autoriChips(2).isEmpty
+                    ? const SizedBox(height: 0)
+                    : Text(
+                        'Autori selezionati: ${authorfilters.map((String e) => e).join(', ')}',
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w400),
+                      ),
+              ),
+              Container(
+                padding: const EdgeInsets.only(left: 20, right: 20, bottom: 20),
+                child: genereChips(1).isEmpty && genereChips(2).isEmpty
+                    ? const SizedBox(height: 0)
+                    : Text(
+                        'Generi selezionati: ${generefilters.map((String e) => e).join(', ')}',
+                        style: const TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w400),
+                      ),
+              ),
               const Text(
                 'Libri trovati',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
