@@ -121,7 +121,6 @@ class _AggiuntaState extends State<Aggiunta> {
             : widget.libroToEdit!.ultimaModifica,
         dataAggiunta: widget.libroToEdit!.dataAggiunta);
 
-
     NotificationService().cancelAll();
 
     pagineLette != widget.libroToEdit!.pagineLette
