@@ -74,7 +74,7 @@ class _InfoLibroState extends State<InfoLibro> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Informazioni Libro'),
+        title: const Text('Informazioni libro'),
       ),
       body: ListView(
         padding: const EdgeInsets.only(left: 30, right: 30),
