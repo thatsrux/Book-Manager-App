@@ -90,11 +90,21 @@ class _CategorieState extends State<Categorie> {
       body: ListView(
         children: <Widget>[
           Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
               )),
+          Container(
+              padding: const EdgeInsets.all(20),
+              child: _categorie.isEmpty
+                  ? const Text(
+                "Non hai ancora aggiunto una categoria!",
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+              )
+                  :
+                  const SizedBox(),
+          ),
           ListView.builder(
             // Vengono create le liste di tutte le categorie presenti
             padding: const EdgeInsets.only(bottom: 30),

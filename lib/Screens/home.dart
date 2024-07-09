@@ -74,10 +74,15 @@ class HomeState extends State<Home> {
             )),
         Container(
             padding: const EdgeInsets.only(left: 20, top: 20, bottom: 20),
-            child: const Text(
-              "Aggiunti di recente",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-            )),
+            child: _libri.isEmpty
+                ? const Text(
+                    "Aggiungi un libro per iniziare!",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+                  )
+                : const Text(
+                    "Aggiunti di recente",
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
+                  )),
         GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             mainAxisSpacing: 10,

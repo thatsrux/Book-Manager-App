@@ -14,7 +14,7 @@ void main() {
   NotificationService().initNotification();
   requestNotificationPermissions();
   tz.initializeTimeZones();
-  runApp(const NavigationBarApp());
+  runApp(const BookManagerApp());
 }
 
 Future<void> requestNotificationPermissions() async {
@@ -29,8 +29,8 @@ Future<void> requestNotificationPermissions() async {
   }
 }
 
-class NavigationBarApp extends StatelessWidget {
-  const NavigationBarApp({super.key});
+class BookManagerApp extends StatelessWidget {
+  const BookManagerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -40,26 +40,26 @@ class NavigationBarApp extends StatelessWidget {
       theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFFFAC14)),
           useMaterial3: true),
-      home: const NavigationExample(),
+      home: const BookManager(),
     );
   }
 }
 
-class NavigationExample extends StatefulWidget {
-  const NavigationExample({super.key});
+class BookManager extends StatefulWidget {
+  const BookManager({super.key});
 
   @override
-  State<NavigationExample> createState() => _NavigationExampleState();
+  State<BookManager> createState() => _BookManagerState();
 }
 
-class _NavigationExampleState extends State<NavigationExample> {
+class _BookManagerState extends State<BookManager> {
   int currentPageIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color.fromARGB(255, 248, 228, 215),
         leading: Padding(
           padding: const EdgeInsets.only(left: 18, top: 5),
           child: Center(
