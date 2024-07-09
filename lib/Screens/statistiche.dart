@@ -118,7 +118,7 @@ class _StatisticheState extends State<Statistiche> {
                         textAlign: TextAlign.center,
                         "Totale libri letti",
                         style: TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 25),
+                            fontWeight: FontWeight.w600, fontSize: 20),
                       ),
                     ),
                     Container(
@@ -153,7 +153,7 @@ class _StatisticheState extends State<Statistiche> {
                         textAlign: TextAlign.center,
                         "Tempo di lettura medio",
                         style: TextStyle(
-                            fontWeight: FontWeight.w600, fontSize: 25),
+                            fontWeight: FontWeight.w600, fontSize: 20),
                       ),
                     ),
                     Row(
