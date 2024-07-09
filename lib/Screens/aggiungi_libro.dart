@@ -143,7 +143,7 @@ class _AggiuntaState extends State<Aggiunta> {
                 body:
                     'È un po\' che non leggi questo libro, che ne dici di rimediare?',
                 scheduledNotificationDateTime:
-                    DateTime.now().add(const Duration(seconds: 10)))
+                    DateTime.now().add(const Duration(days: 7)))
           }
         : null;
 
@@ -226,7 +226,8 @@ class _AggiuntaState extends State<Aggiunta> {
             style: const TextStyle(fontSize: 15),
             controller: _genereController,
             decoration: const InputDecoration(
-                labelText: 'Genere (separare con una virgola)', labelStyle: TextStyle(fontSize: 20)),
+                labelText: 'Genere (separare con una virgola)',
+                labelStyle: TextStyle(fontSize: 20)),
           ),
           TextField(
             style: const TextStyle(fontSize: 15),
@@ -245,12 +246,6 @@ class _AggiuntaState extends State<Aggiunta> {
           ElevatedButton(
             onPressed: _addLibro,
             child: const Text('Conferma', style: TextStyle(fontSize: 20)),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              DatabaseHelper.instance.resetDB();
-            },
-            child: const Text('Reset', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),

@@ -61,7 +61,7 @@ class _InfoLibroState extends State<InfoLibro> {
                 body:
                     'È un po\' che non leggi questo libro, che ne dici di rimediare?',
                 scheduledNotificationDateTime:
-                    DateTime.now().add(const Duration(seconds: 10)))
+                    DateTime.now().add(const Duration(days: 7)))
           }
         : null;
 
