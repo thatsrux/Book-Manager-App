@@ -111,6 +111,7 @@ class _AggiuntaState extends State<Aggiunta> {
     final pagine = int.parse(_pagineController.text);
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
+    final recensione = widget.libroToEdit!.recensione;
     final descrizione = _descrizioneController.text;
     final paroleChiave = _paroleChiaveController.text;
 
@@ -122,6 +123,7 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
+        recensione: recensione,
         descrizione: descrizione,
         paroleChiave: paroleChiave,
         ultimaModifica: pagineLette != widget.libroToEdit!.pagineLette

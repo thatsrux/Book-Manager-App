@@ -31,6 +31,7 @@ class _InfoLibroState extends State<InfoLibro> {
   // Funzione per aggiornare le pagine lette e la recensione del libro
   Future<void> _updateLibro() async {
     final pagineLette = int.parse(_pagineLetteController.text);
+    final recensione = _recensioneController.text;
 
     final libro = Libro(
         id: widget.libro.id,
@@ -42,7 +43,7 @@ class _InfoLibroState extends State<InfoLibro> {
         genere: widget.libro.genere,
         descrizione: widget.libro.descrizione,
         paroleChiave: widget.libro.paroleChiave,
-        recensione:  widget.libro.recensione,
+        recensione: recensione,
         ultimaModifica: pagineLette != widget.libro.pagineLette
             // Se lo stato di lettura viene aggiornato, viene aggiornata anche la data di ultima modifica
             ? DateTime.now()
