@@ -23,6 +23,7 @@ class _AggiuntaState extends State<Aggiunta> {
   final TextEditingController _pagineLetteController = TextEditingController();
   final TextEditingController _genereController = TextEditingController();
   final TextEditingController _paroleChiaveController = TextEditingController();
+  final TextEditingController _descrizioneController = TextEditingController();
 
   File? _selectedImage;
 
@@ -43,6 +44,8 @@ class _AggiuntaState extends State<Aggiunta> {
                 widget.libroToEdit!.pagineLette.toString(),
             _genereController.text = (widget.libroToEdit!.genere)!,
             _paroleChiaveController.text = (widget.libroToEdit!.paroleChiave)!,
+            _descrizioneController.text =
+                widget.libroToEdit!.descrizione.toString(),
           }
         : null;
   }
@@ -79,6 +82,7 @@ class _AggiuntaState extends State<Aggiunta> {
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
     final paroleChiave = _paroleChiaveController.text;
+    final descrizione = _descrizioneController.text;
     final ultimaModifica = DateTime.now();
     final dataAggiunta = DateTime.now();
 
@@ -89,6 +93,7 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
+        descrizione: descrizione,
         paroleChiave: paroleChiave,
         ultimaModifica: ultimaModifica,
         dataAggiunta: dataAggiunta);
@@ -106,6 +111,7 @@ class _AggiuntaState extends State<Aggiunta> {
     final pagine = int.parse(_pagineController.text);
     final pagineLette = int.parse(_pagineLetteController.text);
     final genere = _genereController.text;
+    final descrizione = _descrizioneController.text;
     final paroleChiave = _paroleChiaveController.text;
 
     final libro = Libro(
@@ -116,6 +122,7 @@ class _AggiuntaState extends State<Aggiunta> {
         pagine: pagine,
         pagineLette: pagineLette,
         genere: genere,
+        descrizione: descrizione,
         paroleChiave: paroleChiave,
         ultimaModifica: pagineLette != widget.libroToEdit!.pagineLette
             // Se lo stato di lettura viene aggiornato, viene aggiornata anche la data di ultima modifica
@@ -217,19 +224,31 @@ class _AggiuntaState extends State<Aggiunta> {
             style: const TextStyle(fontSize: 15),
             controller: _genereController,
             decoration: const InputDecoration(
-                labelText: 'Genere', labelStyle: TextStyle(fontSize: 20)),
+                labelText: 'Genere (separare con una virgola)', labelStyle: TextStyle(fontSize: 20)),
+          ),
+          TextField(
+            style: const TextStyle(fontSize: 15),
+            controller: _descrizioneController,
+            decoration: const InputDecoration(
+                labelText: 'Descrizione', labelStyle: TextStyle(fontSize: 20)),
           ),
           TextField(
             style: const TextStyle(fontSize: 15),
             controller: _paroleChiaveController,
             decoration: const InputDecoration(
-                labelText: 'Parole chiave',
+                labelText: 'Parole chiave (separare con una virgola)',
                 labelStyle: TextStyle(fontSize: 20)),
           ),
-          const SizedBox(height: 50),
+          const SizedBox(height: 20),
           ElevatedButton(
             onPressed: _addLibro,
             child: const Text('Conferma', style: TextStyle(fontSize: 20)),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              DatabaseHelper.instance.resetDB();
+            },
+            child: const Text('Reset', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),

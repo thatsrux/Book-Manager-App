@@ -7,6 +7,7 @@ class Libro {
   final int? pagineLette;
   final String? genere;
   final String? recensione;
+  final String? descrizione;
   final String? paroleChiave;
   final DateTime? ultimaModifica;
   final DateTime? dataAggiunta;
@@ -21,6 +22,7 @@ class Libro {
       this.pagineLette,
       this.genere,
       this.recensione,
+      this.descrizione,
       this.paroleChiave,
       this.ultimaModifica,
         this.dataAggiunta
@@ -38,6 +40,7 @@ class Libro {
       'pagineLette': pagineLette,
       'genere': genere,
       'recensione': recensione,
+      'descrizione': descrizione,
       'paroleChiave': paroleChiave,
       'ultimaModifica': ultimaModifica!.toIso8601String(),
       'dataAggiunta': dataAggiunta!.toIso8601String(),
@@ -46,6 +49,6 @@ class Libro {
 
   @override
   String toString() {
-    return 'Libro{id: $id, titolo: $titolo, autore: $autore, copertina: $copertina, pagine: $pagine, pagineLette: $pagineLette, genere: $genere, recensione: $recensione, paroleChiave: $paroleChiave, ultimaModifica: $ultimaModifica, dataAggiunta: $dataAggiunta}';
+    return 'Libro{id: $id, titolo: $titolo, autore: $autore, copertina: $copertina, pagine: $pagine, pagineLette: $pagineLette, genere: $genere, recensione: $recensione, descrizione: $descrizione, paroleChiave: $paroleChiave, ultimaModifica: $ultimaModifica, dataAggiunta: $dataAggiunta}';
   }
 }

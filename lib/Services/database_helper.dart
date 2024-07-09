@@ -19,7 +19,7 @@ class DatabaseHelper {
       // Quando il db viene creato, inseriamo la tabella
       onCreate: (db, version) {
         db.execute(
-          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, descrizione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
         );
       },
       // La versione è utile nel caso in cui vogliamo fare
@@ -51,8 +51,8 @@ class DatabaseHelper {
       'DROP TABLE IF EXISTS libri;',
     );
     await db.execute(
-      'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
-    );
+          'CREATE TABLE libri(id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, titolo TEXT, autore TEXT, copertina TEXT, pagine INTEGER, pagineLette INTEGER, genere TEXT, recensione TEXT, descrizione TEXT, paroleChiave TEXT, ultimaModifica TEXT, dataAggiunta TEXT);',
+        );
   }
 
   // Definizione della funzione per recuperare tutti i libri
@@ -75,6 +75,7 @@ class DatabaseHelper {
             'pagineLette': pagineLette as int,
             'genere': genere as String,
             'recensione': recensione as String,
+            'descrizione': descrizione as String,
             'paroleChiave': paroleChiave as String,
             'ultimaModifica': ultimaModifica as String,
             'dataAggiunta': dataAggiunta as String,
@@ -88,6 +89,7 @@ class DatabaseHelper {
             pagineLette: pagineLette,
             genere: genere,
             recensione: recensione,
+            descrizione: descrizione,
             paroleChiave: paroleChiave,
             ultimaModifica: DateTime.parse(ultimaModifica),
             dataAggiunta: DateTime.parse(dataAggiunta)

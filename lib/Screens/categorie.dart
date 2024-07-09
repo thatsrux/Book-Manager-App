@@ -64,6 +64,7 @@ class _CategorieState extends State<Categorie> {
         final genere = maps[i]['genere'];
         final paroleChiave = maps[i]['paroleChiave'];
         final recensione = maps[i]['recensione'];
+        final descrizione = maps[i]['descrizione'];
         final ultimaModifica = maps[i]['ultimaModifica'];
         final dataAggiunta = maps[i]['dataAggiunta'];
         return Libro(
@@ -76,6 +77,7 @@ class _CategorieState extends State<Categorie> {
             genere: genere != null ? genere as String : "",
             paroleChiave: paroleChiave != null ? paroleChiave as String : "",
             recensione: recensione != null ? recensione as String : "",
+            descrizione: descrizione != null ? descrizione as String : "",
             ultimaModifica: DateTime.parse(ultimaModifica as String),
             dataAggiunta: DateTime.parse(dataAggiunta as String));
       });

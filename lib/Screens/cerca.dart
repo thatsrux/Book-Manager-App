@@ -85,6 +85,7 @@ class _ListFilterState extends State<Cerca> {
         final genere = maps[i]['genere'];
         final paroleChiave = maps[i]['paroleChiave'];
         final recensione = maps[i]['recensione'];
+        final descrizione = maps[i]['descrizione'];
         final ultimaModifica = maps[i]['ultimaModifica'];
         final dataAggiunta = maps[i]['dataAggiunta'];
         return Libro(
@@ -97,6 +98,7 @@ class _ListFilterState extends State<Cerca> {
             genere: genere != null ? genere as String : "",
             paroleChiave: paroleChiave != null ? paroleChiave as String : "",
             recensione: recensione != null ? recensione as String : "",
+            descrizione: descrizione != null ? descrizione as String : "",
             ultimaModifica: DateTime.parse(ultimaModifica as String),
             dataAggiunta: DateTime.parse(dataAggiunta as String));
       });
@@ -478,7 +480,9 @@ class _ListFilterState extends State<Cerca> {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        'Parole chiave: ${book.paroleChiave}',
+                        book.paroleChiave == ""
+                            ? 'Nessuna parola chiave specificata'
+                            : 'Parole chiave: ${book.paroleChiave}',
                         softWrap: true,
                         style: const TextStyle(
                             fontSize: 16, color: Color.fromARGB(255, 87, 0, 0)),

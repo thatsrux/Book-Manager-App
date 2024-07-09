@@ -31,7 +31,6 @@ class _InfoLibroState extends State<InfoLibro> {
   // Funzione per aggiornare le pagine lette e la recensione del libro
   Future<void> _updateLibro() async {
     final pagineLette = int.parse(_pagineLetteController.text);
-    final recensione = _recensioneController.text;
 
     final libro = Libro(
         id: widget.libro.id,
@@ -41,8 +40,9 @@ class _InfoLibroState extends State<InfoLibro> {
         pagine: widget.libro.pagine,
         pagineLette: pagineLette,
         genere: widget.libro.genere,
+        descrizione: widget.libro.descrizione,
         paroleChiave: widget.libro.paroleChiave,
-        recensione: recensione,
+        recensione:  widget.libro.recensione,
         ultimaModifica: pagineLette != widget.libro.pagineLette
             // Se lo stato di lettura viene aggiornato, viene aggiornata anche la data di ultima modifica
             ? DateTime.now()
@@ -169,6 +169,13 @@ class _InfoLibroState extends State<InfoLibro> {
           ),
           const SizedBox(height: 10),
           Text(
+            widget.libro.descrizione != ""
+                ? "Descrizione: ${widget.libro.descrizione}"
+                : "Nessuna descrizione presente",
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+          ),
+          const SizedBox(height: 10),
+          Text(
             widget.libro.paroleChiave != ""
                 ? "Parole chiave: ${widget.libro.paroleChiave}"
                 : "Nessuna parola chiave specificata",
@@ -181,7 +188,7 @@ class _InfoLibroState extends State<InfoLibro> {
             decoration: const InputDecoration(
                 labelText: 'Recensione', labelStyle: TextStyle(fontSize: 20)),
           ),
-          const SizedBox(height: 50),
+          const SizedBox(height: 20),
           ElevatedButton(
             onPressed: _updateLibro,
             child: const Text('Conferma modifiche',
