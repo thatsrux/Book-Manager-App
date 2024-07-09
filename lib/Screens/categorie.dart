@@ -90,7 +90,7 @@ class _CategorieState extends State<Categorie> {
       body: ListView(
         children: <Widget>[
           Container(
-              padding: const EdgeInsets.only(left: 20, right: 20, top: 20, bottom: 10),
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 20),
               child: const Text(
                 "Le tue categorie",
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
@@ -114,11 +114,6 @@ class _CategorieState extends State<Categorie> {
             itemBuilder: (BuildContext context, int index) {
               return Column(
                 children: [
-                  const Divider(
-                    color: Color.fromARGB(200, 222, 184, 135),
-                    indent: 20,
-                    endIndent: 20,
-                  ),
                   Text(
                     // Viene mostrato il nome della categoria e il numero di libri presenti in essa
                     "${_categorie[index]} (${_libri.where((libro) => libro.genere!.contains(_categorie[index])).length})",
@@ -199,6 +194,11 @@ class _CategorieState extends State<Categorie> {
                         );
                       },
                     ),
+                  ),
+                  const Divider(
+                    color: Color.fromARGB(200, 222, 184, 135),
+                    indent: 20,
+                    endIndent: 20,
                   ),
                 ],
               );
