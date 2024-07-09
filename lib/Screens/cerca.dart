@@ -133,10 +133,16 @@ class _ListFilterState extends State<Cerca> {
       } else {
         filteredBooks = _libri
             .where((book) =>
-                book.paroleChiave!
-                    .toString()
-                    .toLowerCase()
-                    .contains(filterParolaChiave.toLowerCase()) &&
+                (book.paroleChiave!
+                        .toString()
+                        .toLowerCase()
+                        .contains(filterParolaChiave.toLowerCase()) ||
+                    book.titolo
+                        .toString()
+                        .toLowerCase()
+                        .contains(filterParolaChiave.toLowerCase())
+                )
+                    &&
                 ((authorfilters.isNotEmpty
                         ? authorfilters
                             .any((filter) => book.autore.contains(filter))
@@ -253,7 +259,7 @@ class _ListFilterState extends State<Cerca> {
                 child: TextField(
                   style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
-                    hintText: 'Cerca libro per parola chiave',
+                    hintText: 'Cerca libro per titolo o parola chiave',
                     hintStyle: TextStyle(fontSize: 20),
                   ),
                   // Ogni volta che viene cambiato il testo la funzione viene richiamata
@@ -377,7 +383,6 @@ class _ListFilterState extends State<Cerca> {
                 style: style,
                 onPressed: () {
                   setState(() {
-                    filterParolaChiave = "";
                     authorfilters = [];
                     generefilters = [];
                     _currentRangeValues = const RangeValues(0, 100);
